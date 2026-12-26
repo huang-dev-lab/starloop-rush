@@ -6,18 +6,12 @@
 
 **A tiny 3D neon space runner packed into ONE HTML file.**
 
-Hand-written WebGL · Live-synthesized synthwave soundtrack · Local accounts & saves · 20 ship skins · Cinematic blind boxes · Optional over-the-air updates
-
-[![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge)](LICENSE)
-[![Single HTML](https://img.shields.io/badge/Single-HTML%20%C2%B7%200%20dependencies-06b6d4?style=for-the-badge)](StarloopRush.html)
-[![WebGL](https://img.shields.io/badge/Renderer-Hand--written%20WebGL-8b5cf6?style=for-the-badge)](src/)
-[![OTA](https://img.shields.io/badge/Updates-GitHub%20Pages%20OTA-f472b6?style=for-the-badge)](https://huang-dev-lab.github.io/starloop-rush/)
-[![Language](https://img.shields.io/badge/UI-English%20%2F%20%E4%B8%AD%E6%96%87-f59e0b?style=for-the-badge)](#-language--languages)
-[![Bilibili Toy](https://img.shields.io/badge/Bonus-Bilibili%20Toy%20version-fb7299?style=for-the-badge)](release/StarloopRush-bilibili-toy.zip)
-
-[![Play Online](https://img.shields.io/badge/%E2%96%B6%20Play%20Online-42e8ff?style=for-the-badge&logoColor=0b1020)](https://huang-dev-lab.github.io/starloop-rush/)
-[![Download](https://img.shields.io/badge/%E2%AC%87%20Download-v1.2.0%20Release-22c55e?style=for-the-badge)](https://github.com/huang-dev-lab/starloop-rush/releases/latest)
-[![GitHub](https://img.shields.io/badge/%E2%98%85%20Source-GitHub-181717?style=for-the-badge&logo=github)](https://github.com/huang-dev-lab/starloop-rush)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+![Single File HTML](https://img.shields.io/badge/Single%20File-HTML-E34F26?logo=html5&logoColor=white)
+![WebGL](https://img.shields.io/badge/Renderer-WebGL%202.0-990000)
+![Dependencies](https://img.shields.io/badge/Dependencies-Zero-00c853)
+![OTA](https://img.shields.io/badge/OTA-Auto%20Update-8A2BE2)
+![Bilibili Toy](https://img.shields.io/badge/Bilibili%20Toy-Optional-fb7299?logo=bilibili&logoColor=white)
 
 [English](README.md) · [Chinese README](README.cn.md) · [MIT License](LICENSE) · [Play Online](https://huang-dev-lab.github.io/starloop-rush/) · [Releases](https://github.com/huang-dev-lab/starloop-rush/releases/latest)
 
