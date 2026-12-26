@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "manifest_url": "",
+  "manifest_url": "https://huang-dev-lab.github.io/starloop-rush/ota/manifest.json",
   "auto_download": true,
   "check_on_start": true,
   "notes": [

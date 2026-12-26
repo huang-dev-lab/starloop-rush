@@ -23,16 +23,16 @@
 
 - **首次接入**：以前发出去的旧文件没有更新器，必须把带 OTA 的 `星环疾驰-原版网页.html` 重新发给同学**一次**；之后才有自动更新。只需发给同一个入口（独立存档版用户仍然双击 .bat，它打开的还是这份已更新 HTML）。
 - **工作方式**：打开原版网页后约 1.4 秒自动检查（也可点 `星环疾驰-原版网页.html` 首页底部的「⟳ 检查更新」或查看「更新中心」）；发现更高版本时自动下载，用 SHA-256 校验，校验通过后提示「新版本已就绪 · 点此重启更新」，点击后 `ota-boot.js` 用缓存的新版 HTML 替换当前页；就算不点，下次打开也会自动用新版。离线/网络失败/清单损坏/校验不过都不会影响旧版运行。新版若启动中途失败会被记成坏版本并自动回退旧文件。
-- **更新说明**：每次发布在 `manifest.json` 里可写 `notes`，界面会显示蓝色/金色更新卡片与更新内容。
-- **如何开启（需要有一个静态托管地址）**：把 `src/ota-config.json` 里的 `manifest_url` 改成你的 `manifest.json` 的公开 HTTPS 地址（例如 `https://你的域名/starloop/manifest.json`，或 GitHub Pages 地址），然后重新 `python src/build.py --out=星环疾驰-原版网页.html`，把新文件发给同学。当前仓库默认值是空；空值时只显示「还没有配置更新源」，不发任何网络请求。
+- **更新说明**：每次发布在 `manifest.json` 里可写 `notes`，更新中心会显示这次新增/调整了什么。
+- **更新源（已配置）**：本仓库的 `src/ota-config.json` 已指向 GitHub Pages：`https://huang-dev-lab.github.io/starloop-rush/ota/manifest.json`。每次构建出的 `星环疾驰-原版网页.html` 都会自动联网检查这个清单。若把 `manifest_url` 清空，游戏就完全离线，只在「更新中心」显示「还没有配置更新源」，不发任何网络请求。
 - **以后发新版**：改版本号，用发布脚本生成新版 HTML 和清单，再上传同目录的 `manifest.json` 与 `game.html` 即可（服务器上覆盖同名文件，旧客户端下次打开就会检测到）：
 
 ```bat
 cd 星环疾驰
-python 发布\OTA服务端\构建发布.py --version 1.1.1 --manifest-url https://你的域名/starloop/manifest.json
+python 发布\OTA服务端\构建发布.py --version 1.1.1 --manifest-url https://huang-dev-lab.github.io/starloop-rush/ota/manifest.json
 ```
 
-  `--note "更新说明"` 可追加多条；不写的话默认使用 `src/ota-config.json` 的 `notes`（Windows 命令行传中文乱码时建议写好 `notes` 或使用 `--notes-file 说明.txt`）。生成结果在 `发布\OTA服务端\site\`：`manifest.json` + `game.html`。也可以编辑 `src/ota-config.json`（字段：`version` 当前版本、`manifest_url` 清单地址、`auto_download` 是否自动下载、`check_on_start` 是否启动检查、`notes` 默认更新说明），版本号必须严格是 `X.Y.Z` 且每次递增。
+  生成结果在 `发布\OTA服务端\site\`：`manifest.json` + `game.html`。把这个 `site` 目录里的内容推送到仓库的 `gh-pages` 分支的 `ota/` 目录（同时 `python src/build.py` 重新构建根目录下的 `星环疾驰-原版网页.html` 并推送 `main`），旧客户端下次打开就会自动升级。`--note "更新说明"` 可追加说明；也可以编辑 `src/ota-config.json`（`version` 必须是 `X.Y.Z` 且每次递增、`manifest_url` 清单地址、`auto_download` 是否自动下载、`check_on_start` 是否启动检查、`notes` 默认更新说明）。
 - **清单格式**（`manifest.json`）：`{ "schema": 1, "version": "1.1.1", "url": "game.html", "sha256": "...", "size": 720333, "notes": ["..."] }`；`url` 可以是相对清单地址的路径。托管静态站点需要允许跨域读取（GitHub Pages、对象存储/CDN 的静态站一般默认带 `Access-Control-Allow-Origin: *`；本地测试用 `发布\OTA服务端\本地测试服务器.py`）。
 - **本地模拟/验证**：`测试\ota_e2e\` 与 `file_ota_test.mjs` 记录了完整本地回归（1.1.0→1.1.1→1.1.2，SHA-256 失败提示与回退，HTTP 和 `file://` 两种入口，更新后存档保留）。它只是开发测试，不参与正式游戏。
 
@@ -155,7 +155,7 @@ python 发布\OTA服务端\构建发布.py --version 1.1.1 --manifest-url https:
 │   ├── intro_template.html / build_intro.py ← 生成 星环疾驰-游戏介绍.html（无损嵌入原分辨率截图与原版图标）
 │   ├── icon.svg / make_icon.py ← 图标绘制与 ICO 生成
 ├── 发布/bilibili-toy/index.html ← B站 Toy 版（含应援任务）；同目录压缩包为待上传 zip
-├── 发布/OTA服务端/ ← 构建发布.py（生成版本清单+game.html）、本地测试服务器.py（带CORS）
+├── 发布/OTA服务端/ ← 构建发布.py（生成版本清单+game.html）、本地测试服务器.py（带CORS）；GitHub Pages 的 gh-pages 分支托管 `ota/manifest.json` 与 `ota/game.html`
 ├── 测试/             ← 自测截图、mock SDK 测试页（不随发布包上传）
 └── 预览/             ← 界面截图
 ```

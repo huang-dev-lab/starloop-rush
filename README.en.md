@@ -69,16 +69,16 @@ The original HTML contains a lightweight single-file updater. (The Bilibili Toy 
 
 - **How it works** — about 1.4 seconds after opening, the original build checks its configured manifest URL (you can also click “Check for updates” at the bottom of the home screen). If a newer version exists, it downloads it with progress, verifies the SHA-256 hash, then offers “Restart to update”. The cached new version is served by the inline `ota-boot.js` on the next load; if a new build fails during startup, it is marked bad and the old version is used.
 - **Offline safe** — if the device is offline, the network is slow, the manifest is broken, or the hash is wrong, the old version keeps working.
-- **Enabling it** — set `manifest_url` in `src/ota-config.json` to the public HTTPS address of your `manifest.json`, then rebuild:
+- **Live update source** — this repository's `src/ota-config.json` points to GitHub Pages: `https://huang-dev-lab.github.io/starloop-rush/ota/manifest.json`. Rebuild with:
   ```
   python src/build.py --out=星环疾驰-原版网页.html
   ```
-  The default value is empty, in which case the game makes no network requests.
+  If you clear `manifest_url`, the game makes no network requests and the update center simply reports that no update source is configured.
 - **Publishing a new version** — run the release helper:
   ```
-  python 发布/OTA服务端/构建发布.py --version 1.1.1 --manifest-url https://your-domain.example/starloop/manifest.json
+  python 发布/OTA服务端/构建发布.py --version 1.1.1 --manifest-url https://huang-dev-lab.github.io/starloop-rush/ota/manifest.json
   ```
-  It writes `manifest.json` and `game.html` to `发布/OTA服务端/site/`. Upload both next to each other on static hosting that allows cross-origin reads (GitHub Pages and most object-storage static sites send `Access-Control-Allow-Origin: *`). For local tests there is a CORS-enabled test server at `发布/OTA服务端/本地测试服务器.py`.
+  It writes `manifest.json` and `game.html` to `发布/OTA服务端/site/`. Publish those two files as `ota/manifest.json` and `ota/game.html` on the repository's `gh-pages` branch (GitHub Pages sends `Access-Control-Allow-Origin: *`), rebuild `星环疾驰-原版网页.html` with `python src/build.py`, and commit/push the updated main branch. For local tests there is a CORS-enabled test server at `发布/OTA服务端/本地测试服务器.py`.
 - **Important** — friends who received old pre-OTA files must be sent this OTA-enabled build once. After that, future updates are picked up automatically when they open the game.
 
 Manifest format:
