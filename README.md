@@ -1,6 +1,19 @@
+<div align="center">
+
 # 星环疾驰 · STARLOOP RUSH
 
-[English README](README.en.md) · [MIT License](LICENSE)
+**手写 WebGL 的单文件 3D 霓虹太空跑酷 · 离线可玩 · 自动更新**
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+![Single File HTML](https://img.shields.io/badge/Single%20File-HTML-E34F26?logo=html5&logoColor=white)
+![WebGL](https://img.shields.io/badge/Renderer-WebGL%202.0-990000)
+![Dependencies](https://img.shields.io/badge/Dependencies-Zero-00c853)
+![OTA](https://img.shields.io/badge/OTA-Auto%20Update-8A2BE2)
+![Bilibili Toy](https://img.shields.io/badge/Bilibili%20Toy-Optional-fb7299?logo=bilibili&logoColor=white)
+
+[English README](README.en.md) · [MIT License](LICENSE) · [在线试玩](https://huang-dev-lab.github.io/starloop-rush/) · [Releases](https://github.com/huang-dev-lab/starloop-rush/releases)
+
+</div>
 
 一个纯离线、单 HTML 文件的 3D 霓虹太空跑酷游戏。直接双击 `星环疾驰-原版网页.html` 用现代浏览器打开即可玩，不需要联网、不需要安装依赖、不需要本地服务器。整个游戏引擎是手写的原生 WebGL，没有使用 Three.js 或其它第三方库；所有代码、样式、脚本、字体与网页图标都内联在同一个文件里，按钮与音乐也完全离线。原版带**可选 OTA 自动更新**：只有开发者填了更新源地址后才会联网检查；不填或离线时完全不影响游玩。
 

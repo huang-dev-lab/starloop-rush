@@ -1,8 +1,19 @@
+<div align="center">
+
 # 星环疾驰 · STARLOOP RUSH
 
 **STARLOOP RUSH — a single-file, offline-first 3D neon space runner with hand-written WebGL, procedural audio, local saves, and optional OTA updates.**
 
-[中文说明](README.md) · [MIT License](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+![Single File HTML](https://img.shields.io/badge/Single%20File-HTML-E34F26?logo=html5&logoColor=white)
+![WebGL](https://img.shields.io/badge/Renderer-WebGL%202.0-990000)
+![Dependencies](https://img.shields.io/badge/Dependencies-Zero-00c853)
+![OTA](https://img.shields.io/badge/OTA-Auto%20Update-8A2BE2)
+![Bilibili Toy](https://img.shields.io/badge/Bilibili%20Toy-Optional-fb7299?logo=bilibili&logoColor=white)
+
+[中文说明](README.md) · [MIT License](LICENSE) · [Play Online](https://huang-dev-lab.github.io/starloop-rush/) · [Releases](https://github.com/huang-dev-lab/starloop-rush/releases)
+
+</div>
 
 ![STARLOOP RUSH](预览/深色登录.png)
 
