@@ -1,6 +1,6 @@
-﻿<div align="center">
+<div align="center">
 
-![Starloop Rush](previews/StarloopRush-icon.png)
+<img src="previews/StarloopRush-icon.png" width="112" height="112" alt="Starloop Rush icon">
 
 # 星环疾驰 · STARLOOP RUSH
 
@@ -19,7 +19,7 @@ Hand-written WebGL · Live-synthesized synthwave soundtrack · Local accounts & 
 [![Download](https://img.shields.io/badge/%E2%AC%87%20Download-v1.2.0%20Release-22c55e?style=for-the-badge)](https://github.com/huang-dev-lab/starloop-rush/releases/latest)
 [![GitHub](https://img.shields.io/badge/%E2%98%85%20Source-GitHub-181717?style=for-the-badge&logo=github)](https://github.com/huang-dev-lab/starloop-rush)
 
-[English](README.md) · [简体中文完整文档](README.zh-CN.md) · [Docs & issues](https://github.com/huang-dev-lab/starloop-rush/issues)
+[English](README.md) · [Chinese README](README.cn.md) · [MIT License](LICENSE) · [Play Online](https://huang-dev-lab.github.io/starloop-rush/) · [Releases](https://github.com/huang-dev-lab/starloop-rush/releases/latest)
 
 </div>
 
@@ -108,7 +108,7 @@ Live feed: [`ota/manifest.json`](https://huang-dev-lab.github.io/starloop-rush/o
 
 Language is remembered per browser. The default experience is **English**; switch anytime with the floating **`E · 中`** pill in the top bar or by pressing **`L`**. All main menus, login/register flow, shop, boxes, upgrades, profiles, dialogs, notifications and in-game HUD switch instantly — without reloading.
 
-中文说明见 [README.zh-CN.md](README.zh-CN.md)。网页端可在右上角切换 English / 中文。
+中文说明见 [README.cn.md](README.cn.md)。网页端可在右上角切换 English / 中文。
 
 ## 📁 Project layout
 
@@ -126,7 +126,7 @@ Language is remembered per browser. The default experience is **English**; switc
 ├── src/                           # Modular source: game.js, gl.js, skins.js, i18n.js, ota.js, ...
 ├── tests/                         # Browser E2E scripts and screenshots (ignored)
 ├── README.md                      # English README (this file)
-├── README.zh-CN.md                # Full Chinese documentation
+├── README.cn.md                   # Full Chinese documentation
 └── LICENSE                        # MIT
 ```
 
