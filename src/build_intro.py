@@ -11,18 +11,18 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = Path(__file__).resolve().parent
-PREVIEW = ROOT / "预览"
-OUTPUT = ROOT / "星环疾驰-游戏介绍.html"
+PREVIEW = ROOT / "previews"
+OUTPUT = ROOT / "StarloopRush-Intro.html"
 
 # 占位符 -> 预览目录里的原始 PNG 截图（保持原始分辨率与无损画质，不做缩放/有损压缩）
 IMAGES = {
-    "{{IMG_HERO}}": "深色登录.png",
-    "{{IMG_STORY}}": "新手指引.png",
-    "{{IMG_GAME}}": "游戏画面-新.png",
-    "{{IMG_SHOP}}": "皮肤商城-全部.png",
-    "{{IMG_BOX}}": "星环盲盒-新版.png",
-    "{{IMG_HIDDEN}}": "隐藏款揭晓.png",
-    "{{IMG_PROFILE}}": "个人主页-新版.png",
+    "{{IMG_HERO}}": "login-dark.png",
+    "{{IMG_STORY}}": "tutorial-guide.png",
+    "{{IMG_GAME}}": "gameplay.png",
+    "{{IMG_SHOP}}": "shop-all.png",
+    "{{IMG_BOX}}": "blind-box.png",
+    "{{IMG_HIDDEN}}": "hidden-reveal.png",
+    "{{IMG_PROFILE}}": "profile.png",
 }
 
 
@@ -48,7 +48,7 @@ def main() -> None:
             raise SystemExit(f"模板里没有占位符：{placeholder}")
         # 不改尺寸、不转 JPEG，原样无损嵌入，保证高分屏下文字清晰
         html = html.replace(placeholder, data_url(Image.open(path)))
-    icon_path = PREVIEW / "星环疾驰-icon.png"
+    icon_path = PREVIEW / "StarloopRush-icon.png"
     if not icon_path.exists():
         raise SystemExit(f"缺少游戏图标：{icon_path}")
     html = html.replace("{{ICON}}", icon_data_url(icon_path))

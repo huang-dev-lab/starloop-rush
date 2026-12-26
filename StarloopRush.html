@@ -6,10 +6,10 @@
 <meta name="theme-color" content="#050712">
 <meta name="description" content="星环疾驰 STARLOOP RUSH —— 纯离线、单文件、WebGL 3D 霓虹跑酷游戏，带本地账号与 JSON 存档。">
 <title>星环疾驰 · STARLOOP RUSH</title>
-<meta name="starloop-version" content="1.1.0">
+<meta name="starloop-version" content="1.2.0">
 <meta name="starloop-ota-boot" content="1">
 <script>
-window.__STARLOOP_VERSION__ = "1.1.0";
+window.__STARLOOP_VERSION__ = "1.2.0";
 window.__STARLOOP_OTA_CONFIG__ = {"manifestUrl": "https://huang-dev-lab.github.io/starloop-rush/ota/manifest.json", "autoDownload": true, "checkOnStart": true};
 /* 星环疾驰 · OTA 启动器（由 build.py 内联到 <head>）。
    只做一件事：如果 localStorage 里有一份校验通过、版本更高、且不是已知坏版本的缓存 HTML，
@@ -111,6 +111,12 @@ button:disabled{cursor:not-allowed;}
 .modal-head h2.title-with-icon{display:inline-flex;align-items:center;gap:9px;}
 .modal-head h2.title-with-icon img{width:30px;height:30px;border-radius:9px;display:block;}
 .top-actions{display:flex;align-items:center;gap:10px;}
+.lang-switch{display:inline-flex;align-items:center;padding:2px;border-radius:999px;border:1px solid var(--line);background:rgba(15,14,36,.6);backdrop-filter:blur(10px);gap:2px;}
+.lang-switch button{appearance:none;border:0;background:transparent;color:#9fb0d9;font:700 12px/1 "Segoe UI","Microsoft YaHei",sans-serif;padding:7px 9px;border-radius:999px;cursor:pointer;transition:.18s;}
+.lang-switch button:hover{color:#fff;}
+.lang-switch button.is-on{color:#081126;background:linear-gradient(100deg,#5ee7ff,#a790ff);box-shadow:0 0 12px rgba(94,231,255,.25);}
+html[lang="en"] .game-title{font-size:clamp(44px,6.4vw,102px);line-height:1.02;letter-spacing:-.005em;}
+html[lang="en"] .game-title .t1,html[lang="en"] .game-title .t2{padding-bottom:.09em;line-height:1.08;}
 .ghost-btn{border:1px solid var(--line);background:rgba(15,14,36,.6);backdrop-filter:blur(10px);border-radius:999px;padding:8px 15px;font-size:13px;color:#dbe4ff;display:inline-flex;align-items:center;gap:7px;transition:.18s;}
 .ghost-btn:hover{border-color:rgba(94,231,255,.55);background:rgba(30,32,80,.75);box-shadow:0 0 18px rgba(94,231,255,.15);}
 .hero{flex:1;display:flex;align-items:center;justify-content:space-between;gap:clamp(20px,4vw,72px);max-width:1500px;width:100%;margin:0 auto;padding:clamp(12px,2vh,28px) 0;min-height:0;}
@@ -1040,6 +1046,10 @@ body[data-theme="light"] .ota-actions .soft-btn.primary{background:#e6f4ff;color
       <span>STARLOOP RUSH</span>
     </div>
     <div class="top-actions">
+      <div class="lang-switch" id="langSwitch" role="group" aria-label="Language">
+        <button type="button" data-lang="en" class="is-on" aria-pressed="true">E</button>
+        <button type="button" data-lang="zh" aria-pressed="false">中</button>
+      </div>
       <label class="vol-control" title="游戏音量">
         <span aria-hidden="true">🎚️</span>
         <input id="volumeSlider" type="range" min="0" max="100" value="80" step="1" aria-label="游戏音量">
@@ -4457,7 +4467,7 @@ window.Renderer = Renderer;
     }finally{
       authBusy = false;
       $('authSubmit').disabled = false;
-      $('authSubmit').textContent = $('authTitle').textContent === '创建飞行员账号' ? '注册并进入星环' : '登录，进入星环';
+      $('authSubmit').textContent = authMode === 'register' ? '注册并进入星环' : '登录，进入星环';
       void oldLabel;
     }
   }
@@ -6534,6 +6544,757 @@ window.Renderer = Renderer;
   };
 
   init().catch(err=>{ console.error('初始化失败', err); });
+})();
+
+;
+
+/* ================= i18n（English default / 中文切换） ================= */
+window.__STARLOOP_EN__ = {
+  "🛡️ 管理": "🛡️ Admin",
+  "🔊 声音": "🔊 Sound",
+  "3D 霓虹跑酷 · 单文件离线版": "3D NEON RUNNER · SINGLE-FILE OFFLINE",
+  "星环": "STARLOOP",
+  "疾驰": "RUSH",
+  "星环正在失控。": "The Star Ring is out of control.",
+  "握紧引擎，再快一点。": "Grip the throttle. Go faster.",
+  "📦 单个 HTML": "📦 Single HTML",
+  "💾 JSON 存档": "💾 JSON Saves",
+  "🌌 完全离线": "🌌 Fully Offline",
+  "PILOT TERMINAL": "PILOT TERMINAL",
+  "飞行员登录": "Pilot Login",
+  "创建飞行员账号": "Create Pilot Account",
+  "登录": "Log In",
+  "注册": "Sign Up",
+  "飞行员代号": "Pilot Callsign",
+  "通行密码": "Access Password",
+  "确认密码": "Confirm Password",
+  "2-12 位中文 / 字母 / 数字": "2–12 letters, digits or CJK",
+  "至少 4 位": "At least 4 characters",
+  "再输一次": "Repeat password",
+  "进入星环": "Enter Starloop",
+  "登录，进入星环": "Log In to Starloop",
+  "注册并进入星环": "Register & Enter",
+  "正在创建飞行员档案…": "Creating pilot profile…",
+  "正在校验通行密码…": "Verifying passcode…",
+  "第一次来？点击上方“注册”创建本地飞行员账号。账号与进度只保存在这台设备，可随时导出 JSON 备份。": "First time here? Tap “Sign Up” above to create a local pilot account. Your account and progress stay on this device and can be exported as JSON anytime.",
+  "第一次来？点击上方“注册”创建本地飞行员账号。账号与进度只保存在这台设备，可随时导入导出 JSON 备份。": "First time here? Tap “Sign Up” above to create a local pilot account. Your account and progress stay on this device and can be imported/exported as JSON anytime.",
+  "星": "★",
+  "飞行员": "Pilot",
+  "新手机长": "Rookie Pilot",
+  "见习飞行员": "Cadet Pilot",
+  "星际跃迁者": "Star Jumper",
+  "环带骑手": "Orbit Rider",
+  "曲率领航员": "Warp Navigator",
+  "星环传说": "Star Ring Legend",
+  "✦ 星尘余额": "✦ Stardust",
+  "最高得分": "Best Score",
+  "最远距离": "Best Distance",
+  "▶ 开始疾驰": "▶ Start Run",
+  "🛍️ 皮肤商城": "🛍️ Skin Shop",
+  "🎁 星环盲盒": "🎁 Starloop Boxes",
+  "⚙️ 机库升级": "⚙️ Hangar Upgrades",
+  "💾 账号与存档": "💾 Account & Save",
+  "个人主页": "Profile",
+  "🎮 操作说明": "🎮 How to Play",
+  "已自动登录 · 进度自动保存，每局结算发放星尘。": "Auto logged in · Progress saves automatically · Earn Stardust every run.",
+  "本地离线可玩 · 存档刷新不丢 · 更新时自动联网检查": "Playable offline · Saves survive refresh · Online check for updates",
+  "⟳ 检查更新": "⟳ Check for updates",
+  "SCORE · 得分": "SCORE",
+  "距离": "DISTANCE",
+  "最高": "BEST",
+  "变道": "Lane change",
+  "空格": "Space",
+  "跳跃": "Jump",
+  "滑铲": "Slide",
+  "或": "or",
+  "新手训练": "Rookie Training",
+  "校准航线": "Align the course",
+  "✦ 0 星尘": "✦ 0 Stardust",
+  "星尘": "Stardust",
+  "机库升级": "Hangar Upgrades",
+  "用每局收集的星尘强化你的座驾。升级立即生效，永久保存到账号。": "Spend the Stardust you collect on upgrades. They apply instantly and are saved to your account.",
+  "星尘来自飞行中拾取的 ✦ 星能碎片、金色水晶，以及结算奖励。": "Stardust comes from ✦ energy shards, golden crystals and run rewards.",
+  "自动保存中": "Auto-saving",
+  "JSON 存档备份": "JSON Save Backup",
+  "账号、密码校验值与全部进度都在一个 JSON 里。换浏览器、清缓存前导出它，在新环境导入即可恢复所有账号。": "Your accounts, password hashes and all progress live in one JSON file. Export it before changing browsers or clearing cache, then import it anywhere.",
+  "⬇️ 导出 JSON": "⬇️ Export JSON",
+  "⬆️ 导入 JSON": "⬆️ Import JSON",
+  "切换与安全": "Switch & Security",
+  "退出后可用其他飞行员账号登录；删除账号会永久移除该账号的密码、星尘、升级与全部记录，无法恢复。": "Log out to sign in with another pilot. Deleting an account permanently removes its password, Stardust, upgrades and all records.",
+  "↪️ 退出当前账号": "↪️ Log Out",
+  "🗑️ 删除当前账号": "🗑️ Delete Account",
+  "提示：这个游戏完全在你的浏览器本地运行，不会把账号或进度上传到任何服务器。": "Tip: This game runs entirely in your browser. Accounts and progress are never uploaded to any server.",
+  "沿着星环高速航道前进，躲开霓虹障碍、收集星能，飞得越远得分越高。": "Race along the Starloop track, dodge neon obstacles and collect energy. The farther you fly, the higher your score.",
+  "左右变道": "Change lanes left / right",
+  "跳过红色低矮路障": "Jump over low red barriers",
+  "滑铲钻过悬挂光门": "Slide under hanging light gates",
+  "暂停 / 继续": "Pause / Resume",
+  "再来一局": "Play Again",
+  "静音 / 开声音": "Mute / Unmute",
+  "💡 红色低路障只能跳过，悬挂的紫色光门必须滑铲，高大的暗色石碑只能变道躲开；青色碎片 +100，金色水晶 +250，绿色护盾可抵挡一次撞击。": "💡 Jump over low red barriers, slide under hanging purple gates, and dodge tall dark monoliths. Cyan shards +100, golden crystals +250, green shields block one hit.",
+  "🎓 重看新手剧情与训练": "🎓 Replay Rookie Story & Training",
+  "⏸️ 航程暂停": "⏸️ Run Paused",
+  "星环暂时静止了。调整一下呼吸，随时继续。": "The Star Ring stands still. Take a breath and continue when ready.",
+  "🔊 音量": "🔊 Volume",
+  "▶ 继续飞行": "▶ Resume Flight",
+  "🔄 重新开始": "🔄 Restart",
+  "🏠 返回基地": "🏠 Back to Base",
+  "TRAINING PROTOCOL · 新兵训练计划": "TRAINING PROTOCOL · ROOKIE PROGRAM",
+  "新机长请就位！": "New pilots, take your seats!",
+  "星历 2199 年，环绕母星的导航星环突然失稳，航道灯一盏接一盏熄灭。基地里能出动的老机长都在抢修主环……现在，只剩新注册的飞行员": "In the year 2199, the navigation ring around the home planet went unstable, its lane lights going dark one by one. Every veteran pilot is busy repairing the main ring… so the only pilot left is our newly registered recruit,",
+  "别担心，这不是送命题——总控": "Don’t worry, this is not a deadly test. Mission Control",
+  "会全程陪着你。完成 5 项基础训练，就能拿到航行许可和": "will guide you the whole way. Finish 5 basic drills to earn your flight license and a",
+  "✦ 50 星尘": "✦ 50 Stardust",
+  "的新人补给。": "starting supply.",
+  "① 变道": "① Lane Change",
+  "② 跳跃": "② Jump",
+  "③ 滑铲": "③ Slide",
+  "④ 闪避石碑": "④ Dodge Monoliths",
+  "⑤ 收集星能": "⑤ Collect Energy",
+  "🚀 开始新手训练": "🚀 Start Rookie Training",
+  "先跳过教程，直接进基地": "Skip tutorial, go to Base",
+  "训练中不会真的坠毁，失败的动作可以无限重试。之后也可以在「操作说明」里重看教程。": "You cannot crash during training, and failed moves can be retried endlessly. You can replay the tutorial from How to Play later.",
+  "训练通过，航行许可已签发！": "Training passed — your flight license is issued!",
+  "露娜：干得漂亮，新机长！航道已经为你亮起绿灯，真正的星环正在外面等你。": "Luna: Well done, Captain! The lanes are green for you and the real Star Ring awaits.",
+  "✦ 训练奖励 +50 星尘": "✦ Training reward: +50 Stardust",
+  "🚀 开始第一局": "🚀 Start Your First Run",
+  "🛍️ 星环商城": "🛍️ Starloop Shop",
+  "挑一款喜欢的飞船涂装吧！左边可以拖动查看 3D 座驾；盲盒限定皮肤会标注「前往盲盒获取」。": "Pick a ship paint job you love! Drag the 3D ship on the left to inspect it. Box-only skins are marked as Box Exclusive.",
+  "🖱️ 按住拖动旋转": "🖱️ Drag to rotate",
+  "普通": "Common",
+  "稀有": "Rare",
+  "史诗": "Epic",
+  "传说": "Legendary",
+  "隐藏款": "Hidden",
+  "深空初号": "Deep Space Prototype",
+  "薄荷汽水": "Mint Soda",
+  "樱花信笺": "Sakura Letter",
+  "黄金时代": "Golden Age",
+  "暗夜伯爵": "Midnight Count",
+  "甜梦泡泡": "Dream Bubble",
+  "极光信使": "Aurora Courier",
+  "赤焰新星": "Scarlet Nova",
+  "星海之王": "Lord of the Star Sea",
+  "赛博幽灵": "Cyber Ghost",
+  "月影游隼": "Moonlight Falcon",
+  "星云鲸歌": "Nebula Whale Song",
+  "银河女皇": "Galaxy Empress",
+  "涂鸦小将": "Graffiti Kid",
+  "霓虹骑士": "Neon Knight",
+  "电子灵狐": "Cyber Fox",
+  "彩虹独角兽": "Rainbow Unicorn",
+  "永夜星梦": "Eternal Night Dream",
+  "深渊星冕": "Abyss Crown",
+  "虹光幻神": "Prism Deity",
+  "应援领航": "Cheerleader Voyager",
+  "✨ 全部皮肤": "✨ All Skins",
+  "共 20 款（含 3 款隐藏）": "20 total (3 hidden)",
+  "每个主题盲盒藏着 4 款限定皮肤 + 1 款神秘隐藏款，还会抽到很爱说“下次一定”的星光安慰奖。先看流星颜色猜品质，十连必出史诗或以上！": "Each themed box hides 4 limited skins + 1 secret hidden skin, plus starlight consolation prizes. Read the meteor color to guess the rarity — a 10-pull guarantees Epic or better!",
+  "🖱️ 拖动查看": "🖱️ Drag to inspect",
+  "本期主打 · 盲盒限定": "Featured · Box Exclusive",
+  "梦幻星海": "Dreamy Star Sea",
+  "深空幻想": "Deep Space Fantasy",
+  "霓虹夜市": "Neon Night Market",
+  "把整片星海装进梦里": "Bottle the whole star sea in a dream",
+  "向宇宙最深处出发": "Head for the deepest reaches of space",
+  "今夜整条街都在发光": "The whole street glows tonight",
+  "单次开启": "Single Draw",
+  "十连开启": "10× Draw",
+  "🎁 开启 1 次": "🎁 Draw Once",
+  "✨ 开启 10 次": "✨ Draw 10×",
+  "📜 查看奖品": "📜 View Prizes",
+  "星光预告：蓝白→普通/安慰奖 · 亮蓝→稀有 · 紫→史诗 · 金→传说 · 虹彩→隐藏款": "Starlight tips: Blue-white → Common / Consolation · Bright blue → Rare · Purple → Epic · Gold → Legendary · Rainbow → Hidden",
+  "隐藏款单次概率 2%（平均 50 抽出一个）；重复皮肤自动转化为星尘返还；10 连必出史诗或以上皮肤。": "Hidden skin rate per draw: 2% (about 1 in 50). Duplicate skins convert back to Stardust. A 10-pull guarantees Epic or better.",
+  "📜 奖品一览": "📜 Prize Pool",
+  "盲盒限定": "Box Exclusive",
+  "这些皮肤都藏在这个主题盲盒里。点击「返回盲盒」继续抽取吧！": "These skins are hidden in this themed box. Tap Back to Box to keep drawing!",
+  "← 返回盲盒": "← Back to Box",
+  "流星划过星海……": "A shooting star crosses the sea of stars…",
+  "隐藏款降临": "Hidden skin descends",
+  "跳过动画 ▸": "Skip animation ▸",
+  "✨ 开盒成功！": "✨ Box Opened!",
+  "收下这份惊喜": "Take this surprise",
+  "📝 个人信息": "📝 Personal Info",
+  "🧥 衣架": "🧥 Wardrobe",
+  "🏆 飞行档案": "🏆 Flight Archive",
+  "登录账号：": "Login account:",
+  "（登录代号不可修改）": "(Callsign cannot be changed)",
+  "昵称（展示用）": "Nickname (display only)",
+  "头像（可上传自己的图片）": "Avatar (upload your own image)",
+  "📷 上传头像": "📷 Upload Avatar",
+  "↩ 用回 emoji": "↩ Use emoji instead",
+  "PNG / JPG / WebP / GIF，原图 ≤ 8MB，自动居中裁剪并压缩到 512×512": "PNG / JPG / WebP / GIF, up to 8 MB. Auto center-cropped and compressed to 512×512.",
+  "个人信息背景音乐（可上传自己的音乐，打开个人主页时循环播放）": "Profile BGM (upload your own music to loop on your profile)",
+  "默认 · 星河衣橱": "Default · Galaxy Wardrobe",
+  "🎧 上传音乐": "🎧 Upload Music",
+  "🗑 恢复默认音乐": "🗑 Reset to Default",
+  "支持 MP3 / WAV / OGG / M4A / FLAC，≤ 32MB。音乐保存在浏览器本地媒体库，会随账号存档一起导出。": "Supports MP3 / WAV / OGG / M4A / FLAC, up to 32 MB. Music is stored in the local browser database and exported with your save.",
+  "个性签名": "Bio",
+  "个性标签（最多选 3 个）": "Tags (up to 3)",
+  "💾 保存个人资料": "💾 Save Profile",
+  "飞行档案": "Flight Archive",
+  "当前军衔：": "Current rank:",
+  "累计飞行": "Total flights",
+  "累计里程": "Total distance",
+  "收集星能": "Collect Stardust",
+  "累计星尘": "Total Stardust",
+  "🏅 飞行徽章": "🏅 Flight Badges",
+  "👗 穿上这件皮肤": "👗 Equip This Skin",
+  "🧥 我的衣架": "🧥 My Wardrobe",
+  "点击已拥有的皮肤可以在这里预览并穿上。去商城购买或者抽盲盒可以收集更多皮肤。": "Tap a skin you own to preview and equip it here. Buy from the Shop or draw from Boxes to collect more.",
+  "🛡️ 管理员后台": "🛡️ Admin Console",
+  "这里是本机数据管理入口。请输入管理员密码进入控制台。": "This is the local data management entrance. Enter the admin password to continue.",
+  "管理员密码": "Admin Password",
+  "进入管理后台": "Enter Admin Console",
+  "默认密码：": "Default password:",
+  "（首次登录后可在后台修改）。管理员权限仅用于管理本机玩家存档。": " (change it after first login). Admin access only manages local player saves.",
+  "🛡️ 星环管理后台": "🛡️ Starloop Admin Console",
+  "本机玩家数据管理台。所有修改类操作都会先弹出二次确认；重要操作前建议先导出备份。": "Local player data console. Every change asks for confirmation first; export a backup before important operations.",
+  "🔄 刷新列表": "🔄 Refresh List",
+  "⬇️ 导出所有玩家数据": "⬇️ Export All Players",
+  "📥 追加导入玩家数据": "📥 Import Players (Append)",
+  "📤 覆盖导入玩家数据": "📤 Import Players (Replace)",
+  "🧹 清除所有玩家道具": "🧹 Reset All Items",
+  "🔑 修改管理员密码": "🔑 Change Admin Password",
+  "💣 删除所有玩家数据": "💣 Delete All Players",
+  "追加导入 = 只加入不存在的玩家，不动已有玩家；覆盖导入 = 先清空现有全部玩家再导入；清除道具 = 重置所有玩家的机库升级等级（星尘与记录保留）。": "Append = add only new players, keep existing ones. Replace = wipe all players, then import. Reset Items = reset every player’s upgrade levels (Stardust and records are kept).",
+  "玩家列表": "Player List",
+  "✏️ 修改玩家数据": "✏️ Edit Player Data",
+  "飞行员：": "Pilot:",
+  "最远距离 (m)": "Best Distance (m)",
+  "累计飞行次数": "Total Flights",
+  "累计里程 (m)": "Total Distance (m)",
+  "累计拾取星能": "Energy Collected",
+  "累计获得星尘": "Total Stardust Earned",
+  "星尘余额": "Stardust Balance",
+  "最高连击": "Best Combo",
+  "引擎校准等级 (0-8)": "Engine Level (0-8)",
+  "护盾核心等级 (0-3)": "Shield Level (0-3)",
+  "磁吸线圈等级 (0-4)": "Magnet Level (0-4)",
+  "💾 保存修改": "💾 Save Changes",
+  "默认密码是 123456。修改后只以加盐哈希保存在本机浏览器中，请牢记新密码。": "Default password is 123456. The new password is stored only as a salted hash in this browser. Remember it.",
+  "新密码": "New Password",
+  "确认新密码": "Confirm New Password",
+  "保存新密码": "Save New Password",
+  "本次航程结束": "Run Complete",
+  "星环还在等你再次出发。": "The Star Ring is waiting for your next run.",
+  "✦ 新纪录 ✦": "✦ NEW RECORD ✦",
+  "飞行距离": "Distance",
+  "星能拾取": "Energy",
+  "护盾抵挡": "Shield blocked",
+  "🚀 再来一次": "🚀 Play Again",
+  "确认": "Confirm",
+  "取消": "Cancel",
+  "确定": "OK",
+  "请把手机横过来": "Turn your phone sideways",
+  "《星环疾驰》只支持横屏游玩。": "STARLOOP RUSH is landscape-only.",
+  "横过来视野更宽，虚拟按键也更好按。": "A wider view and much more comfortable touch controls await.",
+  "🔄 一键横屏全屏": "🔄 Rotate & Fullscreen",
+  "如果没有自动旋转，请打开手机的“自动旋转屏幕”": "If it didn’t rotate, enable auto-rotate on your phone",
+  "无法启动 3D 画面": "Cannot start 3D graphics",
+  "这个浏览器没有开启 WebGL 或显卡驱动不支持。请换用新版 Edge / Chrome 浏览器，并确认没有禁用硬件加速。": "This browser has WebGL disabled or lacks GPU support. Please use a recent Edge / Chrome and make sure hardware acceleration is on.",
+  "游戏音量": "Game volume",
+  "白天 / 黑夜：Xiumuzaidiao/Day-night-toggle-button（ISC）": "Day / Night theme: Xiumuzaidiao/Day-night-toggle-button (ISC)",
+  "本机管理员后台": "Local admin console",
+  "开关声音 (M)": "Toggle sound (M)",
+  "检查更新": "Check for updates",
+  "切换日间 / 夜间模式": "Toggle light / dark mode",
+  "切换日间或夜间模式": "Toggle light / dark mode",
+  "暂停 (P / Esc)": "Pause (P / Esc)",
+  "按键提示": "Key hints",
+  "向左": "Left",
+  "向右": "Right",
+  "关闭": "Close",
+  "皮肤 3D 预览": "3D skin preview",
+  "盲盒主打皮肤 3D 预览": "Featured skin 3D preview",
+  "返回盲盒": "Back to Box",
+  "留空则显示登录代号": "Leave empty to show callsign",
+  "写一句介绍自己的话吧（最多 80 字）": "Write a short bio (max 80 characters)",
+  "衣架 3D 预览": "Wardrobe 3D preview",
+  "请输入管理员密码": "Enter admin password",
+  "请横屏游玩": "Play in landscape",
+  "星环疾驰 3D 游戏画面": "STARLOOP RUSH 3D game view",
+  "星环疾驰图标": "STARLOOP RUSH icon",
+  "次": " times",
+  "连击": "Combo",
+  "星环疾驰": "STARLOOP RUSH",
+  "星环失控，": "STARLOOP OUT OF CONTROL,",
+  "离发射台最近！": "is closest to the launch pad!",
+  "露娜": "Luna",
+  "你": "you",
+  "新兵训练营配发的第一艘星舰。": "The first starship issued by the rookie training camp.",
+  "咕噜咕噜冒泡的薄荷味小飞船，圆滚滚的特别可爱。": "A bubbly little mint-flavored ship, round and utterly adorable.",
+  "把春天的第一封情书折成飞船，划过粉色星轨。": "A first love letter of spring folded into a starship, tracing a pink trail.",
+  "纯金铸造的六芒旗舰，象征着永不熄灭的开拓精神。": "A solid-gold six-pointed flagship, symbol of an unquenchable pioneering spirit.",
+  "只在星夜现身的优雅夜行者，红眸像两点跳动的火。": "An elegant night walker who appears only under starry skies, with red eyes like two dancing flames.",
+  "吹一个粉色的泡泡，里面装着软乎乎的梦。": "Blow a pink bubble holding a soft, fluffy dream.",
+  "把极光的颜色披在机翼上，为迷路的星舰送信。": "Aurora colors draped over its wings, delivering letters to lost starships.",
+  "燃烧的小恒星化作飞船，尾焰里藏着金色的星屑。": "A burning little star turned starship, golden stardust hidden in its exhaust.",
+  "传说中统御星海的金色王座，六道星芒照亮整片航道。": "The legendary golden throne ruling the Star Sea, six rays lighting the whole lane.",
+  "在数据流里时隐时现的幽灵，没人追得上它的尾灯。": "A ghost flickering through data streams; no one can catch its taillights.",
+  "月光凝成的银羽游隼，俯冲时只留下一道银线。": "A silver-feathered falcon forged from moonlight, leaving only a silver line as it dives.",
+  "一只在星云里遨游的蓝鲸，歌声能让陨石安静下来。": "A blue whale roaming the nebula, whose song calms meteors.",
+  "银河尽头的女皇，她的王冠由紫色星云和玫瑰星尘织成。": "The empress at the galaxy's edge, her crown woven from purple nebula and rose stardust.",
+  "把整条街涂成自己的颜色，快乐就要张扬一点！": "Paint the whole street in your colors. Joy should be loud!",
+  "霓虹灯牌下穿行的绿色骑士，快得像一道闪电。": "A green knight racing under neon signs, fast as lightning.",
+  "赛博街区的橙色小狐狸，尾巴是两条会发光的电路。": "An orange fox from the cyber district with two glowing circuit tails.",
+  "糖果色的梦幻独角兽，飞过的地方会留下一道小彩虹。": "A candy-colored dream unicorn that leaves a little rainbow wherever it flies.",
+  "只在最深沉的梦里出现。传说见过它的人，会得到一整年的好运。": "Appears only in the deepest dreams. Legend says whoever sees it gets a whole year of good luck.",
+  "从宇宙最深的黑里浮上来的星冕，一睁眼就让整片星海安静。": "A crown rising from the deepest dark of space; one glance makes the whole Star Sea fall silent.",
+  "霓虹灯海最深处诞生的七彩神明，所有颜色同时为它亮起。": "A prismatic deity born deep in the neon sea; all colors light up at once for it.",
+  "下次一定·差一点点": "Next Time · So Close",
+  "下次一定·再来一发": "Next Time · One More",
+  "下次一定·好运在路上": "Next Time · Luck Incoming",
+  "那束光只是路过……收下一点星尘，下次一定！": "That light was just passing by… take some Stardust — next time for sure!",
+  "星环今天眨了个眼，欧气正在加载中……": "The Star Ring winked today. Your luck is loading…",
+  "这次什么都没抽到，但好运正在赶来的星轨上。": "Nothing this time, but good luck is on its way down the orbital lane.",
+  "软萌梦幻系的星空主题。普通奖励很爱说“下次一定”，但 10 连必出史诗或以上皮肤；还有极低概率遇见隐藏款。": "A soft, dreamy starry theme. Common rewards love saying “next time”, but a 10-pull guarantees Epic or better — with a tiny chance of a hidden skin.",
+  "冷色调的深空幻想主题。抽奖先看光色：蓝白、蓝、紫、金，分别暗示不同品质；隐藏款会降下七彩星雨，10 连必出史诗或以上。": "A cool-toned deep-space fantasy. Read the meteor colors — blue-white, blue, purple and gold hint at different rarities. Hidden skins trigger a rainbow star shower. 10-pull guarantees Epic or better.",
+  "热热闹闹的赛博霓虹主题。抽奖时留意流星的颜色，金光和虹彩可不多见；10 连必出史诗或以上。": "A lively cyber-neon theme. Watch the meteor colors; gold and rainbow are rare. 10-pull guarantees Epic or better.",
+  "总计": "Total",
+  "局数": "Runs",
+  "当前正在使用": "Currently in use",
+  "已拥有": "Owned",
+  "当前座驾 · 战斗中效果已生效": "Current ship · Effect active in battle",
+  "已装备": "Equipped",
+  "商城售价": "Shop price",
+  "购买": "Buy",
+  "去": "Go",
+  "盲盒碰碰运气": "try your luck in Boxes",
+  "盲盒获取": "Get from Box",
+  "抽中后才会揭晓真面目": "True form revealed only after you draw it",
+  "前往": "Go to",
+  "更新中心": "Update Center",
+  "单文件升级": "Single-file update",
+  "本次更新内容": "What is new",
+  "立即下载": "Download now",
+  "立即重启并更新": "Restart & Update",
+  "当前版本": "Current version",
+  "最新版本": "Latest version",
+  "已经是最新版本": "You are up to date",
+  "当前": "Current",
+  "就是最新发布，放心玩吧！": "is the latest release. Enjoy!",
+  "会自动检查新版本。下载并校验通过后，下次打开游戏就会自动用上新版。": "automatically checks for new versions. Once a download passes verification, the new version is used the next time you open the game.",
+  "更新只会替换游戏本体，账号、存档、皮肤和本地音乐会保留。离线时旧版照样能玩；请只填写你信任的 HTTPS 更新源。": "Updates only replace the game itself. Accounts, saves, skins and local music stay intact. The old version keeps working offline; only use an HTTPS update source you trust.",
+  "还没有配置更新源": "No update source configured",
+  "开发者还没有填写版本清单地址（src/ota-config.json 里的 manifest_url）。配置并重新打包后，游戏就会自动检查更新；现在的离线功能一切正常。": "The developer has not set manifest_url in src/ota-config.json. Once configured and rebuilt, the game will check for updates automatically. All offline features work as usual.",
+  "正在检查更新…": "Checking for updates…",
+  "正在连接更新服务器…": "Connecting to update server…",
+  "检查更新中…": "Checking…",
+  "检查中…": "Checking…",
+  "发现新版本 v": "New version v",
+  "正在下载新版本 v": "Downloading new version v",
+  "正在下载": "Downloading",
+  "下载很快完成，别关掉页面哦。": "Almost done; do not close this tab.",
+  "新版本 v": "New version v",
+  "已就绪": "is ready",
+  "点此重启更新": "Restart & Update",
+  "稍后更新": "Update later",
+  "没有下载成功": "failed to download",
+  "这次没有检查成功": "Update check failed",
+  "请稍后再试。": "Please try again later.",
+  "已自动跳过有问题的版本": "Skipped a problematic version",
+  "自动更新已就绪": "Auto-update is ready",
+  "点「检查更新」看看有没有新版本。": "Click Check for updates to see if a newer version exists.",
+  "更新源尚未配置。": "Update source is not configured yet.",
+  "重新下载": "Download again",
+  "新版本大小": "New version size",
+  "正在准备下载…": "preparing download…",
+  "新版本已经下载并通过校验。下次打开游戏会自动用上新版，也可以现在点「立即重启并更新」。": "The new version was downloaded and verified. It will be used next time you open the game, or click Restart & Update now.",
+  "新版本已经下载并通过 SHA-256 校验，下次打开会自动用上新版，也可以现在点「立即重启并更新」。": "The new version was downloaded and passed SHA-256 verification. It will be used next time you open the game, or click Restart & Update now.",
+  "新版本已经下载并通过 SHA-256 校验，下次打开会自动用上它，或者现在就点「立即重启并更新」。": "The new version was downloaded and passed SHA-256 verification. It will be used next time you open the game, or click Restart & Update now.",
+  "还没有可用的版本信息，请先点「检查更新」。": "No version information yet. Click Check for updates first.",
+  "上次的新版没有正常启动，已经自动回到当前版本。等开发者发布更新版本号即可。": "The previous new build failed to start, so the game returned to this version. Please wait for the developer to publish a newer version.",
+  "上次启动失败，已自动跳过。请等开发者发布更高版本号。": "failed to start last time and was skipped. Please wait for a newer version.",
+  "上次启动失败，已自动跳过并回到当前版本 v": "failed to start and was skipped. Rolled back to current version v",
+  "请等开发者发布更高版本号。": "Please wait for the developer to publish a newer version.",
+  "新版本缓存不存在，请重新检查更新。": "The cached update is missing. Please check for updates again.",
+  "检查更新失败：": "Update check failed: ",
+  "下载更新失败：": "Download failed: ",
+  "下载更新失败": "Download failed",
+  "已自动更新到 v": "Updated automatically to v",
+  "查看": "View",
+  "下载服务器返回了 HTTP ": "Download server returned HTTP ",
+  "更新服务器返回了 HTTP ": "Update server returned HTTP ",
+  "版本清单不是合法的 JSON 对象。": "The manifest is not a valid JSON object.",
+  "版本清单不是合法的 JSON。": "The manifest is not valid JSON.",
+  "版本清单的 schema 不受支持（需要 1）。": "Unsupported manifest schema (expected 1).",
+  "版本清单里的 version 格式不对（应该像 1.1.1）。": "Invalid version in manifest (expected X.Y.Z).",
+  "版本清单缺少正确的 sha256 校验值。": "The manifest is missing a valid sha256.",
+  "版本清单里的文件大小不对。": "Invalid file size in manifest.",
+  "版本清单里的下载地址不对。": "Invalid download URL in manifest.",
+  "更新下载地址必须是 http(s) 链接。": "The download URL must be http(s).",
+  "更新下载地址太长了。": "The download URL is too long.",
+  "更新包比预期大很多，已停止下载。": "The update is much larger than expected; download stopped.",
+  "当前浏览器不支持 SHA-256 本地校验，请换新版 Chrome 或 Edge 再试。": "This browser cannot verify SHA-256 locally. Please try a recent Chrome or Edge.",
+  "SHA-256 校验失败，更新包可能损坏了，已丢弃。": "SHA-256 verification failed. The update may be corrupted and was discarded.",
+  "下载到的不是有效的星环疾驰更新包。": "The downloaded file is not a valid STARLOOP RUSH update.",
+  "浏览器本地存储空间不足，更新包没能保存（可以清理一下浏览器数据再试）。": "Browser storage is full; the update could not be saved. Clear some site data and try again.",
+  "未知错误": "Unknown error",
+  "请求超时了，检查一下网络再试试。": "Request timed out. Check your network and try again.",
+  "连不上更新服务器（网络不可用，或者服务器没有允许跨域访问）。": "Cannot reach the update server (network offline or CORS is not allowed).",
+  "发现新版本": "New version found",
+  "点击打开": "click to open",
+  "切换到日间模式": "Switch to light mode",
+  "切换到夜间模式": "Switch to dark mode",
+  "新手训练营配发的第一艘星舰。": "The first starship issued by the Rookie Training Camp.",
+  "盲盒限定 · 去星环盲盒碰碰运气": "Box Exclusive · Try your luck in Starloop Boxes",
+  "去星环盲盒碰碰运气": "try your luck in Starloop Boxes",
+  "盲盒限定 · 去盲盒获取": "Box Exclusive · Get it from Boxes",
+  "去盲盒获取": "Get it from Boxes",
+  "B站应援限定 · 完成应援任务解锁": "Bilibili Toy Exclusive · Complete support missions to unlock",
+  "B站应援限定 · 关注作者解锁": "Bilibili Toy Exclusive · Follow the creator to unlock",
+  "B站应援限定": "Bilibili Toy Exclusive",
+  "商城皮肤": "Shop Skin",
+  "？？？": "???",
+  "超级稀有 · 隐藏款登场！": "Super rare · Hidden skin reveal!",
+  "已拥有 · 可以随时穿上": "Owned · Equip anytime",
+  "穿上": "Equip",
+  "立即购买": "Buy Now",
+  "星尘不足 · 还差 ✦": "Not enough Stardust · Short by ✦",
+  "星尘不够，还差 ✦": "Not enough Stardust — short by ✦",
+  "星尘不够，还差": "Not enough Stardust — short by",
+  "单抽 ✦": "Single Draw ✦",
+  "十连抽 ✦": "10× Draw ✦",
+  "必出史诗或以上": "Epic+ guaranteed",
+  "必出史诗+": "Epic+ guaranteed",
+  "概率 ": "Chance ",
+  "（安慰奖 ✦": " (Consolation prize ✦",
+  "安慰奖 +✦": "Consolation +✦",
+  "安慰奖": "Consolation prize",
+  "下次一定": "Better Luck Next Time",
+  "抽中后才会揭晓它的真面目（不参与十连保底）": "Revealed only after you draw it (not covered by 10-pull guarantee)",
+  "🎯 10 连必出史诗或以上 · 重复皮肤自动返还星尘 · 隐藏款抽中即揭晓": "🎯 10-pull guarantees Epic+ · Duplicate skins refund Stardust · Hidden skins revealed when drawn",
+  "重复皮肤自动返还星尘": "Duplicate skins refund Stardust",
+  "隐藏款抽中即揭晓": "Hidden skins revealed when drawn",
+  "单抽": "Single Draw",
+  "十连抽": "10× Draw",
+  "引擎校准": "Engine Tuning",
+  "每级得分加成": "Score bonus per level",
+  "护盾核心": "Shield Core",
+  "升级": "Upgrade",
+  "已满级": "MAX",
+  "已经满级啦": "Already at max level",
+  "星尘不够，再飞一局赚一点吧": "Not enough Stardust. Play another run to earn more.",
+  "开局无护盾；可拾取绿色护盾抵挡 1 次撞击": "No starting shield. Pick up green shields to block 1 hit each.",
+  "开局自带 1 层护盾，上限 1 层；每层抵挡 1 次撞击": "Start with 1 shield layer (max 1). Each layer blocks 1 hit.",
+  "开局自带 2 层护盾，上限 2 层；每层抵挡 1 次撞击": "Start with 2 shield layers (max 2). Each layer blocks 1 hit.",
+  "开局自带 3 层护盾，上限 3 层；每层抵挡 1 次撞击": "Start with 3 shield layers (max 3). Each layer blocks 1 hit.",
+  "磁吸线圈": "Magnet Coil",
+  "尚未装配磁吸，需要贴近星能拾取": "Magnet not installed yet; get close to Stardust to pick it up.",
+  "吸附半径约": "Pickup radius ≈ ",
+  " m，靠近星能会自动吸过来": " m; nearby Stardust is pulled in automatically.",
+  "进度自动保存中": "Progress auto-saves",
+  "档案创建于": "Profile created",
+  "最高分": "Best score",
+  "皮肤": "Skins",
+  "皮肤收藏": "Skin Collection",
+  "星舰船长": "Starship Captain",
+  "编程小达人": "Coding Whiz",
+  "游戏高手": "Game Master",
+  "夜猫子": "Night Owl",
+  "星际探险家": "Interstellar Explorer",
+  "友爱同学": "Friendly Classmate",
+  "安静思考者": "Quiet Thinker",
+  "好奇宝宝": "Curious Mind",
+  "二次元": "Anime Fan",
+  "摸鱼中": "Slacking Off",
+  "欢迎回来，": "Welcome back, ",
+  "注册成功，欢迎加入星环！": "Registered! Welcome to Starloop!",
+  "操作失败，请重试": "Operation failed. Please try again.",
+  "账号只保存在这台设备的浏览器里，不联网、不上传。密码仅保存加盐哈希，不会以明文保存。": "Accounts stay in this browser only. No network, no upload. Passwords are stored as salted hashes, never in plain text.",
+  "校准航道": "Calibrate Heading",
+  "越过路障": "Clear the Barriers",
+  "滑铲光门": "Slide Under the Gate",
+  "绕开石碑": "Dodge the Monoliths",
+  "露娜：先用 A / D（或 ← →）先去左边航道，再去右边航道，各变一次道，熟悉一下手感。": "Luna: Use A / D (or ← →) to move to the left lane, then the right lane. Change lanes once each way to get a feel for it.",
+  "露娜：前方红色矮路障只能跳过——靠近时按 空格 / W / ↑ 起跳！": "Luna: Red low barriers ahead can only be jumped — press Space / W / ↑ to jump as you approach!",
+  "露娜：紫色光门挂在半空——靠近时按 S / ↓ 贴地滑铲，从它下面穿过去！": "Luna: Purple light gates hang in mid-air — press S / ↓ to slide underneath as you approach!",
+  "露娜：高大的暗色石碑跳不过也滑不过——看到它后按 A / D / ← → 变道躲开！": "Luna: Tall dark monoliths cannot be jumped or slid under — press A / D / ← → to change lanes and avoid them!",
+  "露娜：最后一步，把航道上的星能碎片收集起来！保持在它所在的航道即可。": "Luna: Last step — collect the Stardust shards on the lane! Just stay in their lane.",
+  "差一点点！等路障靠近时按 空格 / W / ↑ 起跳，越过红色路障再试一次。": "So close! Press Space / W / ↑ when the barrier gets near, jump over the red barrier and try again.",
+  "差一点点！等光门靠近时按 S / ↓ 滑铲，从紫色光门下面穿过去再试一次。": "So close! Press S / ↓ to slide when the gate gets near, pass under the purple gate and try again.",
+  "石碑不能硬闯！看到它后按 A / D / ← → 变道躲开，再试一次。": "You cannot smash through a monolith! Change lanes with A / D / ← → when you see one and try again.",
+  "星能飘走了，露娜重新投放了一枚——保持在同一条航道就能自动吸取。": "That Stardust drifted away. Luna dropped another one — stay in the same lane to collect it automatically.",
+  "新手训练 ": "Tutorial ",
+  "露娜：别慌，再来一次 · ": "Luna: Don't panic, try again · ",
+  "完成！": "Complete!",
+  "露娜拉住了你，我们再试一次！": "Luna caught you. Let's try again!",
+  "本次为复训，不再重复发放星尘奖励": "Retraining session — no additional Stardust reward.",
+  "🎓 新手训练完成！奖励 +50 星尘": "🎓 Tutorial complete! Reward: +50 Stardust",
+  "新纪录！星环为你亮起了更亮的灯。": "New record! The Star Ring shines brighter for you.",
+  "离你的历史最佳只差一点点，再冲一次！": "So close to your personal best. Push again!",
+  "本局获得": "Earned this run",
+  "账户余额": "Account balance",
+  "解锁新徽章：": "New badges unlocked: ",
+  "解锁徽章：": "Badge unlocked: ",
+  "已解锁徽章：": "Unlocked badges: ",
+  "升到 LV ": " reached LV ",
+  "护盾 +1": "Shield +1",
+  "护盾已满 +80": "Shield full +80",
+  "连击 ×": "Combo ×",
+  "跳得不错！不过要跳得更准一点——等红色路障靠近再起跳，从它正上方越过去。": "Nice jump! But time it a little better — wait until the red barrier is close, then jump right over it.",
+  "滑铲动作对了！不过要滑得更准一点——等紫色光门靠近再按 S / ↓ 滑铲穿过。": "Your slide is right! But time it a little better — wait until the purple gate is close, then press S / ↓ to slide through.",
+  "退出当前账号": "Log Out",
+  "退出登录": "Log Out",
+  "你的进度已经自动保存在这台设备。退出后可以登录其他飞行员账号，随时可以再回来。": "Your progress is saved on this device. Log out to sign in with another pilot account; you can come back anytime.",
+  "已退出账号，进度已保存": "Signed out. Your progress has been saved.",
+  "已退出账号": "Signed out",
+  "进度已保存": "Progress saved",
+  "当前浏览器不支持 IndexedDB": "This browser does not support IndexedDB",
+  "无法打开本地媒体库": "Unable to open the local media library",
+  "本地媒体库写入失败": "Failed to write to the local media library",
+  "本地媒体库空间不足或被中止": "Local media storage is full or the operation was aborted",
+  "读取本地媒体失败": "Failed to read local media",
+  "删除本地媒体失败": "Failed to delete local media",
+  "删除本地媒体被中止": "Delete local media was aborted",
+  "清空本地媒体失败": "Failed to clear local media",
+  "清空本地媒体被中止": "Clearing local media was aborted",
+  "读取音乐数据失败": "Failed to read music data",
+  "自定义音乐": "Custom music",
+  "初次跃迁": "First Jump",
+  "完成第一次飞行": "Complete your first flight",
+  "星环旅人": "Star Ring Wanderer",
+  "单局飞行 500 米": "Fly 500 m in a single run",
+  "极速传说": "Speed Legend",
+  "单局飞行 1200 米": "Fly 1,200 m in a single run",
+  "星屑收藏家": "Stardust Collector",
+  "单局拾取 30 个星能": "Collect 30 Stardust in a single run",
+  "连击大师": "Combo Master",
+  "单局达成 15 连击": "Reach a 15 combo in a single run",
+  "铜墙铁壁": "Iron Wall",
+  "单局用护盾抵挡 3 次撞击": "Block 3 hits with shields in a single run",
+  "星尘小富翁": "Stardust Tycoon",
+  "累计获得 300 星尘": "Earn 300 Stardust in total",
+  "改装达人": "Upgrade Expert",
+  "机库升级累计 5 级": "Reach 5 total hangar upgrade levels",
+  "请输入飞行员代号": "Please enter a pilot callsign",
+  "代号只能包含 2-12 位中文、字母、数字或下划线": "Callsign must be 2–12 characters: Chinese, letters, numbers, or underscore",
+  "这个代号不可用，换一个吧": "That callsign is unavailable. Try another.",
+  "请输入通行密码": "Please enter your access password",
+  "密码至少需要 4 位": "Password must be at least 4 characters",
+  "密码太长了（最多 40 位）": "Password is too long (max 40 characters)",
+  "两次输入的密码不一样": "The two passwords do not match",
+  "这个代号已被注册，换一个吧": "That callsign is already taken. Try another.",
+  "无法写入浏览器本地存储，请检查隐私模式或存储空间": "Unable to write to browser storage. Check private mode or storage space.",
+  "没有找到这个飞行员账号": "Pilot account not found",
+  "通行密码不对，再试一次": "Incorrect password. Try again.",
+  "这不是有效的 JSON 文件": "Not a valid JSON file",
+  "这不是《星环疾驰》的存档文件": "Not a Starloop Rush save file",
+  "存档里没有任何账号": "No accounts found in the save file",
+  "导入的音乐数据无法解析：": "Unable to parse imported music data: ",
+  "音乐写入本地媒体库失败": "Failed to write music to the local media library",
+  "请先登录再导出": "Please log in before exporting",
+  "已导出 JSON 存档，含全部本地账号与进度": "JSON save exported with all local accounts and progress",
+  "导出失败：": "Export failed: ",
+  "导入成功：共 ": "Import successful: ",
+  "个账号（新增 ": " accounts (",
+  "，覆盖 ": ", overwritten ",
+  "）": ")",
+  "导入失败": "Import failed",
+  "请先登录": "Please log in first",
+  "请先登录再继续": "Please log in first",
+  "已跳过新手训练，随时可以在「操作说明」里重看教程": "Tutorial skipped. You can replay it anytime in How to Play.",
+  "已经拥有这款皮肤啦": "You already own this skin",
+  "星尘余额不足": "Not enough Stardust",
+  "🎉 已购买皮肤「": "🎉 Purchased skin \"",
+  "」！去个人主页的衣架里换上吧": "\"! Equip it from your wardrobe on the Profile page.",
+  "👗 已装备「": "👗 Equipped \"",
+  "」": "\"",
+  "确认购买": "Confirm Purchase",
+  "这款皮肤来自盲盒，去星环盲盒看看运气吧": "This skin comes from Starloop Boxes. Try your luck there.",
+  "余额或拥有状态已变化，请重试": "Balance or ownership changed. Please try again.",
+  "还没有这款皮肤，先去商城或盲盒获取吧": "You do not own this skin yet. Get it from the shop or boxes first.",
+  "已经在使用「": "Already using \"",
+  "开启盲盒": "Open Box",
+  "开启十连": "Open 10-Pull",
+  "星尘返还/安慰奖 +✦": "Stardust refund / consolation +✦",
+  "重复 +✦": "Duplicate +✦",
+  "NEW": "NEW",
+  "🌟 星海屏住了呼吸……有不同寻常的气息！": "🌟 The sea of stars holds its breath... something unusual is near!",
+  "✨ 星海屏住了呼吸……有不同寻常的气息！": "✨ The sea of stars holds its breath... something unusual is near!",
+  "蓝白色的微光……是普通款或者“下次一定”？": "A pale blue glow... a common skin or “better luck next time”?",
+  "亮蓝色的流光！稀有款的气息！": "A bright blue streak! A rare skin is near!",
+  "紫色的星芒正在旋转——史诗！": "A purple starlight is spinning — Epic!",
+  "金色的光柱冲天而起——传说降临！": "A golden pillar rises into the sky — Legend!",
+  "🌈 七彩星环炸裂！隐藏款降临！": "🌈 The rainbow Star Ring bursts open! A Hidden skin arrives!",
+  "🌈 隐藏款降临！！✨": "🌈 HIDDEN SKIN REVEALED!! ✨",
+  "✨ 传说降临！✨": "✨ LEGENDARY SKIN! ✨",
+  "💫 史诗出货！": "💫 EPIC DROP!",
+  "🌧️ 下次一定……": "🌧️ Better luck next time…",
+  "🎁 开盒成功！": "🎁 Box opened!",
+  "✨ 个人资料已保存": "✨ Profile saved",
+  "头像仅支持 PNG / JPG / WebP / GIF 图片": "Avatar must be a PNG / JPG / WebP / GIF image",
+  "头像原图太大了，请选择 8MB 以内的图片": "Avatar image is too large. Choose one under 8 MB.",
+  "图片解码失败，请换一张图片试试": "Could not decode the image. Try another one.",
+  "图片尺寸无效": "Invalid image dimensions",
+  "浏览器不支持图片压缩": "This browser does not support image compression",
+  "头像压缩失败": "Avatar compression failed",
+  "头像处理失败": "Avatar processing failed",
+  "浏览器存储空间不足，头像保存失败": "Browser storage is full; avatar could not be saved",
+  "📷 自定义头像已换好！（已自动压缩到 512×512）": "📷 Custom avatar updated! (automatically compressed to 512×512)",
+  "请选择音频文件（MP3 / WAV / OGG / M4A / FLAC）": "Please choose an audio file (MP3 / WAV / OGG / M4A / FLAC)",
+  "音乐文件太大了，请选择 32MB 以内的音乐": "Music file is too large. Choose a file under 32 MB.",
+  "音乐保存失败：": "Music save failed: ",
+  "浏览器本地存储写入失败，音乐保存失败": "Browser storage write failed; music could not be saved",
+  "🎧 已换上你的专属音乐，打开个人主页就会循环播放": "🎧 Your music is set! It loops whenever the Profile page is open.",
+  "已切换回 emoji 头像": "Switched back to the emoji avatar",
+  "已恢复默认的「星河衣橱」背景音乐": "Restored the default Galaxy Wardrobe background music",
+  "正在读取本次应援视频…": "Loading the support video…",
+  "星环疾驰 · STARLOOP RUSH": "STARLOOP RUSH",
+  "星环疾驰 UP主": "Starloop Rush Creator",
+  "关注、点赞、投币、收藏，都是对创作者最好的应援": "Follow, like, coin, and favorite — every bit of support helps the creator!",
+  "玩之前，先给作者一点星光吧": "Shine a little starlight for the creator before you play",
+  "关注、点赞、投币、收藏——你的每一份支持，都会变成飞船的永久强化。": "Follow, like, coin, and favorite — each bit of support becomes a permanent upgrade for your ship.",
+  "B站 Toy 专属": "Bilibili Toy Exclusive",
+  "检查应援进度": "Check Support Progress",
+  "进入游戏，稍后再应援 →": "Enter Game, Support Later →",
+  "先玩一局，稍后应援 →": "Play One Run First, Support Later →",
+  "🚀 已全部解锁，起飞！": "🚀 All Unlocked — Launch!",
+  "✅ 已全部达成，关闭": "✅ All Complete — Close",
+  "💖 B站应援任务": "💖 Bilibili Support Tasks",
+  "💖 B站应援已全部达成": "💖 All Bilibili Support Tasks Complete"
+};
+/* 星环疾驰 · 界面双语层（默认 English，可切换中文）
+ * 不修改业务数据：只翻译 DOM 文本与提示属性，并把用户自定义内容排除在外。 */
+(function () {
+  'use strict';
+  var KEY = 'starloop_lang';
+  var EN = window.__STARLOOP_EN__ || {};
+  var keys = Object.keys(EN).filter(function (k) { return k; }).sort(function (a, b) { return b.length - a.length; });
+  var lang = 'en';
+  try { lang = localStorage.getItem(KEY) === 'zh' ? 'zh' : 'en'; } catch (e) {}
+  var NO_TRANSLATE = /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|CODE|PRE)$/;
+  var USER_IDS = { welcomeName: 1, profileHeroName: 1, profileLoginName: 1, profileBigAvatar: 1, wardrobeOwnerName: 1, saveName: 1, editPlayerName: 1, profileLogin: 1 };
+  var originals = new WeakMap();
+  var lastOutput = new WeakMap();
+  var attrOriginals = new WeakMap();
+  var attrLast = new WeakMap();
+  var ATTRS = ['placeholder', 'title', 'aria-label', 'alt'];
+  var scheduled = false;
+
+  function cleanup(t) {
+    return t
+      .replace(/，/g, ', ').replace(/。/g, '. ').replace(/！/g, '! ').replace(/？/g, '? ')
+      .replace(/：/g, ': ').replace(/；/g, '; ').replace(/、/g, ', ')
+      .replace(/（/g, ' (').replace(/）/g, ') ')
+      .replace(/[“”「」]/g, '"')
+      .replace(/ {2,}/g, ' ').replace(/\s+([,.!?;:])/g, '$1').trim();
+  }
+
+  function translateCore(core) {
+    if (!/[\u4e00-\u9fff]/.test(core)) return core;
+    if (Object.prototype.hasOwnProperty.call(EN, core)) return EN[core];
+    var t = core.replace(/(\d[\d,]*)\s*次/g, '$1×');
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i];
+      if (k.length < 2 && k !== '星' && k !== '或') continue;
+      if (t.indexOf(k) >= 0) t = t.split(k).join(EN[k]);
+    }
+    return cleanup(t);
+  }
+
+  function translate(s) {
+    if (lang === 'zh' || !s || !/[\u4e00-\u9fff]/.test(s)) return s;
+    var m = s.match(/^(\s*)([\s\S]*?)(\s*)$/);
+    if (!m) return s;
+    var core = m[2];
+    if (!core) return s;
+    var out = translateCore(core);
+    if (out === core) return s;
+    return m[1] + out + m[3];
+  }
+
+  function skipNode(parent) {
+    if (!parent || parent.nodeType !== 1) return true;
+    if (NO_TRANSLATE.test(parent.tagName)) return true;
+    if (parent.id && USER_IDS[parent.id]) return true;
+    if (parent.closest && parent.closest('[data-no-i18n], .no-i18n')) return true;
+    return false;
+  }
+
+  function walkNode(node) {
+    if (node.nodeType === 3) {
+      var parent = node.parentNode;
+      if (skipNode(parent)) return;
+      var cur = node.nodeValue;
+      var src = originals.get(node);
+      var prevOut = lastOutput.get(node);
+      if (src === undefined || cur !== prevOut) { src = cur; originals.set(node, src); }
+      var next = translate(src);
+      if (next !== cur) node.nodeValue = next;
+      lastOutput.set(node, next);
+      return;
+    }
+    if (node.nodeType !== 1) return;
+    if (skipNode(node)) return;
+    for (var a = 0; a < ATTRS.length; a++) {
+      var name = ATTRS[a];
+      if (!node.hasAttribute(name)) continue;
+      var curA = node.getAttribute(name);
+      var map = attrOriginals.get(node);
+      var lastMap = attrLast.get(node);
+      if (!map) { map = {}; attrOriginals.set(node, map); lastMap = {}; attrLast.set(node, lastMap); }
+      var srcA = map[name];
+      if (srcA === undefined || curA !== lastMap[name]) { srcA = curA; map[name] = srcA; }
+      var nextA = translate(srcA);
+      if (nextA !== curA) node.setAttribute(name, nextA);
+      lastMap[name] = nextA;
+    }
+    for (var c = node.firstChild; c; c = c.nextSibling) walkNode(c);
+  }
+
+  function apply() {
+    scheduled = false;
+    if (document.documentElement) document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    if (!document.body) return;
+    walkNode(document.body);
+    var titleBase = '星环疾驰 · STARLOOP RUSH';
+    document.title = lang === 'zh' ? titleBase : 'STARLOOP RUSH — Single-File 3D Neon Runner';
+    var btns = document.querySelectorAll('[data-lang]');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute('data-lang') === lang;
+      btns[i].classList.toggle('is-on', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
+  function schedule() {
+    if (scheduled) return;
+    scheduled = true;
+    (window.requestAnimationFrame || window.setTimeout)(apply, 0);
+  }
+
+  function setLang(next) {
+    lang = next === 'zh' ? 'zh' : 'en';
+    try { localStorage.setItem(KEY, lang); } catch (e) {}
+    apply();
+  }
+
+  function ready() {
+    apply();
+    var box = document.getElementById('langSwitch');
+    if (box && !box.dataset.bound) {
+      box.dataset.bound = '1';
+      box.addEventListener('click', function (e) {
+        var b = e.target.closest ? e.target.closest('[data-lang]') : null;
+        if (!b) return;
+        setLang(b.getAttribute('data-lang'));
+      });
+    }
+    new MutationObserver(function (muts) {
+      for (var i = 0; i < muts.length; i++) {
+        var m = muts[i];
+        if (m.type === 'childList') { for (var j = 0; j < m.addedNodes.length; j++) walkNode(m.addedNodes[j]); }
+        else if (m.type === 'characterData') walkNode(m.target);
+        else if (m.type === 'attributes') walkNode(m.target);
+      }
+    }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+    window.StarloopI18n = { getLang: function () { return lang; }, setLang: setLang, translate: translate, refresh: apply };
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready);
+  else ready();
 })();
 
 </script>

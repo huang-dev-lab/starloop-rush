@@ -9,9 +9,8 @@ if not exist "%EDGE%" (
 )
 set "PROFILE=%~dp0StarloopEdgeProfile"
 if not exist "%PROFILE%" mkdir "%PROFILE%"
-set "GAME="
-for %%F in ("%~dp0*.html") do set "GAME=%%~fF"
-if not defined GAME (
+set "GAME=%~dp0StarloopRush.html"
+if not exist "%GAME%" (
   echo Game HTML was not found.
   pause
   exit /b 1

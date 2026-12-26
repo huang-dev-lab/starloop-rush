@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
-"""星环疾驰 OTA 本地测试/自托管静态服务器（带 CORS）。
-用法：python 本地测试服务器.py [--dir site] [--port 8787]
+"""星环疾驰 OTA 本地tests/自托管静态服务器（带 CORS）。
+用法：python local_test_server.py [--dir site] [--port 8787]
 访问 http://127.0.0.1:<port>/manifest.json 可看到版本清单。
 如果部署到公网静态托管（GitHub Pages / 雨云静态站等），一般不需要本脚本，直接把 site 里文件上传即可。
 """

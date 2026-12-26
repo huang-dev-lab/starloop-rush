@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 """星环疾驰 OTA · 生成一次发布（新版 game.html + manifest.json）。
 示例：
-  python 构建发布.py --version 1.1.1 --manifest-url https://你的域名/starloop/manifest.json ^
+  python build_release.py --version 1.1.1 --manifest-url https://你的域名/starloop/manifest.json ^
       --note "新增每日挑战" --note "修复一个问题"
 把生成的 site 目录整站上传到静态托管，使 manifest.json 的公开地址与 --manifest-url 一致。
 也可用 --out-dir 指定别的输出目录；--manifest-url 默认读取 src/ota-config.json。
 注意：首次接入 OTA 时，还要把 src/ota-config.json 的 manifest_url 填好并重新生成
-     星环疾驰-原版网页.html，那一次发给同学的版本才带 OTA 客户端。
+     StarloopRush.html，那一次发给同学的版本才带 OTA 客户端。
 """
 from pathlib import Path
 import argparse

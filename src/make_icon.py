@@ -8,7 +8,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 src = Path(__file__).resolve().parent
 root = src.parent
-preview = root / "预览"
+preview = root / "previews"
 preview.mkdir(exist_ok=True)
 
 W = 1024
@@ -82,10 +82,10 @@ img = Image.alpha_composite(img, glow)
 img = Image.alpha_composite(img, star)
 
 out512 = img.resize((512, 512), Image.LANCZOS)
-out512.save(preview / "星环疾驰-icon.png")
+out512.save(preview / "StarloopRush-icon.png")
 
 # 应用图标：256 源图生成多尺寸 ICO
 ico_base = out512.resize((256, 256), Image.LANCZOS)
-ico_path = root / "星环疾驰.ico"
+ico_path = root / "StarloopRush.ico"
 ico_base.save(ico_path, format="ICO", sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)])
-print("written", preview / "星环疾驰-icon.png", ico_path)
+print("written", preview / "StarloopRush-icon.png", ico_path)

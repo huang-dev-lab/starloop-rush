@@ -1,10 +1,11 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "manifest_url": "https://huang-dev-lab.github.io/starloop-rush/ota/manifest.json",
   "auto_download": true,
   "check_on_start": true,
   "notes": [
-    "加入自动更新功能：首次安装这版后，以后打开游戏会自动检查并升级",
-    "更新只替换游戏本体，账号、存档、皮肤与本地音乐都会保留"
+    "Full English UI with instant English / 中文 switch (E · 中 or L key)",
+    "GitHub Pages portal now in English / 中文, refreshed README and English project paths",
+    "English is now the default experience; saves, accounts and OTA data are preserved"
   ]
 }

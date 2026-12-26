@@ -243,7 +243,7 @@
     }finally{
       authBusy = false;
       $('authSubmit').disabled = false;
-      $('authSubmit').textContent = $('authTitle').textContent === '创建飞行员账号' ? '注册并进入星环' : '登录，进入星环';
+      $('authSubmit').textContent = authMode === 'register' ? '注册并进入星环' : '登录，进入星环';
       void oldLabel;
     }
   }

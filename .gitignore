@@ -3,8 +3,8 @@ __pycache__/
 *.pyc
 
 # 本地测试截图/临时文件（体积大，不进开源仓库）
-测试/
-发布/OTA服务端/site/
+tests/
+release/ota-server/site/
 
 # 系统文件
 Thumbs.db

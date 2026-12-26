@@ -36,6 +36,12 @@ button:disabled{cursor:not-allowed;}
 .modal-head h2.title-with-icon{display:inline-flex;align-items:center;gap:9px;}
 .modal-head h2.title-with-icon img{width:30px;height:30px;border-radius:9px;display:block;}
 .top-actions{display:flex;align-items:center;gap:10px;}
+.lang-switch{display:inline-flex;align-items:center;padding:2px;border-radius:999px;border:1px solid var(--line);background:rgba(15,14,36,.6);backdrop-filter:blur(10px);gap:2px;}
+.lang-switch button{appearance:none;border:0;background:transparent;color:#9fb0d9;font:700 12px/1 "Segoe UI","Microsoft YaHei",sans-serif;padding:7px 9px;border-radius:999px;cursor:pointer;transition:.18s;}
+.lang-switch button:hover{color:#fff;}
+.lang-switch button.is-on{color:#081126;background:linear-gradient(100deg,#5ee7ff,#a790ff);box-shadow:0 0 12px rgba(94,231,255,.25);}
+html[lang="en"] .game-title{font-size:clamp(44px,6.4vw,102px);line-height:1.02;letter-spacing:-.005em;}
+html[lang="en"] .game-title .t1,html[lang="en"] .game-title .t2{padding-bottom:.09em;line-height:1.08;}
 .ghost-btn{border:1px solid var(--line);background:rgba(15,14,36,.6);backdrop-filter:blur(10px);border-radius:999px;padding:8px 15px;font-size:13px;color:#dbe4ff;display:inline-flex;align-items:center;gap:7px;transition:.18s;}
 .ghost-btn:hover{border-color:rgba(94,231,255,.55);background:rgba(30,32,80,.75);box-shadow:0 0 18px rgba(94,231,255,.15);}
 .hero{flex:1;display:flex;align-items:center;justify-content:space-between;gap:clamp(20px,4vw,72px);max-width:1500px;width:100%;margin:0 auto;padding:clamp(12px,2vh,28px) 0;min-height:0;}

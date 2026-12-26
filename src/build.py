@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """星环疾驰 · 打包器：把 src 下的 CSS/HTML/JS 内联为单个原版网页 HTML
 用法：
-  python build.py          # 离线原版（带 OTA 启动器/更新中心）：星环疾驰-原版网页.html
-  python build.py --toy    # B站 Toy 专用版：发布/bilibili-toy/index.html（含应援任务桥，不含 OTA）
+  python build.py          # 离线原版（带 OTA 启动器/更新中心）：StarloopRush.html
+  python build.py --toy    # B站 Toy 专用版：release/bilibili-toy/index.html（含应援任务桥，不含 OTA）
 可选参数（仅原版）：
   --version=1.1.1             临时覆盖版本号（不改 ota-config.json）
   --ota-url=https://...       临时覆盖版本清单地址
@@ -50,10 +50,10 @@ if out_arg:
     out = Path(out_arg).resolve()
     out.parent.mkdir(parents=True, exist_ok=True)
 elif TOY_MODE:
-    out = src.parent / "发布" / "bilibili-toy" / "index.html"
+    out = src.parent / "release" / "bilibili-toy" / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
 else:
-    out = src.parent / "星环疾驰-原版网页.html"
+    out = src.parent / "StarloopRush.html"
 
 css = (src / "style.css").read_text(encoding="utf-8")
 if TOY_MODE:
@@ -88,6 +88,12 @@ if not TOY_MODE:
 for name in parts:
     code = (src / name).read_text(encoding="utf-8")
     js_parts.append("\n/* ================= " + name + " ================= */\n" + code)
+dict_js = (src / "i18n-en.json").read_text(encoding="utf-8").replace("<", "\\u003c")
+i18n_js = (src / "i18n.js").read_text(encoding="utf-8")
+if "</script" in i18n_js.lower() or "</script" in dict_js.lower():
+    raise SystemExit("i18n 中出现 </script>，需要转义")
+js_parts.append("\n/* ================= i18n（English default / 中文切换） ================= */\n"
+                "window.__STARLOOP_EN__ = " + dict_js + ";\n" + i18n_js)
 js = "\n;\n".join(js_parts)
 
 if not TOY_MODE:
@@ -107,7 +113,7 @@ else:
 icon_svg = (src / "icon.svg").read_bytes()
 favicon_svg = "data:image/svg+xml;base64," + base64.b64encode(icon_svg).decode("ascii")
 # 标签页图标优先使用 512px PNG（所有现代浏览器都支持），并保留 SVG 作为补充
-icon_png_path = src.parent / "预览" / "星环疾驰-icon.png"
+icon_png_path = src.parent / "previews" / "StarloopRush-icon.png"
 if icon_png_path.exists():
     favicon_png = "data:image/png;base64," + base64.b64encode(icon_png_path.read_bytes()).decode("ascii")
     favicon_links = ('<link rel="icon" type="image/png" sizes="512x512" href="' + favicon_png + '">\n'
