@@ -25,6 +25,8 @@
 
 **星环疾驰 (Starloop Rush)** is a complete 3D neon endless runner that fits in **one offline HTML file**. Double-click the file in a modern browser and play — no install, no server, no build step, no internet required for the original offline experience. Every model, line of code, stylesheet, script, icon and effect is inlined.
 
+> **Bilingual quick-start for classmates:** [`使用说明.txt`](使用说明.txt) explains what the `.bat` launcher and `.ps1` updater do, where saves live, and why school/lab PCs with restore cards or cache-cleaning software should start via `StarloopRush-Portable.bat`.
+
 Under the hood there is **no Three.js, no game engine, no runtime dependency**. The renderer, physics, particle systems, procedural synthwave music, sound effects, UI and persistence layer are written from scratch in plain JavaScript + raw WebGL + Web Audio.
 
 <p align="center">
@@ -114,6 +116,7 @@ Language is remembered per browser. The default experience is **English**; switc
 ├── StarloopRush-Portable.bat      # Windows portable-save launcher (runs the disk updater first)
 ├── StarloopRush-Update.ps1        # Disk-level OTA updater: verify and replace local StarloopRush.html (keeps .bak)
 ├── StarloopRush-Intro.html        # Rich standalone intro page with screenshots
+├── 使用说明.txt                   # Bilingual (中文 / English) quick-start: scripts, saves, restore-card PCs
 ├── StarloopRush.ico               # App icon
 ├── release/
 │   ├── StarloopRush-bilibili-toy.zip   # Bilibili Toy distribution

@@ -19,6 +19,8 @@
 
 一个纯离线、单 HTML 文件的 3D 霓虹太空跑酷游戏。直接双击 `StarloopRush.html` 用现代浏览器打开即可玩，不需要联网、不需要安装依赖、不需要本地服务器。整个游戏引擎是手写的原生 WebGL，没有使用 Three.js 或其它第三方库；所有代码、样式、脚本、字体与网页图标都内联在同一个文件里，按钮与音乐也完全离线。原版带**可选 OTA 自动更新**：只有开发者填了更新源地址后才会联网检查；不填或离线时完全不影响游玩。
 
+第一次拿到文件夹先看根目录的 [`使用说明.txt`](使用说明.txt)（中英双语）：用几句话说清 `StarloopRush-Portable.bat` 和 `StarloopRush-Update.ps1` 是干什么的、有还原精灵 / 还原卡 / 会清理浏览器缓存的机房电脑为什么建议双击 `.bat`、存档在哪里以及怎么用 JSON 备份。
+
 给同学看介绍和版本区别用 `StarloopRush-Intro.html`：同样是单文件离线网页，内嵌了原版图标与高清实机截图，写着玩法、上手指南和两个启动入口的区别。只是自己留着开发参考的 `README.md` 可以不用发给同学。
 
 右上角的日月切换开关使用了开源项目 [Day-night-toggle-button v4.0](https://github.com/Xiumuzaidiao/Day-night-toggle-button)（作者 Xiumuzaidiao，ISC 协议），保留了原版的日夜滑动与小星星/云朵动画；其协议全文已内联在 `StarloopRush.html` 与 `src/vendor/LICENSE` 中。
@@ -162,6 +164,7 @@ python release\ota-server\build_release.py --version 1.1.1 --manifest-url https:
 ├── StarloopRush-Portable.bat ← 用独立 Edge 配置启动游戏（存档在 StarloopEdgeProfile，可放 D/E 盘；会先运行磁盘更新器）
 ├── StarloopRush-Update.ps1    ← PowerShell 磁盘级 OTA：校验并替换本地 StarloopRush.html（备份 .bak）
 ├── StarloopRush-Intro.html          ← 给同学看的单文件图文介绍（玩法、截图、两个版本的区别、上手指南）
+├── 使用说明.txt                     ← 中英双语上手指南（解释两个脚本 + 还原卡机房建议）
 ├── StarloopRush.ico      ← Windows 图标（桌面也放了一份）
 ├── README.md        ← 开发与完整说明（同学不用打开，看上面的介绍 HTML 即可）
 ├── src/
