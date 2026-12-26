@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>星环疾驰·游戏介绍</title>
+<link rel="icon" type="image/png" href="{{ICON}}">
+<style>
+  :root{
+    --bg:#070817;
+    --panel:rgba(19,22,52,.76);
+    --panel2:rgba(25,29,66,.62);
+    --line:rgba(164,188,255,.16);
+    --line2:rgba(164,188,255,.09);
+    --text:#eef1ff;
+    --muted:#aab8df;
+    --cyan:#4ddcff;
+    --pink:#ff63d3;
+    --gold:#ffd36b;
+    --violet:#9b8cff;
+    --radius:22px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:86px}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit}
+  img{max-width:100%}
+  .bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;
+    background:
+      radial-gradient(900px 520px at 12% -8%, rgba(62,130,255,.23), transparent 62%),
+      radial-gradient(760px 500px at 96% 8%, rgba(255,86,208,.16), transparent 64%),
+      radial-gradient(900px 700px at 50% 100%, rgba(78,211,255,.07), transparent 68%),
+      #070817;
+  }
+  .bg::after{content:"";position:absolute;inset:0;opacity:.35;
+    background-image:linear-gradient(rgba(120,150,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(120,150,255,.06) 1px,transparent 1px);
+    background-size:56px 56px;
+    mask-image:linear-gradient(to bottom,rgba(0,0,0,.85),transparent 62%);
+  }
+  .orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.22}
+  .orb.a{width:360px;height:360px;left:-120px;top:260px;background:#4ddcff}
+  .orb.b{width:420px;height:420px;right:-160px;top:40px;background:#ff63d3}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  /* ---------- top bar ---------- */
+  .topbar{position:sticky;top:0;z-index:50;background:rgba(7,8,23,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line2)}
+  .topbar .in{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:68px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0}
+  .brand .brand-ico{width:36px;height:36px;display:block;border-radius:9px;box-shadow:0 0 18px rgba(105,125,255,.35)}
+  .brand span{font-size:15px;letter-spacing:.22em;font-weight:800;color:#e9edff}
+  .brand small{font-size:12px;color:var(--muted);letter-spacing:.08em;margin-left:4px}
+  nav.links{display:flex;align-items:center;gap:22px;flex-wrap:wrap;justify-content:flex-end}
+  nav.links a{text-decoration:none;color:var(--muted);font-size:14px;transition:color .2s}
+  nav.links a:hover{color:#fff}
+  nav.links a.play{color:#061019;font-weight:800;padding:9px 16px;border-radius:999px;background:linear-gradient(100deg,#4ddcff,#9f85ff 48%,#ff63d3);box-shadow:0 6px 22px rgba(111,152,255,.28)}
+  nav.links a.play:hover{filter:brightness(1.08)}
+
+  /* ---------- hero ---------- */
+  .hero{display:grid;grid-template-columns:1.04fr .96fr;gap:48px;align-items:center;padding:72px 0 58px}
+  .pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#dbe7ff;background:rgba(96,162,255,.13);border:1px solid rgba(122,185,255,.28);padding:7px 14px;border-radius:999px;letter-spacing:.02em}
+  h1{font-size:clamp(58px,8.2vw,92px);line-height:1.04;margin:22px 0 8px;letter-spacing:.04em;font-weight:900;
+    background:linear-gradient(100deg,#8cecff 0%,#6ca7ff 34%,#b28dff 62%,#ff6ad9 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 8px 38px rgba(123,143,255,.35));
+  }
+  .subtitle{font-size:15px;letter-spacing:.58em;color:#aabaef;font-weight:700;margin-bottom:22px}
+  .tagline{font-size:clamp(20px,2.3vw,26px);line-height:1.55;margin:0 0 14px;font-weight:500;color:#e9edff}
+  .tagline strong{color:#fff;font-weight:900}
+  .lead{color:#b7c3e6;font-size:16.5px;line-height:1.85;max-width:540px;margin:0 0 26px}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;border-radius:999px;padding:13px 22px;font-weight:800;font-size:15px;transition:transform .18s,filter .18s,background .18s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.primary{color:#061019;background:linear-gradient(100deg,#4ddcff,#8ea2ff 48%,#ff63d3);box-shadow:0 10px 30px rgba(102,147,255,.32)}
+  .btn.primary:hover{filter:brightness(1.07)}
+  .btn.ghost{color:#e8eeff;border:1px solid rgba(160,185,255,.33);background:rgba(255,255,255,.04)}
+  .btn.ghost:hover{background:rgba(255,255,255,.09)}
+  .chips{list-style:none;display:flex;gap:9px;flex-wrap:wrap;margin:0;padding:0}
+  .chips li{font-size:13px;color:#cbd8fa;padding:6px 11px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid var(--line2)}
+  .hero-art{position:relative}
+  .frame{position:relative;border-radius:24px;padding:1px;background:linear-gradient(140deg,rgba(100,224,255,.85),rgba(160,130,255,.4) 40%,rgba(255,105,215,.75));box-shadow:0 30px 90px rgba(26,24,88,.72),0 0 80px rgba(88,126,255,.19);transform:rotate(1.15deg)}
+  .frame .shot-inner{border-radius:23px;overflow:hidden;background:#080a20}
+  .frame img{display:block;width:100%;height:auto}
+  .float-card{position:absolute;left:-28px;bottom:-24px;background:rgba(15,17,44,.92);border:1px solid rgba(140,175,255,.3);border-radius:16px;padding:11px 15px;box-shadow:0 16px 40px rgba(0,0,0,.45);font-size:13.5px;color:#dbe6ff;backdrop-filter:blur(10px)}
+  .float-card b{color:#fff}
+  .float-card .mini{display:block;color:#94a6d6;font-size:12px;margin-top:2px}
+
+  /* ---------- sections ---------- */
+  section.block{padding:56px 0}
+  .sec-head{margin-bottom:26px;max-width:760px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.18em;font-weight:800;color:#7fdcff;text-transform:uppercase}
+  .eyebrow::before{content:"";width:18px;height:2px;border-radius:2px;background:linear-gradient(90deg,#4ddcff,#ff63d3)}
+  .sec-head h2{font-size:clamp(27px,3.1vw,36px);line-height:1.25;margin:10px 0 10px;letter-spacing:.01em;font-weight:900}
+  .sec-head p{margin:0;color:var(--muted);font-size:15px;line-height:1.8}
+
+  /* feature cards */
+  .features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .feature{position:relative;border-radius:20px;padding:22px 20px 21px;background:linear-gradient(155deg,rgba(31,36,80,.58),rgba(12,15,37,.82));border:1px solid var(--line);overflow:hidden;transition:transform .2s,border-color .2s}
+  .feature:hover{transform:translateY(-4px);border-color:rgba(155,190,255,.36)}
+  .feature::before{content:"";position:absolute;width:130px;height:130px;right:-45px;top:-55px;border-radius:50%;background:radial-gradient(circle,rgba(104,202,255,.23),transparent 68%);pointer-events:none}
+  .feature .ico{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:22px;background:linear-gradient(140deg,rgba(77,220,255,.18),rgba(255,99,211,.15));border:1px solid rgba(160,190,255,.2);margin-bottom:13px}
+  .feature .ico img{width:34px;height:34px;border-radius:9px;display:block}
+  .shot figcaption b .cap-ico{width:19px;height:19px;border-radius:5px;display:inline-block;vertical-align:-4px;margin-right:5px}
+  .feature h3{margin:0 0 8px;font-size:17.5px;font-weight:800;color:#f5f7ff}
+  .feature p{margin:0;color:#aebde2;font-size:14px;line-height:1.8}
+
+  /* gallery */
+  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+  .shot{margin:0;border-radius:19px;overflow:hidden;background:rgba(14,17,43,.8);border:1px solid var(--line);box-shadow:0 14px 40px rgba(0,0,0,.25)}
+  .shot .pic{background:#080a20;overflow:hidden}
+  .shot img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .35s ease}
+  .shot:hover img{transform:scale(1.025)}
+  .shot figcaption{padding:12px 16px 13px;color:#c7d4f4;font-size:13.5px;line-height:1.65;border-top:1px solid var(--line2)}
+  .shot figcaption b{color:#fff;margin-right:4px}
+  .shot.span2{grid-column:1/-1}
+  .shot.span2 img{aspect-ratio:16/8.4;object-position:center 34%}
+
+  /* versions */
+  .versions{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:6px}
+  .vcard{position:relative;border-radius:22px;padding:24px 22px 22px;border:1px solid var(--line);overflow:hidden;background:linear-gradient(155deg,rgba(28,33,74,.65),rgba(11,14,35,.86))}
+  .vcard.a{border-color:rgba(77,220,255,.26)}
+  .vcard.b{border-color:rgba(255,185,105,.34);background:linear-gradient(155deg,rgba(45,31,68,.72),rgba(15,13,35,.9))}
+  .vcard::after{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,#4ddcff,rgba(77,220,255,0));pointer-events:none}
+  .vcard.b::after{background:linear-gradient(90deg,#ffd36b,#ff63d3 60%,rgba(255,99,211,0))}
+  .vtag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.04em;padding:5px 10px;border-radius:999px;margin-bottom:13px}
+  .vcard.a .vtag{background:rgba(77,220,255,.13);color:#8deaff;border:1px solid rgba(77,220,255,.27)}
+  .vcard.b .vtag{background:rgba(255,203,107,.14);color:#ffe09a;border:1px solid rgba(255,203,107,.32)}
+  .vcard h3{margin:0 0 10px;font-size:23px;line-height:1.3;font-weight:900}
+  .vcard .file{font-family:ui-monospace,SFMono-Regular,Consolas,"Courier New",monospace;font-size:13px;color:#e4ecff;background:rgba(4,7,20,.55);border:1px solid var(--line2);border-radius:11px;padding:10px 12px;word-break:break-all;line-height:1.55}
+  .vcard .desc{color:#c4d1f1;font-size:14px;line-height:1.75;margin:13px 0 15px}
+  .vcard ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .vcard li{position:relative;padding-left:20px;color:#b8c6e9;font-size:13.8px;line-height:1.7}
+  .vcard li::before{content:"◆";position:absolute;left:0;top:0;font-size:9px;color:#6cdcff;line-height:24px}
+  .vcard.b li::before{color:#ffd36b}
+  .vcard li b{color:#f2f6ff;font-weight:700}
+  .vcard li.warn{color:#ffd7a3}
+  .callout{margin-top:17px;display:flex;gap:11px;align-items:flex-start;padding:14px 17px;border-radius:14px;border:1px solid rgba(255,207,120,.24);background:rgba(255,205,110,.065);color:#e9dec0;font-size:13.6px;line-height:1.75}
+  .callout .ci{flex-shrink:0}
+  .callout b{color:#fff0cf}
+
+  .table-wrap{margin-top:20px;border:1px solid var(--line);border-radius:18px;overflow-x:auto;background:rgba(13,16,41,.72)}
+  table{width:100%;border-collapse:collapse;min-width:720px;font-size:14px}
+  th,td{text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid var(--line2);line-height:1.65}
+  thead th{font-size:13.5px;font-weight:800;background:rgba(255,255,255,.035);color:#f0f4ff;white-space:nowrap}
+  thead th.c1{color:#8deaff}
+  thead th.c2{color:#ffe09a}
+  tbody th{width:210px;color:#a9b9e5;font-weight:600;background:rgba(255,255,255,.018)}
+  tbody td{color:#c5d2f0}
+  tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+  td .good{color:#9df5cb;font-weight:700}
+  td .bad{color:#ffc1a4}
+  td code,th code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12.5px;background:rgba(4,7,20,.5);border:1px solid var(--line2);border-radius:7px;padding:2px 6px;word-break:break-all;color:#e6eeff}
+
+  /* steps */
+  .steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:step}
+  .step{counter-increment:step;display:grid;grid-template-columns:48px 1fr;gap:15px;align-items:start;background:linear-gradient(150deg,rgba(24,29,67,.66),rgba(12,15,38,.8));border:1px solid var(--line);border-radius:18px;padding:18px 19px}
+  .step::before{content:counter(step);width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-weight:900;font-size:18px;color:#061019;background:linear-gradient(140deg,#4ddcff,#ff63d3);box-shadow:0 6px 20px rgba(100,145,255,.25)}
+  .step h3{margin:0 0 5px;font-size:16.5px;font-weight:800;color:#f5f7ff}
+  .step p{margin:0;color:#b3c1e4;font-size:14px;line-height:1.8}
+  .step p+p{margin-top:5px}
+  .step code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12.5px;background:rgba(4,7,20,.5);border:1px solid var(--line2);border-radius:7px;padding:2px 6px;color:#e6eeff;word-break:break-all}
+  .keys{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:9px}
+  .keygroup{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#bfcdf0}
+  kbd{display:inline-block;font-family:ui-monospace,Consolas,monospace;font-size:12px;color:#f2f6ff;background:#171e47;border:1px solid rgba(150,180,255,.3);border-bottom-width:2px;border-radius:7px;padding:2px 7px;line-height:1.45}
+  .step .sideline{display:inline-block;margin-top:7px;font-size:12.5px;color:#8edbff;background:rgba(77,220,255,.07);border:1px solid rgba(77,220,255,.18);border-radius:9px;padding:3px 9px}
+
+  .sos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+  .sos .item{background:rgba(255,255,255,.035);border:1px solid var(--line2);border-radius:15px;padding:15px 16px;font-size:13.4px;color:#b8c7ea;line-height:1.75}
+  .sos .item b{display:block;color:#f1f5ff;font-size:14.5px;margin-bottom:2px}
+
+  footer{margin-top:34px;border-top:1px solid var(--line2);padding:28px 0 38px;color:#8d9cc8;font-size:12.8px;line-height:1.85}
+  .footer-main{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap}
+  .footer-brand{font-weight:800;color:#dfe8ff;letter-spacing:.08em}
+  .footer-note{max-width:620px}
+  footer a{color:#a9dcff;text-decoration:none;border-bottom:1px dotted rgba(169,220,255,.4)}
+  .to-top{display:inline-block;margin-top:12px;color:#a9c8ff;text-decoration:none;font-size:12.5px}
+
+  @media (max-width:960px){
+    .hero{grid-template-columns:1fr;gap:34px;padding-top:48px}
+    .hero-copy{max-width:680px}
+    .lead{max-width:none}
+    .hero-art{max-width:680px}
+    .features{grid-template-columns:1fr 1fr}
+    .float-card{left:12px;bottom:-18px}
+    .sos{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:720px){
+    .wrap{padding:0 16px}
+    nav.links{gap:12px}
+    nav.links a:not(.play){display:none}
+    .brand small{display:none}
+    .hero{padding:40px 0 44px}
+    section.block{padding:40px 0}
+    .features,.gallery,.versions,.sos{grid-template-columns:1fr}
+    .shot.span2 img{aspect-ratio:16/9}
+    .step{grid-template-columns:42px 1fr;padding:15px 14px;gap:11px}
+    .step::before{width:36px;height:36px;border-radius:11px;font-size:16px}
+    .float-card{display:none}
+    .footer-main{display:block}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important;animation:none !important}
+  }
+</style>
+</head>
+<body>
+<a id="top"></a>
+<div class="bg" aria-hidden="true"><span class="orb a"></span><span class="orb b"></span></div>
+
+<header class="topbar">
+  <div class="wrap in">
+    <a class="brand" href="#top" aria-label="回到顶部">
+      <img class="brand-ico" src="{{ICON}}" alt="">
+      <span>星环疾驰<small>游戏介绍</small></span>
+    </a>
+    <nav class="links" aria-label="页面导航">
+      <a href="#features">玩法</a>
+      <a href="#screens">截图</a>
+      <a href="#versions">两个版本</a>
+      <a href="#start">上手指南</a>
+      <a class="play" href="./星环疾驰-原版网页.html">▶ 直接开玩</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="pill">✨ 新同学请看这里 · 游戏介绍与版本选择</div>
+      <h1>星环疾驰</h1>
+      <div class="subtitle">STARLOOP RUSH</div>
+      <p class="tagline">星环正在失控。<strong>握紧引擎，再快一点。</strong></p>
+      <p class="lead">一款纯离线、单文件的 3D 霓虹太空跑酷游戏。不用联网、不用安装、不用登录任何网站，双击打开就能玩。</p>
+      <div class="cta-row">
+        <a class="btn primary" href="#versions">看看两个版本有什么区别 ↓</a>
+        <a class="btn ghost" href="#start">第一次怎么玩</a>
+      </div>
+      <ul class="chips">
+        <li>🧊 原生 WebGL 3D</li>
+        <li>📦 单个 HTML 离线可玩</li>
+        <li>🎁 20 款皮肤 · 3 款隐藏</li>
+        <li>🎵 5 首场景配乐</li>
+      </ul>
+    </div>
+    <div class="hero-art">
+      <div class="frame"><div class="shot-inner"><img src="{{IMG_HERO}}" alt="星环疾驰深色模式登录首页"></div></div>
+      <div class="float-card"><b>🎁 20 款飞船皮肤</b><span class="mini">还有会“下次一定”的星环盲盒</span></div>
+    </div>
+  </section>
+
+  <section class="block" id="features">
+    <div class="sec-head">
+      <span class="eyebrow">01 · 玩法亮点</span>
+      <h2>一分钟认识《星环疾驰》</h2>
+      <p>上手只要十秒，内容却不少：跑酷、换装、抽盲盒、养飞船、装扮个人主页，全都装进了一个离线小文件里。</p>
+    </div>
+    <div class="features">
+      <article class="feature">
+        <div class="ico">🏎️</div><h3>3D 霓虹跑酷</h3>
+        <p>飞船自动前进、越跑越快。左右变道、跳跃、滑铲，躲开路障、石碑和光门；吃星屑、水晶拿连击，绿色护盾还能帮你挡一次撞击。</p>
+      </article>
+      <article class="feature">
+        <div class="ico">🎁</div><h3>星环盲盒</h3>
+        <p>3 个主题盲盒，每个藏着 4 款限定皮肤 + 1 款隐藏款。抽盒前先看星环光影猜品质：蓝白普通、亮蓝稀有、紫色史诗、金色传说、虹彩隐藏。</p>
+      </article>
+      <article class="feature">
+        <div class="ico">🎨</div><h3>皮肤商城 &amp; 衣架</h3>
+        <p>20 款飞船皮肤都能在 3D 预览里拖动旋转。未获得的隐藏款只显示 <b>???</b> 和问号；抽到隐藏款时会有专属的彩虹星环揭晓动画。</p>
+      </article>
+      <article class="feature">
+        <div class="ico"><img src="{{ICON}}" alt="星环疾驰原版图标"></div><h3>个人主页</h3>
+        <p>改昵称、选头像或上传自己的图片，写个性签名和标签，还能上传自己的背景音乐。飞行档案和 8 项成就也收在这里。</p>
+      </article>
+      <article class="feature">
+        <div class="ico">🛠️</div><h3>机库升级 &amp; 新兵训练</h3>
+        <p>用星尘升级引擎、护盾和磁吸。新玩家登录会自动进入有剧情的新兵训练计划，完成 5 项训练就送 50 星尘，也可以一键跳过。</p>
+      </article>
+      <article class="feature">
+        <div class="ico">🎧</div><h3>五首配乐 · 日夜主题</h3>
+        <p>首页、跑酷、商城、盲盒、个人主页分别有实时合成的配乐；音效更响亮还能调音量。右上角是开源原版日夜开关，深色/浅色都会记住。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="block" id="screens">
+    <div class="sec-head">
+      <span class="eyebrow">02 · 实机画面</span>
+      <h2>看看游戏里长什么样</h2>
+      <p>以下都是游戏里的真实截图，不是概念图。</p>
+    </div>
+    <div class="gallery">
+      <figure class="shot span2">
+        <div class="pic"><img src="{{IMG_STORY}}" alt="新手指引剧情弹窗"></div>
+        <figcaption><b>🎬 新兵训练计划</b> 新玩家一登录就有剧情：导航 AI「露娜」陪你完成变道、跳跃、滑铲、闪避和收集星能五项训练，通关拿 50 星尘。</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="pic"><img src="{{IMG_GAME}}" alt="3D 霓虹跑酷游戏画面"></div>
+        <figcaption><b>🏁 3D 霓虹跑道</b> 左下角常驻按键提示，连击、护盾、速度和星尘一眼看清，换上的皮肤在游戏里实时生效。</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="pic"><img src="{{IMG_SHOP}}" alt="星环商城皮肤列表"></div>
+        <figcaption><b>🛍️ 20 款皮肤</b> 未获得的隐藏款蒙着问号，抽到后才会显露真身；每个皮肤都能在左侧 3D 预览里拖动查看。</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="pic"><img src="{{IMG_BOX}}" alt="星环盲盒主界面"></div>
+        <figcaption><b>🎁 三个主题盲盒</b> 梦幻星海、深空幻想、霓虹夜市。还有很大概率抽到会返还星尘的「下次一定」安慰奖。</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="pic"><img src="{{IMG_HIDDEN}}" alt="抽中隐藏款彩虹星环揭晓画面"></div>
+        <figcaption><b>🌈 隐藏款揭晓</b> 抽中隐藏款时会有非比寻常的彩虹星环与金色光芒动画，平均 50 抽出一个。</figcaption>
+      </figure>
+      <figure class="shot span2">
+        <div class="pic"><img src="{{IMG_PROFILE}}" alt="个人主页与自定义头像背景音乐"></div>
+        <figcaption><b><img class="cap-ico" src="{{ICON}}" alt="">个人主页</b> 支持上传自己的头像和背景音乐，换装、看战绩和成就都在这；账号导出 JSON 时头像和音乐也会一起带走。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="block" id="versions">
+    <div class="sec-head">
+      <span class="eyebrow">03 · 重点：两个版本的区别</span>
+      <h2>两个启动入口，该点哪个？</h2>
+      <p>先记住一句话：<strong>两个入口玩的是同一个游戏、同一份游戏 HTML。</strong>区别只在于用哪个浏览器配置打开，以及存档放在哪里。</p>
+    </div>
+    <div class="versions">
+      <article class="vcard a">
+        <div class="vtag">🌐 最快打开 · 适合自己电脑</div>
+        <h3>原版网页</h3>
+        <div class="file">星环疾驰-原版网页.html</div>
+        <p class="desc">双击这个 HTML 文件，就会用你平时用的浏览器打开游戏。</p>
+        <ul>
+          <li><b>使用浏览器：</b>系统默认浏览器（Chrome、Edge 等，看你平时用哪个）。</li>
+          <li><b>存档位置：</b>默认浏览器的用户数据目录，通常在 <b>C 盘</b>的用户文件夹里。</li>
+          <li><b>适合：</b>在自己电脑上玩、临时体验、或者习惯用自己浏览器的人。</li>
+          <li class="warn"><b>⚠️ 机房注意：</b>如果电脑关机后 C 盘会被还原，存档可能跟着消失，记得导出 JSON 备份到 D/E 盘。</li>
+        </ul>
+      </article>
+      <article class="vcard b">
+        <div class="vtag">💾 推荐带去机房 · 存档不随 C 盘消失</div>
+        <h3>独立存档版（二合一）</h3>
+        <div class="file">星环疾驰-独立存档版（二合一）.bat</div>
+        <p class="desc">双击这一个 <b>.bat</b> 文件，它会同时做两件事：① 用游戏文件夹里的独立 Edge 配置启动 Edge；② 打开同一个游戏 HTML。</p>
+        <ul>
+          <li><b>使用浏览器：</b>自动调用 Microsoft Edge（电脑需要装有 Edge）。</li>
+          <li><b>存档位置：</b>游戏文件夹里的 <b>StarloopEdgeProfile</b> 文件夹，完全跟着游戏文件夹走。</li>
+          <li><b>适合：</b>学校机房、想长期保留进度的人。把整个文件夹放在 <b>D 盘或 E 盘</b>，C 盘还原也不怕存档被清。</li>
+          <li class="warn"><b>注意：</b>第一次打开是空存档；以后要一直用同一个入口，否则看不到另一份存档。</li>
+        </ul>
+      </article>
+    </div>
+    <div class="callout">
+      <span class="ci">💡</span>
+      <div><b>为什么独立存档版是 .bat + .html，而不是一个纯 HTML？</b> 因为浏览器的安全规定：普通网页不能自己指定“用哪个用户目录来保存数据”。所以必须由 .bat 来启动带独立用户目录的 Edge。两个入口共用同一份游戏 HTML，更新游戏两边同时生效，不是两份游戏。</div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>对比项</th><th class="c1">🌐 原版网页</th><th class="c2">💾 独立存档版（二合一）</th></tr></thead>
+        <tbody>
+          <tr><th>怎么打开</th><td>双击 <code>星环疾驰-原版网页.html</code></td><td>双击 <code>星环疾驰-独立存档版（二合一）.bat</code></td></tr>
+          <tr><th>用哪个浏览器</th><td>系统默认浏览器（可能是 Chrome / Edge / 其他）</td><td>自动调用 Microsoft Edge</td></tr>
+          <tr><th>游戏本体</th><td colspan="2">都是同一份 <code>星环疾驰-原版网页.html</code></td></tr>
+          <tr><th>存档放在哪</th><td>默认浏览器的用户数据目录（通常 C 盘）</td><td>同目录 <code>StarloopEdgeProfile</code>，跟着文件夹走</td></tr>
+          <tr><th>游戏放 D/E 盘，机房还原 C 盘后</th><td><span class="bad">存档可能被清掉 ⚠️</span></td><td><span class="good">游戏和存档都还在 ✅</span></td></tr>
+          <tr><th>两个版本存档互通吗</th><td colspan="2">默认互不相通（用导出/导入 JSON 迁移）</td></tr>
+          <tr><th>最适合谁</th><td>自己电脑上玩、临时体验</td><td>学校机房、想一直保存进度</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout">
+      <span class="ci">📦</span>
+      <div><b>换版本 / 换电脑怎么搬存档？</b> 在旧版本的首页打开「账号与存档」→ 导出 JSON，把文件存到 D/E 盘或自己发给自己；在新版本里用「导入 JSON 存档」就能恢复账号、星尘、皮肤、成就、头像和背景音乐。两个版本都只保存在本机，不会上传网络。</div>
+    </div>
+  </section>
+
+  <section class="block" id="start">
+    <div class="sec-head">
+      <span class="eyebrow">04 · 上手指南</span>
+      <h2>第一次玩，照着做就行</h2>
+      <p>推荐机房同学从「独立存档版（二合一）」开始，顺序如下。</p>
+    </div>
+    <ol class="steps">
+      <li class="step">
+        <div>
+          <h3>把整个游戏文件夹放到 D 盘或 E 盘</h3>
+          <p>在机房推荐双击 <code>星环疾驰-独立存档版（二合一）.bat</code>；它会自动用游戏文件夹里的独立配置启动 Edge 并打开游戏。如果在自己的电脑上玩，双击 <code>星环疾驰-原版网页.html</code> 也行。</p>
+          <span class="sideline">📁 整个文件夹一起拷走就行（里面有 bat、原版网页、本介绍页、图标）</span>
+        </div>
+      </li>
+      <li class="step">
+        <div>
+          <h3>注册一个飞行员代号并登录</h3>
+          <p>第一次打开先点「注册」，填代号和密码（≥4 位）。账号只保存在这台电脑的这个浏览器里，<b>不要用你的真实密码</b>，也不要用真实姓名。</p>
+          <p>新注册的账号会自动弹出「新兵训练计划」剧情：跟着导航 AI 露娜做完 5 项基础训练，通关送 <b>50 星尘</b>；不想看也可以点「先跳过教程，直接进基地」。</p>
+        </div>
+      </li>
+      <li class="step">
+        <div>
+          <h3>开始跑酷！记住这几个键</h3>
+          <div class="keys">
+            <span class="keygroup"><kbd>A</kbd><kbd>D</kbd> 或 <kbd>←</kbd><kbd>→</kbd> 左右变道</span>
+            <span class="keygroup"><kbd>W</kbd> / <kbd>↑</kbd> / <kbd>空格</kbd> 跳跃</span>
+            <span class="keygroup"><kbd>S</kbd> / <kbd>↓</kbd> 滑铲</span>
+            <span class="keygroup"><kbd>P</kbd> / <kbd>Esc</kbd> 暂停</span>
+            <span class="keygroup"><kbd>M</kbd> 静音</span>
+          </div>
+          <p>红色路障要跳过，紫色光门要滑铲通过，暗色石碑要躲开；绿色护盾能挡一次撞击，磁铁会帮你吸星能。左上角看分数，左下角一直有按键提示。</p>
+        </div>
+      </li>
+      <li class="step">
+        <div>
+          <h3>攒星尘，去玩更多内容</h3>
+          <p>每局结束都会结算星尘。去「机库升级」可以升引擎（更快）、护盾（更抗撞）、磁吸（吸星能）；去「星环商城」买喜欢的皮肤；去「星环盲盒」抽限定款和隐藏款；到「个人主页 → 衣架」就能穿上它们。</p>
+        </div>
+      </li>
+      <li class="step">
+        <div>
+          <h3>离开前记得导出一份 JSON 存档</h3>
+          <p>打开首页的「账号与存档」→ 导出 JSON 备份，存到 D/E 盘或者发给自己。机房电脑上的数据有可能被还原；下次回到电脑，登录后导入 JSON 就行。</p>
+          <span class="sideline">💡 同一个机房电脑上，放 D/E 盘的独立存档版通常不需要每次重登；但带走一份 JSON 总是更稳</span>
+        </div>
+      </li>
+    </ol>
+    <div class="sos">
+      <div class="item"><b>🔌 需要联网吗？</b>不需要。游戏、音乐、图标全部在这一个 HTML 文件里，断网也能玩。</div>
+      <div class="item"><b>🧩 需要安装吗？</b>不需要安装任何软件或扩展，只要有现代浏览器；独立存档版需要电脑上有 Edge。</div>
+      <div class="item"><b>🛡️ 管理员后台</b>首页右上角有「管理」入口，可以统一管理本机玩家存档；默认账号 admin、默认密码 123456（进去后记得改）。</div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-main">
+      <div>
+        <div class="footer-brand">✦ 星环疾驰 · STARLOOP RUSH</div>
+        <div>星环正在失控。握紧引擎，再快一点。</div>
+      </div>
+      <div class="footer-note">
+        本介绍页与游戏一样单文件离线保存。右上角的日夜切换开关来自开源项目 <a href="https://github.com/Xiumuzaidiao/Day-night-toggle-button" target="_blank" rel="noopener">Day-night-toggle-button v4.0</a>（作者 Xiumuzaidiao，ISC 协议，协议全文已内嵌到游戏 HTML）；其余游戏引擎、界面、配乐和截图均为离线内嵌内容。
+      </div>
+    </div>
+    <a class="to-top" href="#top">↑ 回到顶部</a>
+  </footer>
+</main>
+</body>
+</html>

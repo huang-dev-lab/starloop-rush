@@ -1,0 +1,564 @@
+<canvas id="gl" aria-label="星环疾驰 3D 游戏画面"></canvas>
+<div class="fx-vignette"></div>
+<div class="fx-scanlines"></div>
+<div id="flash" class="fx-flash"></div>
+
+<!-- ============ 主菜单 / 登录 ============ -->
+<main id="landing" class="landing">
+  <header class="topbar">
+    <div class="mini-brand">
+      <img class="brand-mark" src="__BRAND_ICON__" alt="星环疾驰图标">
+      <span>STARLOOP RUSH</span>
+    </div>
+    <div class="top-actions">
+      <label class="vol-control" title="游戏音量">
+        <span aria-hidden="true">🎚️</span>
+        <input id="volumeSlider" type="range" min="0" max="100" value="80" step="1" aria-label="游戏音量">
+      </label>
+      <div id="themeDock" class="theme-dock" title="白天 / 黑夜：Xiumuzaidiao/Day-night-toggle-button（ISC）"></div>
+      <button id="adminBtn" class="ghost-btn" type="button" title="本机管理员后台">🛡️ 管理</button>
+      <button id="soundBtn" class="ghost-btn" type="button" title="开关声音 (M)">🔊 声音</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="pulse-dot"></span> 3D 霓虹跑酷 · 单文件离线版</div>
+      <h1 class="game-title"><span class="t1">星环</span><span class="t2">疾驰</span></h1>
+      <div class="title-en">S T A R L O O P &nbsp; R U S H</div>
+      <p class="tagline">星环正在失控。<br><b>握紧引擎，再快一点。</b></p>
+      <div class="feature-row">
+        <span class="feature-chip">🛸 WebGL 3D</span>
+        <span class="feature-chip">📦 单个 HTML</span>
+        <span class="feature-chip">💾 JSON 存档</span>
+        <span class="feature-chip">🌌 完全离线</span>
+      </div>
+    </div>
+
+    <div class="hero-panel">
+      <!-- 未登录 -->
+      <div id="panelGuest" class="glass-card auth-card">
+        <div class="card-kicker">PILOT TERMINAL</div>
+        <h2 class="card-title" id="authTitle">飞行员登录</h2>
+        <div class="auth-tabs" role="tablist">
+          <button id="tabLogin" type="button" data-tab="login" class="active">登录</button>
+          <button id="tabRegister" type="button" data-tab="register">注册</button>
+        </div>
+        <form id="authForm" autocomplete="off" novalidate>
+          <label class="field"><span>飞行员代号</span><input id="authUser" name="username" maxlength="12" placeholder="2-12 位中文 / 字母 / 数字" autocomplete="username" spellcheck="false"></label>
+          <label class="field"><span>通行密码</span><input id="authPass" name="password" type="password" maxlength="40" placeholder="至少 4 位" autocomplete="current-password"></label>
+          <label class="field hidden" id="confirmWrap"><span>确认密码</span><input id="authPass2" type="password" maxlength="40" placeholder="再输一次" autocomplete="new-password"></label>
+          <div id="authError" class="form-error" role="alert"></div>
+          <button id="authSubmit" type="submit" class="cta-btn">进入星环</button>
+        </form>
+        <p class="micro" id="authHint">第一次来？点击上方“注册”创建本地飞行员账号。账号与进度只保存在这台设备，可随时导出 JSON 备份。</p>
+      </div>
+
+      <!-- 已登录 -->
+      <div id="panelMenu" class="glass-card menu-card hidden">
+        <div class="profile-row">
+          <div id="avatar" class="avatar">星</div>
+          <div style="min-width:0">
+            <div class="card-kicker">WELCOME BACK</div>
+            <h2 id="welcomeName" class="card-title">飞行员</h2>
+            <div id="rankLine" class="rank-line">见习飞行员</div>
+          </div>
+        </div>
+        <div class="bank-row">
+          <div class="bank-cell gold"><span>✦ 星尘余额</span><b id="bankVal">0</b></div>
+          <div class="bank-cell"><span>最高得分</span><b id="bestVal">0</b></div>
+          <div class="bank-cell"><span>最远距离</span><b id="bestDist">0m</b></div>
+        </div>
+        <button id="startBtn" type="button" class="cta-btn big">▶ 开始疾驰 <span class="key-hint">SPACE</span></button>
+        <div class="menu-grid">
+          <button id="shopBtn" type="button" class="pill-btn shop-entry">🛍️ 皮肤商城</button>
+          <button id="boxBtn" type="button" class="pill-btn box-entry">🎁 星环盲盒</button>
+          <button id="upgradeBtn" type="button" class="pill-btn">⚙️ 机库升级</button>
+          <button id="saveBtn" type="button" class="pill-btn">💾 账号与存档</button>
+    <button id="profileBtn" type="button" class="pill-btn"><img class="menu-ico" src="__BRAND_ICON__" alt="">个人主页</button>
+          <button id="helpBtn" type="button" class="pill-btn">🎮 操作说明</button>
+        </div>
+        <p class="micro">已自动登录 · 进度自动保存，每局结算发放星尘。</p>
+      </div>
+    </div>
+  </section>
+  <div class="landing-foot"><span>本地离线可玩 · 存档刷新不丢 · 更新时自动联网检查</span><button id="otaFootBtn" class="ota-foot-btn" type="button" title="检查更新">⟳ 检查更新</button></div>
+</main>
+
+<!-- ============ HUD ============ -->
+<div id="hud" class="hud hidden">
+  <div class="hud-left">
+    <div class="hud-label">SCORE · 得分</div>
+    <div id="scoreVal" class="score-value">0</div>
+    <div class="hud-sub">距离 <b id="distVal">0</b> m<span class="sep">·</span>最高 <b id="bestHud">0</b></div>
+  </div>
+  <div class="hud-center">
+    <div class="speed-row"><span id="speedVal">0</span><small> km/h</small></div>
+    <div class="speed-bar"><i id="speedFill"></i></div>
+    <div class="hud-label tiny">STARLOOP SPEED</div>
+  </div>
+  <div class="hud-right">
+    <div class="hud-chip"><span class="chip-ic">🛡️</span><span id="shieldPips" class="pips"></span></div>
+    <div class="hud-chip gold"><span class="chip-ic">✦</span><span id="stardustVal">0</span></div>
+    <button id="hudThemeBtn" type="button" class="icon-btn" title="切换日间 / 夜间模式" aria-label="切换日间或夜间模式">☀</button>
+    <button id="pauseBtn" type="button" class="icon-btn" title="暂停 (P / Esc)">Ⅱ</button>
+  </div>
+  <div id="comboWrap" class="combo hidden"><span id="comboText">连击 ×0</span><div class="combo-track"><i id="comboBar"></i></div></div>
+  <div id="runHint" class="run-hint">A / D 或 ← → 变道 &nbsp;·&nbsp; 空格 / W 跳跃 &nbsp;·&nbsp; S / ↓ 滑铲</div>
+  <div id="keyHints" class="key-hints" aria-label="按键提示">
+    <span class="kh"><kbd>A</kbd><kbd>D</kbd> 变道</span>
+    <span class="kh"><kbd>空格</kbd>/<kbd>W</kbd> 跳跃</span>
+    <span class="kh"><kbd>S</kbd>/<kbd>↓</kbd> 滑铲</span>
+  </div>
+  <div id="tutorialBanner" class="tutorial-banner hidden" aria-live="polite">
+    <div class="tut-top"><span id="tutCount">新手训练 1 / 5</span><span class="tut-badge">🎓 TRAINING</span></div>
+    <div id="tutTitle" class="tut-title">校准航线</div>
+    <div id="tutText" class="tut-text"></div>
+    <div class="tut-progress"><i id="tutBar"></i></div>
+  </div>
+</div>
+<div id="popups"></div>
+<div id="countdown" class="countdown hidden"><span id="countdownText">3</span></div>
+
+<div class="touch-controls">
+  <div class="touch-group">
+    <button type="button" class="touch-btn" data-touch="left" aria-label="向左">◀</button>
+    <button type="button" class="touch-btn" data-touch="right" aria-label="向右">▶</button>
+  </div>
+  <div class="touch-group">
+    <button type="button" class="touch-btn" data-touch="slide" aria-label="滑铲">▼</button>
+    <button type="button" class="touch-btn jump" data-touch="jump" aria-label="跳跃">▲</button>
+  </div>
+</div>
+
+<!-- ============ 机库升级 ============ -->
+<div id="upgradeModal" class="modal-layer hidden">
+  <div class="modal-card wide" role="dialog" aria-modal="true">
+    <button class="modal-close" data-close="upgradeModal" type="button">✕</button>
+    <div class="modal-head"><h2>⚙️ 机库升级</h2><span id="upgBank" class="balance-pill">✦ 0 星尘</span></div>
+    <p class="modal-sub">用每局收集的星尘强化你的座驾。升级立即生效，永久保存到账号。</p>
+    <div id="upgradeList"></div>
+    <p class="micro">星尘来自飞行中拾取的 ✦ 星能碎片、金色水晶，以及结算奖励。</p>
+  </div>
+</div>
+
+<!-- ============ 账号与存档 ============ -->
+<div id="saveModal" class="modal-layer hidden">
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <button class="modal-close" data-close="saveModal" type="button">✕</button>
+    <div class="modal-head"><h2>💾 账号与存档</h2></div>
+    <div class="save-account">
+      <div id="saveAvatar" class="avatar" style="width:44px;height:44px;border-radius:13px;font-size:19px;">星</div>
+      <div><b id="saveName" style="font-size:16px;">—</b><div id="saveMeta" class="micro" style="margin-top:3px;">自动保存中</div></div>
+    </div>
+    <div class="save-block">
+      <h3>JSON 存档备份</h3>
+      <p>账号、密码校验值与全部进度都在一个 JSON 里。换浏览器、清缓存前导出它，在新环境导入即可恢复所有账号。</p>
+      <div class="save-actions">
+        <button id="exportBtn" type="button" class="soft-btn primary">⬇️ 导出 JSON</button>
+        <button id="importBtn" type="button" class="soft-btn">⬆️ 导入 JSON</button>
+      </div>
+      <input id="importFile" type="file" accept=".json,application/json" class="hidden">
+    </div>
+    <div class="save-block">
+      <h3>切换与安全</h3>
+      <p>退出后可用其他飞行员账号登录；删除账号会永久移除该账号的密码、星尘、升级与全部记录，无法恢复。</p>
+      <div class="save-actions">
+        <button id="logoutBtn" type="button" class="soft-btn">↪️ 退出当前账号</button>
+        <button id="deleteBtn" type="button" class="soft-btn danger">🗑️ 删除当前账号</button>
+      </div>
+    </div>
+    <p class="micro">提示：这个游戏完全在你的浏览器本地运行，不会把账号或进度上传到任何服务器。</p>
+  </div>
+</div>
+
+<!-- ============ 操作说明 ============ -->
+<div id="helpModal" class="modal-layer hidden">
+  <div class="modal-card narrow" role="dialog" aria-modal="true">
+    <button class="modal-close" data-close="helpModal" type="button">✕</button>
+    <div class="modal-head"><h2>🎮 操作说明</h2></div>
+    <p class="modal-sub">沿着星环高速航道前进，躲开霓虹障碍、收集星能，飞得越远得分越高。</p>
+    <div class="kbd-list">
+      <div><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd><span>左右变道</span></div>
+      <div><kbd>Space</kbd> / <kbd>W</kbd><span>跳过红色低矮路障</span></div>
+      <div><kbd>S</kbd> / <kbd>↓</kbd><span>滑铲钻过悬挂光门</span></div>
+      <div><kbd>P</kbd> / <kbd>Esc</kbd><span>暂停 / 继续</span></div>
+      <div><kbd>R</kbd><span>再来一局</span></div>
+      <div><kbd>M</kbd><span>静音 / 开声音</span></div>
+    </div>
+    <p class="modal-sub" style="margin-top:14px;margin-bottom:0;">💡 红色低路障只能跳过，悬挂的紫色光门必须滑铲，高大的暗色石碑只能变道躲开；青色碎片 +100，金色水晶 +250，绿色护盾可抵挡一次撞击。</p>
+    <div class="save-actions" style="margin-top:14px;grid-template-columns:1fr;">
+      <button id="replayTutorialBtn" type="button" class="soft-btn">🎓 重看新手剧情与训练</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 暂停 ============ -->
+<div id="pauseModal" class="modal-layer hidden">
+  <div class="modal-card narrow" role="dialog" aria-modal="true">
+    <div class="modal-head"><h2>⏸️ 航程暂停</h2></div>
+    <p class="modal-sub">星环暂时静止了。调整一下呼吸，随时继续。</p>
+    <label class="pause-volume"><span>🔊 音量</span><input id="pauseVolumeSlider" type="range" min="0" max="100" value="80" step="1" aria-label="游戏音量"></label>
+    <div class="save-actions" style="grid-template-columns:1fr;">
+      <button id="resumeBtn" type="button" class="soft-btn primary">▶ 继续飞行</button>
+      <button id="restartPauseBtn" type="button" class="soft-btn">🔄 重新开始</button>
+      <button id="quitBtn" type="button" class="soft-btn">🏠 返回基地</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 新手教程 · 剧情邀请 ============ -->
+<div id="tutorialStoryModal" class="modal-layer hidden" style="z-index:50;">
+  <div class="modal-card tutorial-story-card" role="dialog" aria-modal="true">
+    <button class="modal-close" data-close="tutorialStoryModal" type="button" aria-label="关闭">✕</button>
+    <div class="tut-story-kicker">TRAINING PROTOCOL · 新兵训练计划</div>
+    <h2 class="tut-story-title">星环失控，<br><span>新机长请就位！</span></h2>
+    <div class="tut-story-body">
+      <p>星历 2199 年，环绕母星的导航星环突然失稳，航道灯一盏接一盏熄灭。基地里能出动的老机长都在抢修主环……现在，只剩新注册的飞行员 <b id="tutPilotName">你</b> 离发射台最近！</p>
+      <p>别担心，这不是送命题——总控 <b>露娜</b> 会全程陪着你。完成 5 项基础训练，就能拿到航行许可和 <b>✦ 50 星尘</b> 的新人补给。</p>
+    </div>
+    <div class="tut-story-list">
+      <span>① 变道</span><span>② 跳跃</span><span>③ 滑铲</span><span>④ 闪避石碑</span><span>⑤ 收集星能</span>
+    </div>
+    <button id="tutorialStartBtn" type="button" class="cta-btn big">🚀 开始新手训练</button>
+    <button id="tutorialSkipBtn" type="button" class="soft-btn" style="width:100%;">先跳过教程，直接进基地</button>
+    <p class="micro">训练中不会真的坠毁，失败的动作可以无限重试。之后也可以在「操作说明」里重看教程。</p>
+  </div>
+</div>
+
+<!-- ============ 新手教程 · 完成 ============ -->
+<div id="tutorialDoneModal" class="modal-layer hidden" style="z-index:50;">
+  <div class="modal-card tutorial-done-card" role="dialog" aria-modal="true">
+    <div class="tut-done-icon">🎓</div>
+    <div class="tut-story-kicker">TRAINING COMPLETE</div>
+    <h2 class="tut-done-title">训练通过，航行许可已签发！</h2>
+    <p class="modal-sub">露娜：干得漂亮，新机长！航道已经为你亮起绿灯，真正的星环正在外面等你。</p>
+    <div id="tutorialReward" class="tut-reward">✦ 训练奖励 +50 星尘</div>
+    <div class="go-actions">
+      <button id="tutorialDonePlayBtn" type="button" class="soft-btn primary">🚀 开始第一局</button>
+      <button id="tutorialDoneHomeBtn" type="button" class="soft-btn">🏠 返回基地</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 皮肤商城 ============ -->
+<div id="shopModal" class="modal-layer hidden" style="z-index:52;">
+  <div class="modal-card wide skin-hub-card" role="dialog" aria-modal="true">
+    <button class="modal-close" data-close="shopModal" type="button" aria-label="关闭">✕</button>
+    <div class="modal-head"><h2>🛍️ 星环商城</h2><span id="shopBank" class="balance-pill">✦ 0 星尘</span></div>
+    <p class="modal-sub">挑一款喜欢的飞船涂装吧！左边可以拖动查看 3D 座驾；盲盒限定皮肤会标注「前往盲盒获取」。</p>
+    <div class="skin-shop-layout">
+      <div class="preview-panel">
+        <div class="preview-canvas-wrap">
+          <canvas id="shopPreviewCanvas" class="ship-preview-canvas" aria-label="皮肤 3D 预览"></canvas>
+          <span class="preview-drag-tip">🖱️ 按住拖动旋转</span>
+        </div>
+        <div class="preview-caption">
+          <div><span id="shopPreviewRarity" class="rarity-pill">普通</span><b id="shopPreviewName">深空初号</b></div>
+          <small id="shopPreviewDesc"></small>
+          <span id="shopPreviewStatus" class="owned-tag"></span>
+        </div>
+      </div>
+      <div class="shop-right">
+        <div class="subhead">✨ 全部皮肤 <small class="shop-count">共 20 款（含 3 款隐藏）</small></div>
+        <div id="shopList" class="skin-grid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 星环盲盒 ============ -->
+<div id="blindBoxModal" class="modal-layer hidden" style="z-index:53;">
+  <div class="modal-card wide skin-hub-card box-card" role="dialog" aria-modal="true">
+    <button class="modal-close" data-close="blindBoxModal" type="button" aria-label="关闭">✕</button>
+    <div class="modal-head"><h2>🎁 星环盲盒</h2><span id="boxBank" class="balance-pill">✦ 0 星尘</span></div>
+    <p class="modal-sub">每个主题盲盒藏着 4 款限定皮肤 + 1 款神秘隐藏款，还会抽到很爱说“下次一定”的星光安慰奖。先看流星颜色猜品质，十连必出史诗或以上！</p>
+    <div class="box-layout">
+      <div id="boxTabs" class="box-tabs"></div>
+      <div class="preview-panel box-preview-panel">
+        <div class="preview-canvas-wrap">
+          <canvas id="boxPreviewCanvas" class="ship-preview-canvas" aria-label="盲盒主打皮肤 3D 预览"></canvas>
+          <span class="preview-drag-tip">🖱️ 拖动查看</span>
+        </div>
+        <div class="preview-caption">
+          <div><span id="boxPreviewRarity" class="rarity-pill">传说</span><b id="boxPreviewName">星海之王</b></div>
+          <small>本期主打 · 盲盒限定</small>
+        </div>
+      </div>
+      <div class="box-info">
+        <div class="box-icon-line"><span id="boxIcon">🌙</span><h3 id="boxName">梦幻星海</h3></div>
+        <div id="boxTagline" class="box-tagline">把整片星海装进梦里</div>
+        <p id="boxDesc" class="box-desc"></p>
+        <div class="box-cost-row">
+          <span>单次开启 <b id="boxPrice1">✦ 60</b></span>
+          <span>十连开启 <b id="boxPrice10">✦ 540</b></span>
+        </div>
+        <div class="box-actions">
+          <button id="boxDraw1Btn" type="button" class="cta-btn">🎁 开启 1 次</button>
+          <button id="boxDraw10Btn" type="button" class="soft-btn primary">✨ 开启 10 次</button>
+          <button id="boxPoolBtn" type="button" class="soft-btn">📜 查看奖品</button>
+        </div>
+        <p class="micro">星光预告：蓝白→普通/安慰奖 · 亮蓝→稀有 · 紫→史诗 · 金→传说 · 虹彩→隐藏款<br>隐藏款单次概率 2%（平均 50 抽出一个）；重复皮肤自动转化为星尘返还；10 连必出史诗或以上皮肤。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 盲盒奖品一览 ============ -->
+<div id="boxPoolModal" class="modal-layer hidden" style="z-index:54;">
+  <div class="modal-card wide skin-hub-card" role="dialog" aria-modal="true">
+    <button id="boxPoolCloseBtn" class="modal-close" type="button" aria-label="返回盲盒">✕</button>
+    <div class="modal-head"><h2 id="boxPoolTitle">📜 奖品一览</h2><span id="boxPoolTag" class="balance-pill">盲盒限定</span></div>
+    <p class="modal-sub">这些皮肤都藏在这个主题盲盒里。点击「返回盲盒」继续抽取吧！</p>
+    <div id="boxPoolList" class="skin-grid pool-grid"></div>
+    <div class="save-actions" style="margin-top:14px;grid-template-columns:1fr;">
+      <button id="boxPoolBackBtn" type="button" class="soft-btn primary">← 返回盲盒</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 盲盒开奖结果 ============ -->
+<div id="gachaResultModal" class="modal-layer hidden" style="z-index:64;">
+  <div id="gachaCard" class="modal-card wide gacha-card" role="dialog" aria-modal="true">
+    <div id="gachaCinema" class="gacha-cinema hidden" aria-hidden="true">
+      <div class="gc-stars"></div>
+      <div class="gc-nebula"></div>
+      <div class="gc-gate"><i></i><i></i><i></i></div>
+      <div class="gc-pillars"></div>
+      <div id="gachaOrbs" class="gc-orbs"></div>
+      <div class="gc-burst"></div>
+      <div class="gc-rings"><i></i><i></i><i></i></div>
+      <div id="gachaHint" class="gc-hint">流星划过星海……</div>
+      <div id="gachaSecretMark" class="gc-secret-mark">隐藏款降临</div>
+      <button id="gachaSkipBtn" class="gc-skip" type="button">跳过动画 ▸</button>
+    </div>
+    <div class="card-kicker">BLIND BOX OPENED</div>
+    <h2 id="gachaTitle">✨ 开盒成功！</h2>
+    <p id="gachaSub" class="modal-sub"></p>
+    <div id="gachaResults" class="gacha-grid"></div>
+    <button id="gachaCloseBtn" type="button" class="cta-btn">收下这份惊喜</button>
+  </div>
+</div>
+
+<!-- ============ 个人主页 / 衣架 ============ -->
+<div id="profileModal" class="modal-layer hidden" style="z-index:52;">
+  <div class="modal-card wide skin-hub-card profile-card" role="dialog" aria-modal="true">
+    <button class="modal-close" data-close="profileModal" type="button" aria-label="关闭">✕</button>
+    <div class="modal-head"><h2 class="title-with-icon"><img src="__BRAND_ICON__" alt="">个人主页</h2><span id="profileRankBadge" class="balance-pill">新手机长</span></div>
+    <div class="profile-layout">
+      <aside class="profile-side">
+        <button class="profile-tab active" type="button" data-ptab="info">📝 个人信息</button>
+        <button class="profile-tab" type="button" data-ptab="wardrobe">🧥 衣架</button>
+        <button class="profile-tab" type="button" data-ptab="archive">🏆 飞行档案</button>
+        <div class="profile-mini">
+          <div id="profileMiniAvatar" class="profile-mini-avatar">🚀</div>
+          <b id="profileMiniName">飞行员</b>
+          <small id="profileMiniRank">新手机长</small>
+        </div>
+      </aside>
+      <section class="profile-content">
+        <div id="profileInfoPane" class="profile-pane">
+          <div class="profile-hero">
+            <div id="profileBigAvatar" class="profile-big-avatar">🚀</div>
+            <div class="profile-hero-text">
+              <div class="card-kicker">PILOT PROFILE</div>
+              <h3 id="profileHeroName">飞行员</h3>
+              <div id="profileHeroRank" class="profile-rank-line">新手机长</div>
+              <div class="micro">登录账号：<span id="profileLoginName">—</span>（登录代号不可修改）</div>
+            </div>
+          </div>
+          <div class="profile-form-grid">
+            <label class="profile-field"><span>昵称（展示用）</span><input id="profNickname" type="text" maxlength="12" placeholder="留空则显示登录代号" autocomplete="off"></label>
+            <div class="profile-field"><span>头像（可上传自己的图片）</span><div id="avatarChoices" class="avatar-choices"></div>
+              <div class="upload-row">
+                <input id="avatarFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+                <button id="avatarUploadBtn" type="button" class="soft-btn">📷 上传头像</button>
+                <button id="avatarResetBtn" type="button" class="soft-btn">↩ 用回 emoji</button>
+                <small class="upload-hint">PNG / JPG / WebP / GIF，原图 ≤ 8MB，自动居中裁剪并压缩到 512×512</small>
+              </div>
+            </div>
+            <div class="profile-field full"><span>个人信息背景音乐（可上传自己的音乐，打开个人主页时循环播放）</span>
+              <div class="music-box">
+                <div class="music-row"><span id="profileMusicIcon">🎵</span><b id="profileMusicName">默认 · 星河衣橱</b></div>
+                <div class="upload-row">
+                  <input id="profileMusicFile" type="file" accept="audio/*" hidden>
+                  <button id="profileMusicUploadBtn" type="button" class="soft-btn">🎧 上传音乐</button>
+                  <button id="profileMusicRemoveBtn" type="button" class="soft-btn">🗑 恢复默认音乐</button>
+                </div>
+                <small class="upload-hint">支持 MP3 / WAV / OGG / M4A / FLAC，≤ 32MB。音乐保存在浏览器本地媒体库，会随账号存档一起导出。</small>
+              </div>
+            </div>
+            <label class="profile-field full"><span>个性签名</span><textarea id="profBio" maxlength="80" rows="2" placeholder="写一句介绍自己的话吧（最多 80 字）"></textarea></label>
+            <div class="profile-field full"><span>个性标签（最多选 3 个）</span><div id="tagChoices" class="tag-choices"></div></div>
+          </div>
+          <button id="profileSaveBtn" type="button" class="cta-btn">💾 保存个人资料</button>
+        </div>
+        <div id="profileArchivePane" class="profile-pane hidden">
+          <div class="profile-hero archive-hero">
+            <div class="profile-big-avatar">🏆</div>
+            <div class="profile-hero-text">
+              <div class="card-kicker">FLIGHT ARCHIVE</div>
+              <h3>飞行档案</h3>
+              <div class="profile-rank-line">当前军衔：<span id="archRank">新手机长</span></div>
+            </div>
+          </div>
+          <div class="stats-grid archive-stats">
+            <div class="stat-cell"><span>最高得分</span><b id="stBest">0</b></div>
+            <div class="stat-cell"><span>最远距离</span><b id="stBestDist">0m</b></div>
+            <div class="stat-cell"><span>累计飞行</span><b id="stRuns">0 次</b></div>
+            <div class="stat-cell"><span>累计里程</span><b id="stTotalDist">0m</b></div>
+            <div class="stat-cell"><span>收集星能</span><b id="stPickups">0</b></div>
+            <div class="stat-cell"><span>累计星尘</span><b id="stStardust">0</b></div>
+          </div>
+          <div class="subhead">🏅 飞行徽章</div>
+          <div id="achList" class="ach-grid"></div>
+        </div>
+        <div id="wardrobePane" class="profile-pane hidden">
+          <div class="wardrobe-layout">
+            <div class="preview-panel wardrobe-preview">
+              <div class="preview-canvas-wrap">
+                <canvas id="wardrobePreviewCanvas" class="ship-preview-canvas" aria-label="衣架 3D 预览"></canvas>
+                <div class="wardrobe-owner"><span id="wardrobeOwnerAvatar" class="wardrobe-avatar">🚀</span><div><b id="wardrobeOwnerName">飞行员</b><small id="wardrobeOwnerRank">新手机长</small></div></div>
+                <span class="preview-drag-tip">🖱️ 拖动查看</span>
+              </div>
+              <div class="preview-caption">
+                <div><span id="wardrobePreviewRarity" class="rarity-pill">普通</span><b id="wardrobePreviewName">深空初号</b></div>
+                <span id="wardrobeEquipState" class="owned-tag"></span>
+              </div>
+              <button id="wardrobeEquipBtn" type="button" class="cta-btn" style="width:100%;margin-top:8px;">👗 穿上这件皮肤</button>
+            </div>
+            <div class="wardrobe-right">
+              <div class="subhead">🧥 我的衣架 <span id="wardrobeOwnedCount" class="admin-count"></span></div>
+              <p class="micro">点击已拥有的皮肤可以在这里预览并穿上。去商城购买或者抽盲盒可以收集更多皮肤。</p>
+              <div id="wardrobeGrid" class="skin-grid single"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 管理员登录 ============ -->
+<div id="adminLoginModal" class="modal-layer hidden" style="z-index:55;">
+  <div class="modal-card narrow" role="dialog" aria-modal="true">
+    <button class="modal-close" data-close="adminLoginModal" type="button" aria-label="关闭">✕</button>
+    <div class="modal-head"><h2>🛡️ 管理员后台</h2></div>
+    <p class="modal-sub">这里是本机数据管理入口。请输入管理员密码进入控制台。</p>
+    <label class="field"><span>管理员密码</span><input id="adminPass" type="password" maxlength="40" placeholder="请输入管理员密码" autocomplete="off"></label>
+    <div id="adminError" class="form-error" role="alert"></div>
+    <button id="adminLoginBtn" type="button" class="cta-btn">进入管理后台</button>
+    <p class="micro">默认密码：<code>123456</code>（首次登录后可在后台修改）。管理员权限仅用于管理本机玩家存档。</p>
+  </div>
+</div>
+
+<!-- ============ 管理员后台 ============ -->
+<div id="adminModal" class="modal-layer hidden" style="z-index:56;">
+  <div class="modal-card admin-card" role="dialog" aria-modal="true">
+    <button class="modal-close" data-close="adminModal" type="button" aria-label="关闭">✕</button>
+    <div class="modal-head"><h2>🛡️ 星环管理后台</h2><span class="balance-pill admin-pill">ADMIN</span></div>
+    <p class="modal-sub">本机玩家数据管理台。所有修改类操作都会先弹出二次确认；重要操作前建议先导出备份。</p>
+    <div id="adminStats" class="admin-stats"></div>
+    <div class="admin-toolbar">
+      <button id="adminRefreshBtn" type="button" class="soft-btn">🔄 刷新列表</button>
+      <button id="adminExportAllBtn" type="button" class="soft-btn primary">⬇️ 导出所有玩家数据</button>
+      <button id="adminImportAddBtn" type="button" class="soft-btn">📥 追加导入玩家数据</button>
+      <button id="adminImportReplaceBtn" type="button" class="soft-btn">📤 覆盖导入玩家数据</button>
+      <button id="adminClearItemsBtn" type="button" class="soft-btn danger">🧹 清除所有玩家道具</button>
+      <button id="adminChangePassBtn" type="button" class="soft-btn">🔑 修改管理员密码</button>
+      <button id="adminDeleteAllBtn" type="button" class="soft-btn danger">💣 删除所有玩家数据</button>
+    </div>
+    <p class="admin-tip">追加导入 = 只加入不存在的玩家，不动已有玩家；覆盖导入 = 先清空现有全部玩家再导入；清除道具 = 重置所有玩家的机库升级等级（星尘与记录保留）。</p>
+    <div class="subhead">玩家列表 <span id="adminCount" class="admin-count"></span></div>
+    <div id="adminPlayerList" class="admin-player-list"></div>
+    <input id="adminImportFile" type="file" accept=".json,application/json" class="hidden">
+  </div>
+</div>
+
+<!-- ============ 管理员 · 修改玩家 ============ -->
+<div id="adminEditModal" class="modal-layer hidden" style="z-index:58;">
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <button class="modal-close" data-close="adminEditModal" type="button" aria-label="关闭">✕</button>
+    <div class="modal-head"><h2>✏️ 修改玩家数据</h2></div>
+    <div class="admin-edit-name">飞行员：<b id="editPlayerName">—</b></div>
+    <div class="admin-form-grid">
+      <label class="field"><span>最高得分</span><input id="editBest" type="number" min="0" step="1"></label>
+      <label class="field"><span>最远距离 (m)</span><input id="editBestDistance" type="number" min="0" step="1"></label>
+      <label class="field"><span>累计飞行次数</span><input id="editTotalRuns" type="number" min="0" step="1"></label>
+      <label class="field"><span>累计里程 (m)</span><input id="editTotalDistance" type="number" min="0" step="1"></label>
+      <label class="field"><span>累计拾取星能</span><input id="editTotalPickups" type="number" min="0" step="1"></label>
+      <label class="field"><span>累计获得星尘</span><input id="editTotalStardust" type="number" min="0" step="1"></label>
+      <label class="field"><span>星尘余额</span><input id="editStardust" type="number" min="0" step="1"></label>
+      <label class="field"><span>最高连击</span><input id="editMaxCombo" type="number" min="0" step="1"></label>
+      <label class="field"><span>引擎校准等级 (0-8)</span><input id="editEngine" type="number" min="0" max="8" step="1"></label>
+      <label class="field"><span>护盾核心等级 (0-3)</span><input id="editShield" type="number" min="0" max="3" step="1"></label>
+      <label class="field"><span>磁吸线圈等级 (0-4)</span><input id="editMagnet" type="number" min="0" max="4" step="1"></label>
+    </div>
+    <p id="editAchievements" class="admin-tip"></p>
+    <button id="adminEditSaveBtn" type="button" class="cta-btn">💾 保存修改</button>
+  </div>
+</div>
+
+<!-- ============ 管理员 · 修改密码 ============ -->
+<div id="adminPassModal" class="modal-layer hidden" style="z-index:58;">
+  <div class="modal-card narrow" role="dialog" aria-modal="true">
+    <button class="modal-close" data-close="adminPassModal" type="button" aria-label="关闭">✕</button>
+    <div class="modal-head"><h2>🔑 修改管理员密码</h2></div>
+    <p class="modal-sub">默认密码是 123456。修改后只以加盐哈希保存在本机浏览器中，请牢记新密码。</p>
+    <label class="field"><span>新密码</span><input id="newAdminPass" type="password" maxlength="40" placeholder="至少 4 位" autocomplete="new-password"></label>
+    <label class="field"><span>确认新密码</span><input id="newAdminPass2" type="password" maxlength="40" placeholder="再输一次" autocomplete="new-password"></label>
+    <div id="adminPassError" class="form-error"></div>
+    <button id="adminPassSaveBtn" type="button" class="cta-btn">保存新密码</button>
+  </div>
+</div>
+
+<!-- ============ 结算 ============ -->
+<div id="gameover" class="gameover-layer hidden">
+  <div class="go-card">
+    <div class="go-kicker">FLIGHT REPORT</div>
+    <h2 class="go-title">本次航程结束</h2>
+    <div id="goSub" class="go-sub">星环还在等你再次出发。</div>
+    <div id="goRecord" class="new-record hidden">✦ 新纪录 ✦</div>
+    <div class="go-score" id="goScore">0</div>
+    <div id="goEarned" class="go-earned"></div>
+    <div class="go-stats">
+      <div class="go-stat"><span>飞行距离</span><b id="goDist">0m</b></div>
+      <div class="go-stat"><span>星能拾取</span><b id="goPickups">0</b></div>
+      <div class="go-stat"><span>最高连击</span><b id="goCombo">0</b></div>
+      <div class="go-stat"><span>护盾抵挡</span><b id="goBlocks">0</b></div>
+    </div>
+    <div id="goUnlocks" class="go-unlocks"></div>
+    <div class="go-actions">
+      <button id="retryBtn" type="button" class="soft-btn primary">🚀 再来一次</button>
+      <button id="homeBtn" type="button" class="soft-btn">🏠 返回基地</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 通用确认框 ============ -->
+<div id="confirmModal" class="modal-layer hidden" style="z-index:60;">
+  <div class="modal-card narrow" role="dialog" aria-modal="true">
+    <div class="modal-head"><h2 id="confirmTitle">确认</h2></div>
+    <p id="confirmMsg" class="modal-sub"></p>
+    <div class="save-actions">
+      <button id="confirmNo" type="button" class="soft-btn">取消</button>
+      <button id="confirmYes" type="button" class="soft-btn danger">确定</button>
+    </div>
+  </div>
+</div>
+
+<div id="toastWrap"></div>
+<!-- 手机竖屏遮罩：提示并把手机转成横屏 -->
+<div id="rotateGate" class="rotate-gate" role="alertdialog" aria-modal="true" aria-label="请横屏游玩">
+  <div class="rotate-phone" aria-hidden="true">📱</div>
+  <h2>请把手机横过来</h2>
+  <p>《星环疾驰》只支持横屏游玩。<br>横过来视野更宽，虚拟按键也更好按。</p>
+  <button id="rotateLockBtn" type="button">🔄 一键横屏全屏</button>
+  <p class="rotate-hint-small">如果没有自动旋转，请打开手机的“自动旋转屏幕”</p>
+</div>
+<div id="webglError" class="modal-layer hidden" style="z-index:90;">
+  <div class="modal-card narrow" style="text-align:center;">
+    <h2 style="margin:0 0 10px;">无法启动 3D 画面</h2>
+    <p class="modal-sub">这个浏览器没有开启 WebGL 或显卡驱动不支持。请换用新版 Edge / Chrome 浏览器，并确认没有禁用硬件加速。</p>
+  </div>
+</div>

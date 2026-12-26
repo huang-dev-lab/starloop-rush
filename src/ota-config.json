@@ -1,0 +1,10 @@
+{
+  "version": "1.1.0",
+  "manifest_url": "",
+  "auto_download": true,
+  "check_on_start": true,
+  "notes": [
+    "加入自动更新功能：首次安装这版后，以后打开游戏会自动检查并升级",
+    "更新只替换游戏本体，账号、存档、皮肤与本地音乐都会保留"
+  ]
+}
