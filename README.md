@@ -1,5 +1,7 @@
 # 星环疾驰 · STARLOOP RUSH
 
+[English README](README.en.md) · [MIT License](LICENSE)
+
 一个纯离线、单 HTML 文件的 3D 霓虹太空跑酷游戏。直接双击 `星环疾驰-原版网页.html` 用现代浏览器打开即可玩，不需要联网、不需要安装依赖、不需要本地服务器。整个游戏引擎是手写的原生 WebGL，没有使用 Three.js 或其它第三方库；所有代码、样式、脚本、字体与网页图标都内联在同一个文件里，按钮与音乐也完全离线。原版带**可选 OTA 自动更新**：只有开发者填了更新源地址后才会联网检查；不填或离线时完全不影响游玩。
 
 给同学看介绍和版本区别用 `星环疾驰-游戏介绍.html`：同样是单文件离线网页，内嵌了原版图标与高清实机截图，写着玩法、上手指南和两个启动入口的区别。只是自己留着开发参考的 `README.md` 可以不用发给同学。
@@ -166,3 +168,7 @@ python 发布\OTA服务端\构建发布.py --version 1.1.1 --manifest-url https:
 - 离线游玩不依赖网络、无第三方 CDN、不加载远程脚本。原版仅在 `src/ota-config.json` 配置了 `manifest_url` 时请求该更新源（获取版本清单和 HTTPS 更新包）；Toy 版不含 OTA 代码。更新源请只填写你信任的 HTTPS 地址。
 - 账号数据、管理员密码都只保存在当前浏览器的 localStorage，上传的个人音乐在 IndexedDB，导出的 JSON 文件由你自己保管。
 - 网页标签栏图标（favicon）是内联的 PNG；Windows 桌面上的 `星环疾驰.ico` 可用作快捷方式图标。
+
+## 开源协议
+
+本项目以 [MIT License](LICENSE) 开源，© 2026 huang-dev-lab。`src/vendor/` 中的昼夜切换按钮来自 [Xiumuzaidiao/Day-night-toggle-button](https://github.com/Xiumuzaidiao/Day-night-toggle-button)，遵循其自带的 ISC 协议（见 `src/vendor/LICENSE`）。
