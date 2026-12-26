@@ -28,13 +28,15 @@
 把整个 `星环疾驰` 文件夹放在 D 盘或 E 盘后，有两种打开方式：
 
 - **原版网页（`StarloopRush.html`）**：直接双击，用你平时的浏览器打开。数据保存在当前浏览器默认的用户目录（通常在 C 盘）；机房电脑如果关机还原 C 盘，进度可能会被清掉，记得把导出的 JSON 备份放到 D/E 盘。
-- **独立存档版（二合一）（`StarloopRush-Portable.bat`）**：双击运行这一个文件，它会做两件事：① 用游戏文件夹里的 `StarloopEdgeProfile` 作为 Edge 的独立用户目录启动 Edge；② 打开游戏网页。这样 `localStorage` 和 `IndexedDB` 都跟着放在 D/E 盘上的 `StarloopEdgeProfile` 里，不会随 C 盘还原被清掉。第一次用独立存档版时数据是空的，先在原版网页里导出 JSON，再在独立存档版里导入即可。
+- **独立存档版（二合一）（`StarloopRush-Portable.bat`）**：双击运行这一个文件，它会做三件事：① 调用同目录的 `StarloopRush-Update.ps1` 做**磁盘级更新**（见下方）；② 用游戏文件夹里的 `StarloopEdgeProfile` 作为 Edge 的独立用户目录启动 Edge；③ 打开游戏网页。这样 `localStorage` 和 `IndexedDB` 都跟着放在 D/E 盘上的 `StarloopEdgeProfile` 里，不会随 C 盘还原被清掉。第一次用独立存档版时数据是空的，先在原版网页里导出 JSON，再在独立存档版里导入即可。
 
 > 说明：浏览器安全的限制使纯 `.html` 无法自己指定 Edge 的用户数据目录，所以“独立存档版”必须由这个 `.bat` 启动，两个入口共用同一份游戏 HTML。以后请一直用同一个入口，否则看不到另一份存档。
 
 ## 自动更新（OTA）
 
 原版网页自带一个轻量的单文件自动更新器（Toy 版不包含）。它只替换游戏 HTML 本体，**账号、存档、皮肤、星尘、本地音乐、管理员数据不会丢**——这些在浏览器的 localStorage / IndexedDB 里，不在被替换的文件里。
+
+> **⚠️ 机房会清理浏览器缓存时**：单 HTML 的 OTA 新版缓存在浏览器 `localStorage` 里，缓存被清理后会退回旧版。这种电脑请用 **`StarloopRush-Portable.bat`** 启动：它会先运行 `StarloopRush-Update.ps1`，从更新源下载新版 HTML 到**磁盘**，校验大小、SHA-256 和版本标记后把旧文件备份为 `StarloopRush.html.bak` 并替换 `StarloopRush.html`，再启动 Edge 的独立存档目录 `StarloopEdgeProfile`。这样即使浏览器缓存被清，游戏文件和存档也留在放游戏的 D/E 盘目录里。前提是该目录**可写且不被还原**；如果学校整盘还原或不给写权限，任何本地更新/存档都留不住，只能每次重新拷贝。
 
 - **首次接入**：以前发出去的旧文件没有更新器，必须把带 OTA 的 `StarloopRush.html` 重新发给同学**一次**；之后才有自动更新。只需发给同一个入口（独立存档版用户仍然双击 .bat，它打开的还是这份已更新 HTML）。
 - **工作方式**：打开原版网页后约 1.4 秒自动检查（也可点 `StarloopRush.html` 首页底部的「⟳ 检查更新」或查看「更新中心」）；发现更高版本时自动下载，用 SHA-256 校验，校验通过后提示「新版本已就绪 · 点此重启更新」，点击后 `ota-boot.js` 用缓存的新版 HTML 替换当前页；就算不点，下次打开也会自动用新版。离线/网络失败/清单损坏/校验不过都不会影响旧版运行。新版若启动中途失败会被记成坏版本并自动回退旧文件。
@@ -157,7 +159,8 @@ python release\ota-server\build_release.py --version 1.1.1 --manifest-url https:
 ```
 星环疾驰/
 ├── StarloopRush.html          ← 原版网页，全部 CSS/JS/图标都内联，双击开玩
-├── StarloopRush-Portable.bat ← 用独立 Edge 配置启动游戏（存档在 StarloopEdgeProfile，可放 D/E 盘）
+├── StarloopRush-Portable.bat ← 用独立 Edge 配置启动游戏（存档在 StarloopEdgeProfile，可放 D/E 盘；会先运行磁盘更新器）
+├── StarloopRush-Update.ps1    ← PowerShell 磁盘级 OTA：校验并替换本地 StarloopRush.html（备份 .bak）
 ├── StarloopRush-Intro.html          ← 给同学看的单文件图文介绍（玩法、截图、两个版本的区别、上手指南）
 ├── StarloopRush.ico      ← Windows 图标（桌面也放了一份）
 ├── README.md        ← 开发与完整说明（同学不用打开，看上面的介绍 HTML 即可）

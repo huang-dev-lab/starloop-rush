@@ -60,7 +60,7 @@ Open the [**GitHub Pages portal**](https://huang-dev-lab.github.io/starloop-rush
 2. Double-click → opens in Edge / Chrome / Firefox.
 3. That's it. The original build already includes the OTA client, preconfigured to the GitHub Pages update feed.
 
-> **Portable save mode:** run [`StarloopRush-Portable.bat`](StarloopRush-Portable.bat) on Windows. It launches Edge with a local profile folder next to the game, so saves live in the game folder and survive browser resets.
+> **Portable save mode:** run [`StarloopRush-Portable.bat`](StarloopRush-Portable.bat) on Windows. It runs the PowerShell disk updater [`StarloopRush-Update.ps1`](StarloopRush-Update.ps1), then launches Edge with a local profile folder next to the game, so saves live in the game folder and survive browser resets.
 
 ### Controls
 
@@ -80,6 +80,8 @@ The original build checks for new versions on startup. You can also press **Chec
 - Offline, network failures, bad manifests or mismatched hashes never break the current version.
 - A broken cached build is automatically marked bad and the previous version is restored.
 - The Bilibili Toy build strips OTA code; it is intended as a standalone release.
+
+> **⚠️ If the PC clears browser storage/cache (e.g. school lab computers):** the in-HTML OTA cache lives in `localStorage`, so it falls back to the old on-disk HTML when storage is wiped. Launch the game with **`StarloopRush-Portable.bat`** instead: it runs the PowerShell disk updater `StarloopRush-Update.ps1` first. The updater downloads the new HTML to a temporary file on disk, verifies its size, SHA-256 and embedded version marker, backs up the old file as `StarloopRush.html.bak`, replaces `StarloopRush.html`, and only then starts Edge with the portable `StarloopEdgeProfile` folder. Both the game and saves stay on the persistent D/E drive folder even when browser cache is wiped. This requires a **writable, non-restored folder**; if the whole drive is reset or locked down, local updates/saves cannot persist.
 
 **For friends with pre-OTA files:** send them this version once. After that, future updates are automatic.
 
@@ -109,7 +111,8 @@ Language is remembered per browser. The default experience is **English**; switc
 ```text
 星环疾驰/
 ├── StarloopRush.html              # ⭐ Ready-to-play single-file game (English default, OTA enabled)
-├── StarloopRush-Portable.bat      # Windows portable-save launcher
+├── StarloopRush-Portable.bat      # Windows portable-save launcher (runs the disk updater first)
+├── StarloopRush-Update.ps1        # Disk-level OTA updater: verify and replace local StarloopRush.html (keeps .bak)
 ├── StarloopRush-Intro.html        # Rich standalone intro page with screenshots
 ├── StarloopRush.ico               # App icon
 ├── release/

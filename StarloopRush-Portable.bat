@@ -15,5 +15,8 @@ if not exist "%GAME%" (
   pause
   exit /b 1
 )
+if exist "%~dp0StarloopRush-Update.ps1" (
+  powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0StarloopRush-Update.ps1" -GamePath "%GAME%"
+)
 start "" "%EDGE%" --user-data-dir="%PROFILE%" --no-first-run --no-default-browser-check "%GAME%"
 endlocal
