@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星环疾驰 · STARLOOP RUSH — 开源单文件 3D 霓虹跑酷</title>
+<meta name="description" content="星环疾驰 STARLOOP RUSH：手写 WebGL 的单文件 3D 霓虹太空跑酷。20 款皮肤、星环盲盒、本地账号存档、可选的 GitHub Pages 自动更新。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%2341e8ff'/%3E%3Cstop offset='1' stop-color='%23ff5bd8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b0b24'/%3E%3Cpath d='M32 6l6 20 20 6-20 6-6 20-6-20-20-6 20-6z' fill='url(%23g)'/%3E%3C/svg%3E">
+<style>
+  :root{--bg:#07071c;--ink:#eef2ff;--muted:#9ba6cf;--line:rgba(150,170,255,.18);--cyan:#42e8ff;--pink:#ff5bd8;--purple:#8b6cff}
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+  body{overflow-x:hidden;background:radial-gradient(900px 600px at 18% -8%,rgba(66,232,255,.2),transparent 60%),radial-gradient(900px 700px at 92% 8%,rgba(139,108,255,.22),transparent 58%),radial-gradient(800px 600px at 50% 112%,rgba(255,91,216,.16),transparent 60%),var(--bg)}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 28% 64%,#bfefff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 71% 23%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 84% 72%,#ffd7f4 50%,transparent 51%),radial-gradient(1px 1px at 46% 39%,#c7d2ff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 60% 86%,#fff 50%,transparent 51%);background-repeat:no-repeat}
+  main{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:clamp(28px,6vw,72px) 22px 40px}
+  .hero{min-height:calc(100vh - 110px);display:flex;flex-direction:column;justify-content:center}
+  .brand{display:inline-flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.28em;color:#c9d4ff;font-weight:700}
+  .brand svg{width:40px;height:40px;filter:drop-shadow(0 0 14px rgba(66,232,255,.55))}
+  .tag{display:inline-flex;align-items:center;gap:8px;margin-top:34px;padding:8px 15px;border:1px solid var(--line);border-radius:999px;background:rgba(18,21,55,.55);color:#c6d4ff;font-size:13px;letter-spacing:.06em;width:fit-content}
+  .tag i{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+  h1{font-size:clamp(58px,12vw,152px);line-height:.94;letter-spacing:-.03em;margin:26px 0 10px;font-weight:900;background:linear-gradient(100deg,#d9fbff 0%,#49eaff 32%,#8b9cff 55%,#ff6edf 88%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 10px 42px rgba(80,130,255,.25));width:fit-content}
+  .sub{font-size:clamp(12px,1.6vw,16px);letter-spacing:.52em;color:#9aabe4;margin-bottom:22px}
+  .lede{font-size:clamp(17px,2.2vw,23px);line-height:1.65;color:#d8e0ff;max-width:760px;margin:0 0 26px}
+  .lede b{color:#fff}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;margin:4px 0 26px}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:14px 24px;border-radius:14px;border:1px solid var(--line);background:rgba(18,21,55,.62);color:#e8edff;text-decoration:none;font-size:16px;font-weight:700;transition:transform .16s ease,border-color .16s ease,background .16s ease}
+  .btn:hover{transform:translateY(-2px);border-color:rgba(110,220,255,.6);background:rgba(28,32,76,.8)}
+  .btn.primary{border:0;color:#081126;background:linear-gradient(100deg,#42e8ff,#a790ff 52%,#ff65dc);box-shadow:0 14px 40px rgba(102,160,255,.35)}
+  .btn.primary:hover{filter:brightness(1.08)}
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 42px;padding:0;list-style:none}
+  .chips li{padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:rgba(10,13,38,.55);color:#b7c4ef;font-size:13px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .card{border:1px solid var(--line);border-radius:18px;background:linear-gradient(160deg,rgba(24,27,66,.76),rgba(12,14,40,.62));padding:18px 18px 17px;min-height:142px}
+  .card .n{font-size:12px;letter-spacing:.18em;color:#7e8fc4;font-weight:700}
+  .card h3{margin:9px 0 7px;font-size:17px}
+  .card p{margin:0;color:var(--muted);font-size:13px;line-height:1.65}
+  .card a{color:#9fe9ff;text-decoration:none}
+  footer{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;color:#7f8cba;font-size:12px}
+  footer a{color:#a9bdf5;text-decoration:none}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}.hero{min-height:auto;padding-top:10px}.sub{letter-spacing:.34em}.chips{margin-bottom:30px}}
+</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <div class="brand">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#42e8ff"/><stop offset="1" stop-color="#ff5bd8"/></linearGradient></defs><circle cx="32" cy="32" r="24" fill="none" stroke="rgba(130,160,255,.45)" stroke-width="2"/><ellipse cx="32" cy="32" rx="27" ry="10" fill="none" stroke="url(#lg)" stroke-width="3" transform="rotate(-22 32 32)"/><path d="M32 8l5 19 19 5-19 5-5 19-5-19-19-5 19-5z" fill="url(#lg)"/></svg>
+      <span>STARLOOP RUSH</span>
+    </div>
+    <div class="tag"><i></i>开源 · 单文件 · 3D 霓虹太空跑酷</div>
+    <h1>星环疾驰</h1>
+    <div class="sub">STARLOOP RUSH</div>
+    <p class="lede">星环正在失控。<b>握紧引擎，再快一点。</b><br>手写 WebGL 引擎、实时合成 Synthwave 音乐、单 HTML 文件，双击即玩。</p>
+    <div class="actions">
+      <a class="btn primary" href="ota/game.html">▶ 立即游玩</a>
+      <a class="btn" href="https://github.com/huang-dev-lab/starloop-rush/releases/latest">⬇ 下载到电脑</a>
+      <a class="btn" href="https://github.com/huang-dev-lab/starloop-rush">★ GitHub 源码</a>
+    </div>
+    <ul class="chips">
+      <li>🧊 零依赖 · 零框架</li><li>🎨 20 款飞船涂装</li><li>🎁 盲盒与隐藏款</li><li>🏆 本地存档 / 账号 / 排行</li><li>🔄 OTA 自动更新</li><li>📖 MIT 开源</li>
+    </ul>
+    <div class="grid">
+      <div class="card"><div class="n">01 / PLAY</div><h3>在线即玩</h3><p>点「立即游玩」直接进入最新版。它会从 <a href="ota/manifest.json">ota/manifest.json</a> 自动检查更新，账号与存档保存在你自己的浏览器里。</p></div>
+      <div class="card"><div class="n">02 / DOWNLOAD</div><h3>离线带走</h3><p>去 <a href="https://github.com/huang-dev-lab/starloop-rush/releases/latest">Releases</a> 下载单个 HTML 与完整压缩包。没有网络也能玩，进度导出为 JSON 可跨设备备份。</p></div>
+      <div class="card"><div class="n">03 / OPEN SOURCE</div><h3>MIT 开源</h3><p>代码、文档、更新源都在 <a href="https://github.com/huang-dev-lab/starloop-rush">GitHub 仓库</a>。欢迎提 Issue、Fork、改进或分享给同学。</p></div>
+    </div>
+    <footer><span>© 2026 huang-dev-lab · MIT License · 星环疾驰 STARLOOP RUSH</span><span><a href="https://github.com/huang-dev-lab/starloop-rush#readme">README</a> · <a href="https://github.com/huang-dev-lab/starloop-rush/blob/main/LICENSE">License</a> · <a href="https://huang-dev-lab.github.io/starloop-rush/ota/manifest.json">OTA manifest</a></span></footer>
+  </section>
+</main>
+</body>
+</html>
