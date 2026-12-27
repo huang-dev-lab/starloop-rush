@@ -5,6 +5,16 @@ __pycache__/
 # 本地测试截图/临时文件（体积大，不进开源仓库）
 tests/
 release/ota-server/site/
+android_app/.dart_tool/
+android_app/.flutter-plugins-dependencies
+android_app/build/
+android_app/android/.gradle/
+android_app/android/.kotlin/
+android_app/android/local.properties
+android_app/android/app/build/
+android_app/android/**/build/
+share/
+*.apk
 
 # 系统文件
 Thumbs.db

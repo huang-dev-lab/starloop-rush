@@ -1,12 +1,12 @@
-/* 星环疾驰 · 界面双语层（默认 English，可切换中文）
+/* 星环疾驰 · 界面双语层（默认中文，可切换 English）
  * 不修改业务数据：只翻译 DOM 文本与提示属性，并把用户自定义内容排除在外。 */
 (function () {
   'use strict';
   var KEY = 'starloop_lang';
   var EN = window.__STARLOOP_EN__ || {};
   var keys = Object.keys(EN).filter(function (k) { return k; }).sort(function (a, b) { return b.length - a.length; });
-  var lang = 'en';
-  try { lang = localStorage.getItem(KEY) === 'zh' ? 'zh' : 'en'; } catch (e) {}
+  var lang = 'zh';
+  try { lang = localStorage.getItem(KEY) === 'en' ? 'en' : 'zh'; } catch (e) {}
   var NO_TRANSLATE = /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|CODE|PRE)$/;
   var USER_IDS = { welcomeName: 1, profileHeroName: 1, profileLoginName: 1, profileBigAvatar: 1, wardrobeOwnerName: 1, saveName: 1, editPlayerName: 1, profileLogin: 1 };
   var originals = new WeakMap();

@@ -1,11 +1,12 @@
 {
-  "version": "1.2.0",
+  "version": "1.2.1",
   "manifest_url": "https://huang-dev-lab.github.io/starloop-rush/ota/manifest.json",
   "auto_download": true,
   "check_on_start": true,
   "notes": [
-    "Full English UI with instant English / 中文 switch (E · 中 or L key)",
-    "GitHub Pages portal now in English / 中文, refreshed README and English project paths",
-    "English is now the default experience; saves, accounts and OTA data are preserved"
+    "电脑端与 GitHub Pages 公版统一：默认中文界面，右上角仍可切换 English / 中文",
+    "升级后会保留账号、存档、星尘、皮肤与本地音乐，不再把界面换回英文",
+    "新增 Android APK；微信 / QQ 内置浏览器打开时提示切换到系统浏览器",
+    "全平台署名：© 2026 黄帅钧（huang-dev-lab）· 星环疾驰 STARLOOP RUSH"
   ]
 }

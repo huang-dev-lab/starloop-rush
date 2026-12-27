@@ -17,30 +17,31 @@
 
 </div>
 
-一个纯离线、单 HTML 文件的 3D 霓虹太空跑酷游戏。直接双击 `StarloopRush.html` 用现代浏览器打开即可玩，不需要联网、不需要安装依赖、不需要本地服务器。整个游戏引擎是手写的原生 WebGL，没有使用 Three.js 或其它第三方库；所有代码、样式、脚本、字体与网页图标都内联在同一个文件里，按钮与音乐也完全离线。原版带**可选 OTA 自动更新**：只有开发者填了更新源地址后才会联网检查；不填或离线时完全不影响游玩。
+一个纯离线、单 HTML 文件的 3D 霓虹太空跑酷游戏。直接双击 `StarloopRush.html` 用现代浏览器打开即可玩，不需要联网、不需要安装依赖、不需要本地服务器。整个游戏引擎是手写的原生 WebGL，没有使用 Three.js 或其它第三方库；所有代码、样式、脚本、字体与网页图标都内联在同一个文件里，按钮与音乐也完全离线。公版默认**简体中文**，右上角 `E / 中` 可切换 English；内置 OTA 自动更新，更新后会保留你的语言选择。
 
-第一次拿到文件夹先看根目录的 [`使用说明.txt`](使用说明.txt)（中英双语）：用几句话说清 `StarloopRush-Portable.bat` 和 `StarloopRush-Update.ps1` 是干什么的、有还原精灵 / 还原卡 / 会清理浏览器缓存的机房电脑为什么建议双击 `.bat`、存档在哪里以及怎么用 JSON 备份。
+第一次拿到文件夹先看根目录的 [`使用说明.txt`](使用说明.txt)：用几句话说清网页、Windows 单脚本和 Android 怎么用、独立存档在哪里。
 
-给同学看介绍和版本区别用 `StarloopRush-Intro.html`：同样是单文件离线网页，内嵌了原版图标与高清实机截图，写着玩法、上手指南和两个启动入口的区别。只是自己留着开发参考的 `README.md` 可以不用发给同学。
+给同学看介绍和上手指南用 `StarloopRush-Intro.html`：同样是单文件离线网页，内嵌了原版图标与高清实机截图，写着玩法、电脑 / 网页 / Android 各端入口和微信/QQ 内置浏览器提示。只是自己留着开发参考的 `README.cn.md` / `README.md` 可以不用发给同学。
 
 右上角的日月切换开关使用了开源项目 [Day-night-toggle-button v4.0](https://github.com/Xiumuzaidiao/Day-night-toggle-button)（作者 Xiumuzaidiao，ISC 协议），保留了原版的日夜滑动与小星星/云朵动画；其协议全文已内联在 `StarloopRush.html` 与 `src/vendor/LICENSE` 中。
 
-## 两个启动入口
+## 电脑、网页和手机
 
-把整个 `星环疾驰` 文件夹放在 D 盘或 E 盘后，有两种打开方式：
+**公版只有一个**：`StarloopRush.html`（默认中文、带 OTA），所有入口都用它或它的构建产物，不再分叉“中文特供版”。把整个文件夹放在 D 盘或 E 盘后：
 
-- **原版网页（`StarloopRush.html`）**：直接双击，用你平时的浏览器打开。数据保存在当前浏览器默认的用户目录（通常在 C 盘）；机房电脑如果关机还原 C 盘，进度可能会被清掉，记得把导出的 JSON 备份放到 D/E 盘。
-- **独立存档版（二合一）（`StarloopRush-Portable.bat`）**：双击运行这一个文件，它会做三件事：① 调用同目录的 `StarloopRush-Update.ps1` 做**磁盘级更新**（见下方）；② 用游戏文件夹里的 `StarloopEdgeProfile` 作为 Edge 的独立用户目录启动 Edge；③ 打开游戏网页。这样 `localStorage` 和 `IndexedDB` 都跟着放在 D/E 盘上的 `StarloopEdgeProfile` 里，不会随 C 盘还原被清掉。第一次用独立存档版时数据是空的，先在原版网页里导出 JSON，再在独立存档版里导入即可。
+- **网页公版（`StarloopRush.html` / GitHub Pages）**：直接用浏览器打开，最轻量；数据保存在当前浏览器里，支持导出 JSON。GitHub Pages 上的在线版和本地 `StarloopRush.html` 是同一份中文默认公版，手机浏览器也能直接玩。
+- **Windows 单脚本 + 网页（`StarloopRush-Portable.bat`）**：一个 `.bat` 内含启动与磁盘更新逻辑，不需要 `.ps1` 或 exe。启动前先从更新源下载新版公版 `StarloopRush.html` 到磁盘，校验 SHA-256、备份 `.bak` 后替换，再用独立 Edge 配置 `StarloopEdgeProfile` 打开同一个网页文件；断网就用当前文件。这样即使浏览器缓存被清、机房还原 C 盘，游戏文件和存档都留在 D/E 盘。首次使用独立配置时是空存档，可先在网页版导出 JSON 再导入。
+- **Android APK（`StarloopRush.apk`）**：Flutter WebView 离线壳，内置同一份 `StarloopRush.html`，无需服务器，横屏全屏；只支持 Android，iOS 不在本版范围内。也可以不装 APK，直接用手机浏览器打开 `StarloopRush.html`。如从微信/QQ 内置浏览器打开，会提示“请在浏览器中打开”（这两个 App 的 WebView 通常不支持本地 HTML 的完整能力/本地存储，复制链接去系统浏览器打开即可）。
 
-> 说明：浏览器安全的限制使纯 `.html` 无法自己指定 Edge 的用户数据目录，所以“独立存档版”必须由这个 `.bat` 启动，两个入口共用同一份游戏 HTML。以后请一直用同一个入口，否则看不到另一份存档。
+> 说明：浏览器安全的限制使纯 `.html` 无法自己指定 Edge 的用户数据目录，所以独立存档由单脚本 `StarloopRush-Portable.bat` 启动；网页版与独立存档版的浏览器存储互相隔离，请一直用同一个入口，或通过 JSON 导出/导入迁移。电脑端只需这个脚本 + 公版网页，不需要 exe，也不再需要另一个 `.ps1` 文件。
 
 ## 自动更新（OTA）
 
-原版网页自带一个轻量的单文件自动更新器（Toy 版不包含）。它只替换游戏 HTML 本体，**账号、存档、皮肤、星尘、本地音乐、管理员数据不会丢**——这些在浏览器的 localStorage / IndexedDB 里，不在被替换的文件里。
+公版自带轻量自动更新器（Toy 版不包含）。它只替换游戏 HTML 本体，**账号、存档、皮肤、星尘、本地音乐、管理员数据不会丢**——这些在浏览器的 localStorage / IndexedDB 里，不在被替换的文件里。
 
-> **⚠️ 机房会清理浏览器缓存时**：单 HTML 的 OTA 新版缓存在浏览器 `localStorage` 里，缓存被清理后会退回旧版。这种电脑请用 **`StarloopRush-Portable.bat`** 启动：它会先运行 `StarloopRush-Update.ps1`，从更新源下载新版 HTML 到**磁盘**，校验大小、SHA-256 和版本标记后把旧文件备份为 `StarloopRush.html.bak` 并替换 `StarloopRush.html`，再启动 Edge 的独立存档目录 `StarloopEdgeProfile`。这样即使浏览器缓存被清，游戏文件和存档也留在放游戏的 D/E 盘目录里。前提是该目录**可写且不被还原**；如果学校整盘还原或不给写权限，任何本地更新/存档都留不住，只能每次重新拷贝。
+> **⚠️ 机房会清理浏览器缓存时**：单 HTML 浏览器的 OTA 缓存在 `localStorage` 里，可能被清理。请用 **`StarloopRush-Portable.bat`**：启动前它会从更新源下载新版到磁盘、校验大小/SHA-256/版本标记，备份 `.bak` 并替换同目录 `StarloopRush.html`，然后用独立 `StarloopEdgeProfile` 打开。游戏与存档留在放脚本的 D/E 盘目录。前提是该目录**可写且不被还原**。
 
-- **首次接入**：以前发出去的旧文件没有更新器，必须把带 OTA 的 `StarloopRush.html` 重新发给同学**一次**；之后才有自动更新。只需发给同一个入口（独立存档版用户仍然双击 .bat，它打开的还是这份已更新 HTML）。
+- **首次接入**：以前发出去的旧文件没有更新器，必须把带 OTA 的新版重新发给同学**一次**；以后脚本和网页都会自动更新。
 - **工作方式**：打开原版网页后约 1.4 秒自动检查（也可点 `StarloopRush.html` 首页底部的「⟳ 检查更新」或查看「更新中心」）；发现更高版本时自动下载，用 SHA-256 校验，校验通过后提示「新版本已就绪 · 点此重启更新」，点击后 `ota-boot.js` 用缓存的新版 HTML 替换当前页；就算不点，下次打开也会自动用新版。离线/网络失败/清单损坏/校验不过都不会影响旧版运行。新版若启动中途失败会被记成坏版本并自动回退旧文件。
 - **更新说明**：每次发布在 `manifest.json` 里可写 `notes`，更新中心会显示这次新增/调整了什么。
 - **更新源（已配置）**：本仓库的 `src/ota-config.json` 已指向 GitHub Pages：`https://huang-dev-lab.github.io/starloop-rush/ota/manifest.json`。每次构建出的 `StarloopRush.html` 都会自动联网检查这个清单。若把 `manifest_url` 清空，游戏就完全离线，只在「更新中心」显示「还没有配置更新源」，不发任何网络请求。
@@ -160,21 +161,23 @@ python release\ota-server\build_release.py --version 1.1.1 --manifest-url https:
 
 ```
 星环疾驰/
-├── StarloopRush.html          ← 原版网页，全部 CSS/JS/图标都内联，双击开玩
-├── StarloopRush-Portable.bat ← 用独立 Edge 配置启动游戏（存档在 StarloopEdgeProfile，可放 D/E 盘；会先运行磁盘更新器）
-├── StarloopRush-Update.ps1    ← PowerShell 磁盘级 OTA：校验并替换本地 StarloopRush.html（备份 .bak）
-├── StarloopRush-Intro.html          ← 给同学看的单文件图文介绍（玩法、截图、两个版本的区别、上手指南）
-├── 使用说明.txt                     ← 中英双语上手指南（解释两个脚本 + 还原卡机房建议）
+├── StarloopRush.html          ← 公版网页（默认中文 + OTA），全部 CSS/JS/图标都内联，双击开玩
+├── StarloopRush-Portable.bat  ← Windows 单脚本：内嵌磁盘更新 + 独立 Edge 配置启动（无需 .ps1 / exe）
+├── StarloopRush.apk           ← Android APK（Flutter WebView 离线壳，内置同一份公版 HTML）
+├── StarloopRush-Intro.html    ← 给同学看的单文件图文介绍（玩法、截图、电脑/网页/手机入口、上手指南）
+├── 使用说明.txt               ← 上手指南（公版网页、Windows exe、Android APK）
 ├── StarloopRush.ico      ← Windows 图标（桌面也放了一份）
 ├── README.md        ← 开发与完整说明（同学不用打开，看上面的介绍 HTML 即可）
 ├── src/
-│   ├── style.css / body.html / audio.js / skins.js / data.js / gl.js / game.js
+│   ├── style.css / body.html / audio.js / i18n.js / browser-guard.js / skins.js / data.js / gl.js / game.js
 │   ├── toy.css / toy.js ← B站 Toy 应援任务层（仅 --toy 构建注入）
 │   ├── ota.js / ota-boot.js / ota.css / ota-config.json ← 原版单文件 OTA 客户端（Toy 版不注入）
 │   ├── vendor/day-night-toggle-4.0.js、LICENSE + day.png、night.png ← 开源昼夜切换按钮
-│   ├── build.py      ← 合并构建：默认原版；`--toy` 输出 release/bilibili-toy/index.html
+│   ├── build.py      ← 合并构建：默认公版；`--toy` 输出 release/bilibili-toy/index.html
 │   ├── intro_template.html / build_intro.py ← 生成 StarloopRush-Intro.html（无损嵌入原分辨率截图与原版图标）
 │   ├── icon.svg / make_icon.py ← 图标绘制与 ICO 生成
+├── android_app/      ← Flutter Android WebView 壳源码（pubspec、lib/main.dart、android/、assets/），flutter build apk --release
+├── share/            ← 发给同学的电脑端 / 手机端文件夹与 zip（全平台同步构建）
 ├── release/bilibili-toy/index.html ← B站 Toy 版（含应援任务）；同目录压缩包为待上传 zip
 ├── release/ota-server/ ← build_release.py（生成版本清单+game.html）、local_test_server.py（带CORS）；GitHub Pages 的 gh-pages 分支托管 `ota/manifest.json` 与 `ota/game.html`
 ├── tests/             ← 自测截图、mock SDK 测试页（不随发布包上传）
@@ -192,4 +195,4 @@ python release\ota-server\build_release.py --version 1.1.1 --manifest-url https:
 
 ## 开源协议
 
-本项目以 [MIT License](LICENSE) 开源，© 2026 huang-dev-lab。`src/vendor/` 中的昼夜切换按钮来自 [Xiumuzaidiao/Day-night-toggle-button](https://github.com/Xiumuzaidiao/Day-night-toggle-button)，遵循其自带的 ISC 协议（见 `src/vendor/LICENSE`）。
+本项目以 [MIT License](LICENSE) 开源，© 2026 黄帅钧（huang-dev-lab）· 星环疾驰 STARLOOP RUSH。`src/vendor/` 中的昼夜切换按钮来自 [Xiumuzaidiao/Day-night-toggle-button](https://github.com/Xiumuzaidiao/Day-night-toggle-button)，遵循其自带的 ISC 协议（见 `src/vendor/LICENSE`）。网页、Windows 单脚本、Android APK、介绍页、GitHub Pages 门户和 README 均统一保留“© 2026 黄帅钧（huang-dev-lab）· 星环疾驰 STARLOOP RUSH”署名。

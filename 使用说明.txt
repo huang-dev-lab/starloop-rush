@@ -1,119 +1,26 @@
-﻿============================================================
-星环疾驰 · STARLOOP RUSH — 使用说明（中英双语）
-Read Me First — Quick Start (Chinese / English)
-============================================================
+星环疾驰 · STARLOOP RUSH 使用说明
+© 2026 黄帅钧（huang-dev-lab）· 星环疾驰 STARLOOP RUSH · MIT License
 
-【中文】先看这里
-------------------------------------------------------------
-这是一个不用安装的单文件 3D 霓虹太空跑酷游戏。
+一、电脑上怎么玩（推荐：一个脚本 + 网页，无 exe）
+1. 把 StarloopRush-Portable.bat 和 StarloopRush.html 放在同一个文件夹（例如 U 盘、D 盘或 E 盘）。
+2. 双击 StarloopRush-Portable.bat。它里面已经合并了启动和更新逻辑，不需要 StarloopRush-Update.ps1，也不需要任何 exe。
+3. 启动前它会自动联网检查新版：下载到磁盘、校验 SHA-256、备份 StarloopRush.html.bak，再替换 StarloopRush.html；断网时直接打开现有网页，不影响玩。
+4. 它用同目录的 StarloopEdgeProfile 作为独立 Edge 配置打开游戏，所以存档就在这个文件夹里。想备份/搬家，把 StarloopRush.html、bat 和 StarloopEdgeProfile 一起拷走。
+5. 注意：脚本和网页放在可写目录，不要放只读/还原盘；如果机房还原整个盘，任何本地存档都留不住。
 
-一、文件夹里每个文件是什么
-1. StarloopRush.html
-   游戏本体（所有画面、音乐、代码都在这一个网页里）。
-   直接双击它就能用默认浏览器玩，也可以单独发给别人。
+二、纯网页版（轻量，免安装）
+直接双击 StarloopRush.html，或访问 GitHub Pages：
+https://huang-dev-lab.github.io/starloop-rush/
+公版默认简体中文，右上角 E / 中 可切 English；打开约 1.4 秒后自动检查更新，也可点底部“检查更新”。网页入口的存档在当前浏览器里，和脚本独立配置的存档不是同一份，可用个人主页 JSON 导出/导入迁移。
 
-2. StarloopRush-Portable.bat
-   Windows 的“独立存档启动器”。
-   双击它会做两件事：
-   ① 自动调用同文件夹里的 StarloopRush-Update.ps1 检查并下载游戏新版本；
-   ② 用本文件夹里的 StarloopEdgeProfile 独立 Edge 配置打开游戏。
-   平时存档会留在本文件夹里，不和浏览器缓存混在一起。
-   不需要安装任何软件，但电脑需要有 Microsoft Edge。
+三、手机 / Android
+1. Android 同学安装 StarloopRush.apk，打开即可玩：Flutter WebView 离线壳，横屏全屏，内置同一份公版 HTML，数据存本机。
+2. 不想装包：手机浏览器直接打开 StarloopRush.html 也能玩。
+3. 微信 / QQ 里点开网页会提示“请在浏览器中打开”；点复制链接后去系统浏览器粘贴打开即可。
+4. iOS 没有 APK 版，请用手机自带浏览器打开网页版。
 
-3. StarloopRush-Update.ps1
-   自动更新脚本，不用手动双击它，也不要删除它。
-   它会先从 GitHub Pages 读取更新清单，把新版 HTML 下载到磁盘并校验
-   SHA-256，把旧文件备份成 StarloopRush.html.bak，再替换游戏。
-   断网、更新失败或校验不通过时，会自动继续用现有版本，不会影响游玩。
-
-4. 其他文件
-   StarloopRush-Intro.html —— 带截图的新手介绍页，可以发给同学看。
-   StarloopRush.ico        —— 游戏图标。
-   README.md / README.cn.md —— 更完整的项目说明。
-
-二、在自己电脑上怎么玩
-把整个文件夹拷到任意可写的地方，双击 StarloopRush.html 即可；
-也可以双击 StarloopRush-Portable.bat 用独立存档模式玩。
-
-三、有还原精灵 / 还原卡 / 会清理浏览器缓存的机房电脑，建议这样做
-1. 把【整个文件夹】拷到 D 盘或 E 盘里一个可写的、不会被还原的文件夹
-   （不要放在桌面或 C 盘；也不要只拷走一个 .bat 文件）。
-2. 每次玩都双击 StarloopRush-Portable.bat 启动。
-   不要直接双击 StarloopRush.html，否则存档会写进默认浏览器目录，
-   还原 C 盘或清缓存后进度就可能没了。
-3. 你的存档会保存在同目录的 StarloopEdgeProfile 里；
-   游戏更新后的文件、旧版备份也会留在本文件夹。
-   这个独立存档模式第一次打开是空存档；如果之前用网页版玩过，
-   可以先在网页版「账号与存档 → 导出 JSON」，再来这里「导入 JSON 存档」。
-4. 离开前建议在游戏里「账号与存档 → 导出 JSON」，把备份存到 U 盘、
-   网盘或发给自己。注意：还原卡如果连 D/E 盘也一起还原，或者文件夹
-   不可写，本地存档同样留不住；这时只能每次用 JSON 备份恢复。
-
-四、常见注意
-- StarloopRush-Portable.bat、StarloopRush-Update.ps1、StarloopRush.html
-  三个文件必须放在同一个文件夹里，不想要改名或删除脚本。
-- 更新只需要联网几秒钟；断网时跳过更新，现有版本照样能玩。
-- 不要把自己的真实密码当游戏密码；管理员默认账号 admin / 密码 123456，
-  进去后建议修改。
-
-============================================================
-
-【English】Read this first
-------------------------------------------------------------
-STARLOOP RUSH is a no-install, single-file 3D neon space runner.
-
-1. What each file is
-- StarloopRush.html
-  The complete game (all visuals, audio and code in one HTML file).
-  Double-click it to play in your default browser, or share it alone.
-
-- StarloopRush-Portable.bat
-  Windows "portable save" launcher. Double-click this to:
-  (1) automatically run StarloopRush-Update.ps1 to check for and download
-      a newer game HTML; then
-  (2) open the game in Microsoft Edge using the private profile folder
-      StarloopEdgeProfile inside this folder.
-  Saves stay in this folder instead of the normal browser cache/profile.
-  No installation is needed, but Microsoft Edge must be installed.
-
-- StarloopRush-Update.ps1
-  The automatic updater. Do NOT double-click it manually and do NOT delete it.
-  It reads the update manifest from GitHub Pages, downloads the new HTML,
-  verifies its SHA-256, backs up the old file as StarloopRush.html.bak,
-  and replaces the game on disk. If offline or an update fails verification,
-  it simply keeps using the current version.
-
-- Other files
-  StarloopRush-Intro.html: illustrated intro page for classmates.
-  StarloopRush.ico: app icon.
-  README.md / README.cn.md: full project documentation.
-
-2. On your own computer
-Copy the whole folder anywhere writable and double-click StarloopRush.html,
-or double-click StarloopRush-Portable.bat for the portable save mode.
-
-3. On school/lab computers with restore software (还原精灵 / 还原卡)
-   or automatic browser-cache cleanup — RECOMMENDED:
-- Put the WHOLE folder in a writable folder on drive D: or E: that is NOT
-  restored (do not leave it on Desktop/C:, and do not copy only the .bat).
-- Every time, start the game by double-clicking StarloopRush-Portable.bat.
-  Do not open StarloopRush.html directly on those machines: that would store
-  saves in the normal browser profile, which may be erased when C: is restored.
-- Saves live in StarloopEdgeProfile beside the scripts; updated HTML files and
-  backups also stay in this folder. The portable mode starts with an empty save
-  the first time. If you played the web version before, export a JSON save from
-  "Account & Save" in the browser version, then import it here.
-- Before leaving, export a JSON backup from "Account & Save" to a USB drive,
-  cloud drive or send it to yourself. If the restore card also resets D:/E:
-  or the folder is read-only, local files cannot persist at all; use JSON
-  export/import each time instead.
-
-4. Good to know
-- Keep StarloopRush-Portable.bat, StarloopRush-Update.ps1 and
-  StarloopRush.html together in the same folder. Do not rename or delete them.
-- An update needs only a few seconds online; offline simply skips the update
-  and the current version still runs.
-- Do not use your real password as the game password. Default admin login is
-  admin / 123456 (change it after entering the admin panel).
-
-============================================================
+四、更新说明
+· 公版默认中文、可切 English；自动更新后保留语言选择和存档。
+· 旧版没有更新器，请把这一版重新发给同学一次；之后每次打开自动更新。
+· 更新只替换游戏本体，账号、存档、皮肤、星尘、本地音乐、管理员密码都不会丢。
+· 管理员：首页右上角“管理”，默认账号 admin、密码 123456（首次可改）。

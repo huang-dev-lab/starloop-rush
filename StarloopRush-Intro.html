@@ -225,7 +225,7 @@
     <nav class="links" aria-label="页面导航">
       <a href="#features">玩法</a>
       <a href="#screens">截图</a>
-      <a href="#versions">两个版本</a>
+      <a href="#versions">怎么玩</a>
       <a href="#start">上手指南</a>
       <a class="play" href="./StarloopRush.html">▶ 直接开玩</a>
     </nav>
@@ -235,13 +235,13 @@
 <main class="wrap">
   <section class="hero">
     <div class="hero-copy">
-      <div class="pill">✨ 新同学请看这里 · 游戏介绍与版本选择</div>
+      <div class="pill">✨ 新同学请看这里 · 游戏介绍与上手指南</div>
       <h1>星环疾驰</h1>
       <div class="subtitle">STARLOOP RUSH</div>
       <p class="tagline">星环正在失控。<strong>握紧引擎，再快一点。</strong></p>
-      <p class="lead">一款纯离线、单文件的 3D 霓虹太空跑酷游戏。不用联网、不用安装、不用登录任何网站，双击打开就能玩。</p>
+      <p class="lead">一款纯离线、单文件的 3D 霓虹太空跑酷游戏。公版只有一份：默认简体中文、可切 English、内置自动更新；电脑、手机浏览器、Windows 单文件 exe 和 Android APK 用的是同一套玩法和数据格式。</p>
       <div class="cta-row">
-        <a class="btn primary" href="#versions">看看两个版本有什么区别 ↓</a>
+        <a class="btn primary" href="#versions">电脑 / 手机 / 网页怎么选 ↓</a>
         <a class="btn ghost" href="#start">第一次怎么玩</a>
       </div>
       <ul class="chips">
@@ -327,58 +327,58 @@
 
   <section class="block" id="versions">
     <div class="sec-head">
-      <span class="eyebrow">03 · 重点：两个版本的区别</span>
-      <h2>两个启动入口，该点哪个？</h2>
-      <p>先记住一句话：<strong>两个入口玩的是同一个游戏、同一份游戏 HTML。</strong>区别只在于用哪个浏览器配置打开，以及存档放在哪里。</p>
+      <span class="eyebrow">03 · 电脑 / 网页 / 手机怎么选</span>
+      <h2>只有一个公版，三种打开方式</h2>
+      <p>不再有“中文特供版”：<strong>所有平台都用同一份公版 <code>StarloopRush.html</code>，默认简体中文、右上角可切 English、带自动更新。</strong>网页版、Windows exe 和 Android APK 的差别只是外壳和存档位置。</p>
     </div>
     <div class="versions">
       <article class="vcard a">
-        <div class="vtag">🌐 最快打开 · 适合自己电脑</div>
-        <h3>原版网页</h3>
+        <div class="vtag">🌐 最轻 · 电脑/手机浏览器 / GitHub Pages</div>
+        <h3>公版网页</h3>
         <div class="file">StarloopRush.html</div>
-        <p class="desc">双击这个 HTML 文件，就会用你平时用的浏览器打开游戏。</p>
+        <p class="desc">双击这个 HTML 用你平时的 Edge / Chrome / 手机浏览器打开；也可直接访问在线公版（huang-dev-lab.github.io/starloop-rush）。</p>
         <ul>
-          <li><b>使用浏览器：</b>系统默认浏览器（Chrome、Edge 等，看你平时用哪个）。</li>
-          <li><b>存档位置：</b>默认浏览器的用户数据目录，通常在 <b>C 盘</b>的用户文件夹里。</li>
-          <li><b>适合：</b>在自己电脑上玩、临时体验、或者习惯用自己浏览器的人。</li>
-          <li class="warn"><b>⚠️ 机房注意：</b>如果电脑关机后 C 盘会被还原，存档可能跟着消失，记得导出 JSON 备份到 D/E 盘。</li>
+          <li><b>默认语言：</b>简体中文，右上角 <b>E / 中</b> 可切 English，自动更新后仍保留你的选择。</li>
+          <li><b>存档位置：</b>当前浏览器自己的存储里；可用个人主页的「导出 / 导入 JSON」备份或搬家。</li>
+          <li><b>自动更新：</b>打开约 1.4 秒后自动检查 GitHub Pages；也可点底部「检查更新」。</li>
+          <li class="warn"><b>微信 / QQ 里点开？</b>会弹出“请在浏览器中打开”的提示，点复制链接再去系统浏览器打开。</li>
         </ul>
       </article>
       <article class="vcard b">
-        <div class="vtag">💾 推荐带去机房 · 存档不随 C 盘消失</div>
-        <h3>独立存档版（二合一）</h3>
-        <div class="file">StarloopRush-Portable.bat</div>
-        <p class="desc">双击这一个 <b>.bat</b> 文件，它会同时做两件事：① 用游戏文件夹里的独立 Edge 配置启动 Edge；② 打开同一个游戏 HTML。</p>
+        <div class="vtag">💻 推荐带去机房 · 单脚本 + 网页 · 存档在 D/E 盘</div>
+        <h3>Windows 单脚本便携版</h3>
+        <div class="file">StarloopRush-Portable.bat + StarloopRush.html</div>
+        <p class="desc">只保留一个 <b>.bat 脚本 + 公版 HTML</b>：更新逻辑已经合进这个批处理脚本，不再需要第二个 .ps1，也不需要 exe。</p>
         <ul>
-          <li><b>使用浏览器：</b>自动调用 Microsoft Edge（电脑需要装有 Edge）。</li>
-          <li><b>存档位置：</b>游戏文件夹里的 <b>StarloopEdgeProfile</b> 文件夹，完全跟着游戏文件夹走。</li>
-          <li><b>适合：</b>学校机房、想长期保留进度的人。把整个文件夹放在 <b>D 盘或 E 盘</b>，C 盘还原也不怕存档被清。</li>
-          <li class="warn"><b>注意：</b>第一次打开是空存档；以后要一直用同一个入口，否则看不到另一份存档。</li>
+          <li><b>第一次运行：</b>脚本在同目录建立独立 Edge 配置 <code>StarloopEdgeProfile</code>，不需要解压或安装。</li>
+          <li><b>启动前先升级：</b>自动下载新版公版 HTML 到磁盘，校验 SHA-256，备份 .bak 后替换同名网页，再用独立 Edge 打开；断网也能直接玩。</li>
+          <li><b>存档位置：</b>同目录的 <code>StarloopEdgeProfile</code>，随整个文件夹留在 D/E 盘，不随 C 盘还原消失。</li>
+          <li><b>手机 / 平板：</b>Android 同学可安装 <code>StarloopRush.apk</code>（Flutter WebView 离线壳，内置同一份公版 HTML，横屏全屏）；iOS 请用手机浏览器打开网页版。</li>
         </ul>
       </article>
     </div>
     <div class="callout">
       <span class="ci">💡</span>
-      <div><b>为什么独立存档版是 .bat + .html，而不是一个纯 HTML？</b> 因为浏览器的安全规定：普通网页不能自己指定“用哪个用户目录来保存数据”。所以必须由 .bat 来启动带独立用户目录的 Edge。两个入口共用同一份游戏 HTML，更新游戏两边同时生效，不是两份游戏。</div>
+      <div><b>为什么脚本能既免安装又保留存档？</b> 普通网页不能自己指定“用哪个用户目录保存数据”。这个 .bat 先用独立 Edge 用户目录打开公版 HTML，存档便留在同目录；启动前内嵌的 PowerShell 逻辑会先把新版 HTML 下载并校验到磁盘。全部都是脚本 + 网页，不打包成 exe。</div>
     </div>
 
     <div class="table-wrap">
       <table>
-        <thead><tr><th>对比项</th><th class="c1">🌐 原版网页</th><th class="c2">💾 独立存档版（二合一）</th></tr></thead>
+        <thead><tr><th>对比项</th><th class="c1">🌐 公版网页</th><th class="c2">💻 Windows exe / 📱 Android APK</th></tr></thead>
         <tbody>
-          <tr><th>怎么打开</th><td>双击 <code>StarloopRush.html</code></td><td>双击 <code>StarloopRush-Portable.bat</code></td></tr>
-          <tr><th>用哪个浏览器</th><td>系统默认浏览器（可能是 Chrome / Edge / 其他）</td><td>自动调用 Microsoft Edge</td></tr>
-          <tr><th>游戏本体</th><td colspan="2">都是同一份 <code>StarloopRush.html</code></td></tr>
-          <tr><th>存档放在哪</th><td>默认浏览器的用户数据目录（通常 C 盘）</td><td>同目录 <code>StarloopEdgeProfile</code>，跟着文件夹走</td></tr>
-          <tr><th>游戏放 D/E 盘，机房还原 C 盘后</th><td><span class="bad">存档可能被清掉 ⚠️</span></td><td><span class="good">游戏和存档都还在 ✅</span></td></tr>
-          <tr><th>两个版本存档互通吗</th><td colspan="2">默认互不相通（用导出/导入 JSON 迁移）</td></tr>
-          <tr><th>最适合谁</th><td>自己电脑上玩、临时体验</td><td>学校机房、想一直保存进度</td></tr>
+          <tr><th>怎么打开</th><td>浏览器打开 <code>StarloopRush.html</code> 或 GitHub Pages</td><td>双击 <code>StarloopRush-Portable.bat</code> / 打开 <code>StarloopRush.apk</code> App</td></tr>
+          <tr><th>游戏本体</th><td colspan="2">都是同一份公版 <code>StarloopRush.html</code>（默认中文、可切 English、带 OTA）</td></tr>
+          <tr><th>怎么更新</th><td>页面内 OTA（缓存到浏览器）</td><td>exe：启动前从更新源下载新版到磁盘并替换；APK：内置页面内的 OTA</td></tr>
+          <tr><th>存档放在哪</th><td>当前浏览器存储</td><td>脚本：同目录 <code>StarloopEdgeProfile</code>；APK：本机应用数据</td></tr>
+          <tr><th>游戏放 D/E 盘，机房还原 C 盘后</th><td><span class="bad">存档可能被清掉 ⚠️</span></td><td><span class="good">脚本版的游戏和存档都还在 ✅</span></td></tr>
+          <tr><th>不同入口存档互通吗</th><td colspan="2">默认各自独立（用导出/导入 JSON 迁移）</td></tr>
+          <tr><th>最适合谁</th><td>快速试玩、手机浏览器、在线分享</td><td>学校机房长期玩（脚本+网页）/ Android 手机离线玩（APK）</td></tr>
         </tbody>
       </table>
     </div>
     <div class="callout">
       <span class="ci">📦</span>
-      <div><b>换版本 / 换电脑怎么搬存档？</b> 在旧版本的首页打开「账号与存档」→ 导出 JSON，把文件存到 D/E 盘或自己发给自己；在新版本里用「导入 JSON 存档」就能恢复账号、星尘、皮肤、成就、头像和背景音乐。两个版本都只保存在本机，不会上传网络。</div>
+      <div><b>换入口 / 换电脑怎么搬存档？</b> 在旧入口里打开「个人主页 / 账号与存档」→ 导出 JSON，存到 D/E 盘或发给自己；在新入口里用「导入 JSON 存档」就能恢复账号、星尘、皮肤、成就、头像和背景音乐。所有入口都只保存在本机，不会上传游戏数据到网络。</div>
     </div>
   </section>
 
@@ -386,14 +386,14 @@
     <div class="sec-head">
       <span class="eyebrow">04 · 上手指南</span>
       <h2>第一次玩，照着做就行</h2>
-      <p>推荐机房同学从「独立存档版（二合一）」开始，顺序如下。</p>
+      <p>推荐机房同学从 <strong>StarloopRush-Portable.bat + StarloopRush.html</strong>（Windows）或 Android APK 开始，顺序如下。</p>
     </div>
     <ol class="steps">
       <li class="step">
         <div>
           <h3>把整个游戏文件夹放到 D 盘或 E 盘</h3>
-          <p>在机房推荐双击 <code>StarloopRush-Portable.bat</code>；它会自动用游戏文件夹里的独立配置启动 Edge 并打开游戏。如果在自己的电脑上玩，双击 <code>StarloopRush.html</code> 也行。</p>
-          <span class="sideline">📁 整个文件夹一起拷走就行（里面有 bat、原版网页、本介绍页、图标）</span>
+          <p>Windows 推荐把 <code>StarloopRush-Portable.bat</code> 和 <code>StarloopRush.html</code> 放在同一文件夹后双击 bat：每次先检查更新并用独立 Edge 配置打开。Android 安装 <code>StarloopRush.apk</code>；或者任何设备直接用浏览器打开 <code>StarloopRush.html</code> / 在线版。</p>
+          <span class="sideline">📁 整个文件夹一起拷走就行（里面有 exe、apk、公版 HTML、本介绍页、图标）</span>
         </div>
       </li>
       <li class="step">
@@ -426,13 +426,13 @@
         <div>
           <h3>离开前记得导出一份 JSON 存档</h3>
           <p>打开首页的「账号与存档」→ 导出 JSON 备份，存到 D/E 盘或者发给自己。机房电脑上的数据有可能被还原；下次回到电脑，登录后导入 JSON 就行。</p>
-          <span class="sideline">💡 同一个机房电脑上，放 D/E 盘的独立存档版通常不需要每次重登；但带走一份 JSON 总是更稳</span>
+      <span class="sideline">💡 同一个机房电脑上用 exe 的独立存档，通常不需要每次重登；但带走一份 JSON 总是更稳</span>
         </div>
       </li>
     </ol>
     <div class="sos">
       <div class="item"><b>🔌 需要联网吗？</b>不需要。游戏、音乐、图标全部在这一个 HTML 文件里，断网也能玩。</div>
-      <div class="item"><b>🧩 需要安装吗？</b>不需要安装任何软件或扩展，只要有现代浏览器；独立存档版需要电脑上有 Edge。</div>
+      <div class="item"><b>🧩 需要安装吗？</b>网页版不需要；Windows 版只要单脚本 <code>StarloopRush-Portable.bat</code> + 公版 <code>StarloopRush.html</code>（需有 Edge，不需要 exe/ps1）；Android 装 <code>StarloopRush.apk</code> 即可，iOS 用浏览器网页版。</div>
       <div class="item"><b>🛡️ 管理员后台</b>首页右上角有「管理」入口，可以统一管理本机玩家存档；默认账号 admin、默认密码 123456（进去后记得改）。</div>
     </div>
   </section>
@@ -441,7 +441,7 @@
     <div class="footer-main">
       <div>
         <div class="footer-brand">✦ 星环疾驰 · STARLOOP RUSH</div>
-        <div>星环正在失控。握紧引擎，再快一点。</div>
+        <div>星环正在失控。握紧引擎，再快一点。 <span style="opacity:.8">© 2026 黄帅钧（huang-dev-lab）· 星环疾驰 STARLOOP RUSH · MIT License</span></div>
       </div>
       <div class="footer-note">
         本介绍页与游戏一样单文件离线保存。右上角的日夜切换开关来自开源项目 <a href="https://github.com/Xiumuzaidiao/Day-night-toggle-button" target="_blank" rel="noopener">Day-night-toggle-button v4.0</a>（作者 Xiumuzaidiao，ISC 协议，协议全文已内嵌到游戏 HTML）；其余游戏引擎、界面、配乐和截图均为离线内嵌内容。

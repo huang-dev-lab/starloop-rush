@@ -92,8 +92,12 @@ dict_js = (src / "i18n-en.json").read_text(encoding="utf-8").replace("<", "\\u00
 i18n_js = (src / "i18n.js").read_text(encoding="utf-8")
 if "</script" in i18n_js.lower() or "</script" in dict_js.lower():
     raise SystemExit("i18n 中出现 </script>，需要转义")
-js_parts.append("\n/* ================= i18n（English default / 中文切换） ================= */\n"
+js_parts.append("\n/* ================= i18n（中文默认 / English 切换） ================= */\n"
                 "window.__STARLOOP_EN__ = " + dict_js + ";\n" + i18n_js)
+guard_js = (src / "browser-guard.js").read_text(encoding="utf-8")
+if "</script" in guard_js.lower():
+    raise SystemExit("browser-guard.js 中出现 </script>，需要转义")
+js_parts.append("\n/* ================= browser-guard（微信 / QQ 内置浏览器提示） ================= */\n" + guard_js)
 js = "\n;\n".join(js_parts)
 
 if not TOY_MODE:
@@ -132,6 +136,8 @@ html = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#050712">
 <meta name="description" content="星环疾驰 STARLOOP RUSH —— 纯离线、单文件、WebGL 3D 霓虹跑酷游戏，带本地账号与 JSON 存档。">
+<meta name="author" content="黄帅钧 (huang-dev-lab)">
+<meta name="copyright" content="© 2026 黄帅钧（huang-dev-lab）· 星环疾驰 STARLOOP RUSH · MIT License">
 <title>星环疾驰 · STARLOOP RUSH</title>
 __OTA_HEAD____TOY_SDK____FAVICON_LINKS__
 <style>
