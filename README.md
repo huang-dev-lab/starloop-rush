@@ -96,7 +96,7 @@ The original build checks for new versions on startup. You can also press **Chec
    ```
 3. Generate the OTA assets:
    ```powershell
-   python -X utf8 release\ota-server\build_release.py --version 1.2.0 --manifest-url https://huang-dev-lab.github.io/starloop-rush/ota/manifest.json
+   python -X utf8 release\ota-server\build_release.py --version 1.2.1 --manifest-url https://huang-dev-lab.github.io/starloop-rush/ota/manifest.json
    ```
 4. Push `release/ota-server/site/{manifest.json,game.html}` to the `gh-pages` branch under `ota/`, commit the rebuilt `StarloopRush.html` and config on `main`, and tag a GitHub Release.
 
