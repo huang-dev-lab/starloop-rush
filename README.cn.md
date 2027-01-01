@@ -19,9 +19,9 @@
 
 一个纯离线、单 HTML 文件的 3D 霓虹太空跑酷游戏。直接双击 `StarloopRush.html` 用现代浏览器打开即可玩，不需要联网、不需要安装依赖、不需要本地服务器。整个游戏引擎是手写的原生 WebGL，没有使用 Three.js 或其它第三方库；所有代码、样式、脚本、字体与网页图标都内联在同一个文件里，按钮与音乐也完全离线。公版默认**简体中文**，右上角 `E / 中` 可切换 English；内置 OTA 自动更新，更新后会保留你的语言选择。
 
-第一次拿到文件夹先看根目录的 [`使用说明.txt`](使用说明.txt)：用几句话说清网页、Windows 单脚本和 Android 怎么用、独立存档在哪里。
+第一次拿到文件夹先看根目录的 [`使用说明.txt`](使用说明.txt)：用几句话说清网页、Windows 单脚本和手机浏览器怎么用、独立存档在哪里。
 
-给同学看介绍和上手指南用 `StarloopRush-Intro.html`：同样是单文件离线网页，内嵌了原版图标与高清实机截图，写着玩法、电脑 / 网页 / Android 各端入口和微信/QQ 内置浏览器提示。只是自己留着开发参考的 `README.cn.md` / `README.md` 可以不用发给同学。
+给同学看介绍和上手指南用 `StarloopRush-Intro.html`：同样是单文件离线网页，内嵌了原版图标与高清实机截图，写着玩法、电脑 / 网页 / 手机浏览器各端入口和微信/QQ 内置浏览器提示。只是自己留着开发参考的 `README.cn.md` / `README.md` 可以不用发给同学。
 
 右上角的日月切换开关使用了开源项目 [Day-night-toggle-button v4.0](https://github.com/Xiumuzaidiao/Day-night-toggle-button)（作者 Xiumuzaidiao，ISC 协议），保留了原版的日夜滑动与小星星/云朵动画；其协议全文已内联在 `StarloopRush.html` 与 `src/vendor/LICENSE` 中。
 
@@ -31,7 +31,7 @@
 
 - **网页公版（`StarloopRush.html` / GitHub Pages）**：直接用浏览器打开，最轻量；数据保存在当前浏览器里，支持导出 JSON。GitHub Pages 上的在线版和本地 `StarloopRush.html` 是同一份中文默认公版，手机浏览器也能直接玩。
 - **Windows 单脚本 + 网页（`StarloopRush-Portable.bat`）**：一个 `.bat` 内含启动与磁盘更新逻辑，不需要 `.ps1` 或 exe。启动前先从更新源下载新版公版 `StarloopRush.html` 到磁盘，校验 SHA-256、备份 `.bak` 后替换，再用独立 Edge 配置 `StarloopEdgeProfile` 打开同一个网页文件；断网就用当前文件。这样即使浏览器缓存被清、机房还原 C 盘，游戏文件和存档都留在 D/E 盘。首次使用独立配置时是空存档，可先在网页版导出 JSON 再导入。
-- **Android APK（`StarloopRush.apk`）**：Flutter WebView 离线壳，内置同一份 `StarloopRush.html`，无需服务器，横屏全屏；只支持 Android，iOS 不在本版范围内。也可以不装 APK，直接用手机浏览器打开 `StarloopRush.html`。如从微信/QQ 内置浏览器打开，会提示“请在浏览器中打开”（这两个 App 的 WebView 通常不支持本地 HTML 的完整能力/本地存储，复制链接去系统浏览器打开即可）。
+- **手机 / 平板**：不再分发 Android APK（套壳 WebView 会偏卡）；手机直接安装 Edge / Chrome 等现代浏览器打开 `StarloopRush.html` 或在线公版，同样支持横屏提示和触控按键。如从微信/QQ 内置浏览器打开，会提示“请在浏览器中打开”并可复制当前链接，粘贴到系统浏览器即可。
 
 > 说明：浏览器安全的限制使纯 `.html` 无法自己指定 Edge 的用户数据目录，所以独立存档由单脚本 `StarloopRush-Portable.bat` 启动；网页版与独立存档版的浏览器存储互相隔离，请一直用同一个入口，或通过 JSON 导出/导入迁移。电脑端只需这个脚本 + 公版网页，不需要 exe，也不再需要另一个 `.ps1` 文件。
 
@@ -85,7 +85,7 @@ python release\ota-server\build_release.py --version 1.1.1 --manifest-url https:
 
 ## 游戏内容
 
-- **跑酷**：自动前进，速度渐增；躲避石块/路障/光门，吃星屑和水晶，连击加分，绿色护盾可抵挡撞击，拾取磁铁吸星能。
+- **跑酷**：自动前进，速度渐增；躲避石块/路障/光门，吃星屑和水晶，连击加分，绿色护盾可抵挡撞击，拾取磁铁吸星能。难度曲线为平滑连续型：约 2091m 前保持原速度，此后突破 38 并渐近最高 50；双车道封堵概率在约 1350m 后继续从 0.37 缓慢升到最高 0.50；高速时障碍与拾取物用连续位移判定，避免大帧间隔漏判。
 - **皮肤商城**：20 款飞船皮肤（含 3 款隐藏款），3D 实时预览可拖动旋转、查看价格与详情；用星尘购买后永久拥有。隐藏款在未获得时只显示 `???` 与问号图标，抽到后才会露出真面目。
 - **星环盲盒**：3 个主题盲盒（梦幻星海 / 深空幻想 / 霓虹夜市），每个主题含 4 款主题皮肤 + 1 款隐藏款，另会抽到「下次一定」星光安慰奖（50% 左右概率，返还少量星尘）。单抽 60 星尘、十连 540 星尘且保底史诗以上；每盒每次抽中隐藏款概率为 2%（平均 50 抽出一个，纯概率非保底）；重复皮肤自动返还星尘，可查看奖池与概率。
 - **抽盒动画**：抽盒时会先出现星环光门，蓝白→普通/安慰奖、亮蓝→稀有、紫→史诗、金→传说、虹彩→隐藏款（预告颜色）；隐藏款有彩虹星环、专属光束和金色揭晓动画，点击「继续」才会出现结果。
@@ -163,9 +163,8 @@ python release\ota-server\build_release.py --version 1.1.1 --manifest-url https:
 星环疾驰/
 ├── StarloopRush.html          ← 公版网页（默认中文 + OTA），全部 CSS/JS/图标都内联，双击开玩
 ├── StarloopRush-Portable.bat  ← Windows 单脚本：内嵌磁盘更新 + 独立 Edge 配置启动（无需 .ps1 / exe）
-├── StarloopRush.apk           ← Android APK（Flutter WebView 离线壳，内置同一份公版 HTML）
 ├── StarloopRush-Intro.html    ← 给同学看的单文件图文介绍（玩法、截图、电脑/网页/手机入口、上手指南）
-├── 使用说明.txt               ← 上手指南（公版网页、Windows exe、Android APK）
+├── 使用说明.txt               ← 上手指南（公版网页、Windows 单脚本、手机浏览器）
 ├── StarloopRush.ico      ← Windows 图标（桌面也放了一份）
 ├── README.md        ← 开发与完整说明（同学不用打开，看上面的介绍 HTML 即可）
 ├── src/
@@ -176,8 +175,7 @@ python release\ota-server\build_release.py --version 1.1.1 --manifest-url https:
 │   ├── build.py      ← 合并构建：默认公版；`--toy` 输出 release/bilibili-toy/index.html
 │   ├── intro_template.html / build_intro.py ← 生成 StarloopRush-Intro.html（无损嵌入原分辨率截图与原版图标）
 │   ├── icon.svg / make_icon.py ← 图标绘制与 ICO 生成
-├── android_app/      ← Flutter Android WebView 壳源码（pubspec、lib/main.dart、android/、assets/），flutter build apk --release
-├── share/            ← 发给同学的电脑端 / 手机端文件夹与 zip（全平台同步构建）
+├── share/            ← 发给同学的电脑端 / 手机网页端文件夹与 zip（全平台同步构建）
 ├── release/bilibili-toy/index.html ← B站 Toy 版（含应援任务）；同目录压缩包为待上传 zip
 ├── release/ota-server/ ← build_release.py（生成版本清单+game.html）、local_test_server.py（带CORS）；GitHub Pages 的 gh-pages 分支托管 `ota/manifest.json` 与 `ota/game.html`
 ├── tests/             ← 自测截图、mock SDK 测试页（不随发布包上传）

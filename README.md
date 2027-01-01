@@ -25,7 +25,7 @@
 
 **星环疾驰 (Starloop Rush)** is a complete 3D neon endless runner that fits in **one offline HTML file**. Double-click the file in a modern browser and play — no install, no server, no build step, no internet required for the original offline experience. Every model, line of code, stylesheet, script, icon and effect is inlined.
 
-> **Quick-start for classmates:** [`使用说明.txt`](使用说明.txt) explains the ways to play (public web, Windows single-script `StarloopRush-Portable.bat`, Android `StarloopRush.apk`), where saves live, and why school/lab PCs with restore cards or cache-cleaning software should start via the `.bat`.
+> **Quick-start for classmates:** [`使用说明.txt`](使用说明.txt) explains the ways to play (public web, Windows single-script `StarloopRush-Portable.bat`, mobile browser), where saves live, and why school/lab PCs with restore cards or cache-cleaning software should start via the `.bat`.
 
 Under the hood there is **no Three.js, no game engine, no runtime dependency**. The renderer, physics, particle systems, procedural synthwave music, sound effects, UI and persistence layer are written from scratch in plain JavaScript + raw WebGL + Web Audio.
 
@@ -38,7 +38,7 @@ Under the hood there is **no Three.js, no game engine, no runtime dependency**. 
 
 | | |
 |---|---|
-| 🚀 **Fast arcade run** | 3-lane neon space highway, speed builds over time, ships, gates and pickups. |
+| 🚀 **Fast arcade run** | 3-lane neon space highway with a smooth, continuous difficulty curve: speed climbs past 38 toward a 50 km/h ceiling; double-lane blocks rise gradually to about 50% at long distance, with swept collision checks so fast late-game frames never tunnel through obstacles. Ships, gates and pickups still work offline. |
 | 🧊 **Zero dependencies** | Single-file build, procedural geometry, no CDN, no external fonts or images in the game HTML. |
 | 🎨 **20 ship skins** | 17 regular + 3 hidden ship designs; purchase in shop or win from boxes. |
 | 🎁 **Starloop blind boxes** | Common / Rare / Epic / Legendary / Hidden tiers with rarity FX, multi-pull and guaranteed rules. |
@@ -60,9 +60,9 @@ Open the [**GitHub Pages portal**](https://huang-dev-lab.github.io/starloop-rush
 
 1. **Single HTML (lightweight):** download [`StarloopRush.html`](StarloopRush.html) (or grab it from [Releases](https://github.com/huang-dev-lab/starloop-rush/releases/latest)) and double-click → opens in Edge / Chrome / Firefox. The public build now defaults to **简体中文**; switch to English anytime with `E / 中`.
 2. **Recommended for Windows / lab PCs:** keep the public `StarloopRush.html` and double-click [`StarloopRush-Portable.bat`](StarloopRush-Portable.bat) — one script that combines launching and disk updating (no `.ps1`, no `.exe`). It first downloads the newer public HTML to disk from the update feed, verifies size + SHA-256, backs up the old file as `.bak`, then opens the same HTML with its own portable Edge profile folder `StarloopEdgeProfile`. Offline it simply launches the current file, and both game and saves stay on D/E drive.
-3. **Android:** install `StarloopRush.apk` from [Releases](https://github.com/huang-dev-lab/starloop-rush/releases/latest) (Flutter WebView shell with the same public HTML bundled offline; Android only, iOS is out of scope). Mobile browsers also work; if opened inside WeChat/QQ in-app browsers, the game shows a “Please open in a browser” guide with a copy-link button.
+3. **Mobile:** no APK is distributed anymore (the WebView wrapper felt laggy); open `StarloopRush.html` or the online Pages version in a modern mobile browser such as Edge / Chrome. Landscape support and touch controls are built in. If opened inside WeChat/QQ in-app browsers, the game shows a “Please open in a browser” guide with a copy-link button.
 
-> The public HTML is now **Chinese by default** on every platform (web, Windows, Android), and OTA updates preserve the user's language choice. On Windows the updater logic is embedded into **one** `.bat` script — no exe and no separate `.ps1` are needed.
+> The public HTML is now **Chinese by default** on every platform (web, Windows, mobile browser), and OTA updates preserve the user's language choice. On Windows the updater logic is embedded into **one** `.bat` script — no exe and no separate `.ps1` are needed.
 
 ### Controls
 
@@ -96,7 +96,7 @@ The original build checks for new versions on startup. You can also press **Chec
    ```
 3. Generate the OTA assets:
    ```powershell
-   python -X utf8 release\ota-server\build_release.py --version 1.2.1 --manifest-url https://huang-dev-lab.github.io/starloop-rush/ota/manifest.json
+   python -X utf8 release\ota-server\build_release.py --version 1.2.2 --manifest-url https://huang-dev-lab.github.io/starloop-rush/ota/manifest.json
    ```
 4. Push `release/ota-server/site/{manifest.json,game.html}` to the `gh-pages` branch under `ota/`, commit the rebuilt `StarloopRush.html` and config on `main`, and tag a GitHub Release.
 
@@ -104,7 +104,7 @@ Live feed: [`ota/manifest.json`](https://huang-dev-lab.github.io/starloop-rush/o
 
 ## 🌐 Language / Languages
 
-Language is remembered per browser. The public build defaults to **简体中文** (taught by user request, so GitHub Pages, the Windows launcher and Android APK all stay Chinese after OTA updates); switch to English anytime with the floating **`E · 中`** pill in the top bar or by pressing **`L`**. All main menus, login/register flow, shop, boxes, upgrades, profiles, dialogs, notifications and in-game HUD switch instantly — without reloading. Language choice is stored locally and preserved across OTA updates.
+Language is remembered per browser. The public build defaults to **简体中文** (by user request, so GitHub Pages, the Windows launcher and mobile browsers all stay Chinese after OTA updates); switch to English anytime with the floating **`E · 中`** pill in the top bar or by pressing **`L`**. All main menus, login/register flow, shop, boxes, upgrades, profiles, dialogs, notifications and in-game HUD switch instantly — without reloading. Language choice is stored locally and preserved across OTA updates.
 
 中文说明见 [README.cn.md](README.cn.md)。网页端可在右上角切换 English / 中文。
 
@@ -114,10 +114,8 @@ Language is remembered per browser. The public build defaults to **简体中文*
 星环疾驰/
 ├── StarloopRush.html              # ⭐ Public single-file game (Chinese default, OTA enabled)
 ├── StarloopRush-Portable.bat      # ⭐ Windows single script: disk updater + portable Edge profile launcher
-├── StarloopRush.apk               # Android APK (Flutter WebView shell, same public HTML embedded)
-├── android_app/                   # Flutter Android shell source (pubspec, lib/main.dart, android/, assets/)
 ├── StarloopRush-Intro.html        # Rich standalone intro page with screenshots
-├── 使用说明.txt                   # Quick-start for web, Windows exe, Android APK, saves and restore-card PCs
+├── 使用说明.txt                   # Quick-start for web, Windows single script, mobile browser, saves and restore-card PCs
 ├── StarloopRush.ico               # App icon
 ├── release/
 │   ├── StarloopRush-bilibili-toy.zip   # Bilibili Toy distribution

@@ -72,7 +72,7 @@ js_parts = [
     "   https://github.com/Xiumuzaidiao/Day-night-toggle-button\n"
     + license_text + "\n*/\n" + vendor_js
 ]
-parts = ["audio.js", "skins.js"]
+parts = ["difficulty.js", "audio.js", "skins.js"]
 if TOY_MODE:
     parts.append("toy.js")
 parts += ["data.js", "gl.js", "game.js"]

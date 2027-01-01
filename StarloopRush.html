@@ -8,10 +8,10 @@
 <meta name="author" content="黄帅钧 (huang-dev-lab)">
 <meta name="copyright" content="© 2026 黄帅钧（huang-dev-lab）· 星环疾驰 STARLOOP RUSH · MIT License">
 <title>星环疾驰 · STARLOOP RUSH</title>
-<meta name="starloop-version" content="1.2.1">
+<meta name="starloop-version" content="1.2.2">
 <meta name="starloop-ota-boot" content="1">
 <script>
-window.__STARLOOP_VERSION__ = "1.2.1";
+window.__STARLOOP_VERSION__ = "1.2.2";
 window.__STARLOOP_OTA_CONFIG__ = {"manifestUrl": "https://huang-dev-lab.github.io/starloop-rush/ota/manifest.json", "autoDownload": true, "checkOnStart": true};
 /* 星环疾驰 · OTA 启动器（由 build.py 内联到 <head>）。
    只做一件事：如果 localStorage 里有一份校验通过、版本更高、且不是已知坏版本的缓存 HTML，
@@ -2348,6 +2348,65 @@ window.__STARLOOP_OTA_CONFIG__ = {"manifestUrl": "https://huang-dev-lab.github.i
 
 ;
 
+/* ================= difficulty.js ================= */
+/* ============================================================
+   星环疾驰 · 难度曲线与碰撞辅助（无 DOM 依赖，可单独测试）
+   ============================================================ */
+(function(root, factory){
+  const api = factory();
+  if(typeof module === 'object' && module.exports){
+    module.exports = api;
+  }
+  root.StarloopDifficulty = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function(){
+  'use strict';
+
+  const SPEED_BASE = 15;
+  const SPEED_PER_METER = 0.011;
+  const SPEED_STAGE1_CAP = 38;
+  const SPEED_SOFT_START = (SPEED_STAGE1_CAP - SPEED_BASE) / SPEED_PER_METER; // 2090.91m
+  const SPEED_CEILING = 50;
+  const SPEED_GROWTH_SPAN = 5000;
+
+  const DOUBLE_BASE = 0.22;
+  const DOUBLE_PER_METER = 1 / 9000;
+  const DOUBLE_STAGE1_CAP = 0.37;
+  const DOUBLE_SOFT_START = (DOUBLE_STAGE1_CAP - DOUBLE_BASE) / DOUBLE_PER_METER; // 1350m
+  const DOUBLE_CEILING = 0.50;
+  const DOUBLE_GROWTH_SPAN = 6000;
+
+  // 0～约 2091m 保持原来的线性加速；之后按递减增量平滑逼近 50，不再卡在 38。
+  function speedForDistance(dist){
+    const d = Math.max(0, Number(dist) || 0);
+    const linear = SPEED_BASE + d * SPEED_PER_METER;
+    if(linear <= SPEED_STAGE1_CAP) return linear;
+    return SPEED_STAGE1_CAP + (SPEED_CEILING - SPEED_STAGE1_CAP) *
+      (1 - Math.exp(-(d - SPEED_SOFT_START) / SPEED_GROWTH_SPAN));
+  }
+
+  // 320m 后开始双车道封堵；1350m 前保持原来的线性增长，之后平滑逼近 0.50。
+  // 调用方仍保留 "dist > 320" 的前置判断。
+  function doubleLaneChance(dist){
+    const d = Math.max(0, Number(dist) || 0);
+    if(d <= DOUBLE_SOFT_START) return DOUBLE_BASE + d * DOUBLE_PER_METER;
+    return DOUBLE_STAGE1_CAP + (DOUBLE_CEILING - DOUBLE_STAGE1_CAP) *
+      (1 - Math.exp(-(d - DOUBLE_SOFT_START) / DOUBLE_GROWTH_SPAN));
+  }
+
+  // 物体沿 +z 移动时，判断这一帧的位移区间 [prevZ, curZ] 是否扫过 z=0 的碰撞窗口。
+  function sweptCrosses(prevZ, curZ, halfDepth){
+    return curZ >= -halfDepth && prevZ <= halfDepth;
+  }
+
+  return {
+    SPEED_BASE, SPEED_STAGE1_CAP, SPEED_SOFT_START, SPEED_CEILING, SPEED_GROWTH_SPAN,
+    DOUBLE_BASE, DOUBLE_STAGE1_CAP, DOUBLE_SOFT_START, DOUBLE_CEILING, DOUBLE_GROWTH_SPAN,
+    speedForDistance, doubleLaneChance, sweptCrosses
+  };
+});
+
+;
+
 /* ================= audio.js ================= */
 /* ============================================================
    星环疾驰 · WebAudio 合成器（无任何外部音频文件）
@@ -4277,6 +4336,7 @@ window.Renderer = Renderer;
 (function(){
   'use strict';
   const $ = id => document.getElementById(id);
+  const Difficulty = window.StarloopDifficulty;
   const LANES = [-2.2, 0, 2.2];
   const GROUND_Y = 0.82;
   const GRAVITY = -27.0;
@@ -5019,7 +5079,7 @@ window.Renderer = Renderer;
     }
     const dist = G.distance;
     const r = Math.random();
-    if(dist > 320 && r < 0.22 + Math.min(0.15, dist / 9000)){
+    if(dist > 320 && r < Difficulty.doubleLaneChance(dist)){
       const safe = Math.floor(Math.random() * 3);
       const lanes = [0,1,2].filter(l=>l !== safe);
       lanes.forEach(l=> addObstacle(randomObstacleType(), l, z + rand(-0.6, 0.6)));
@@ -5201,7 +5261,7 @@ window.Renderer = Renderer;
     const save = getCurrentSave(); if(!save) return;
     const p = G.player;
     G.runTime += dt;
-    G.speed = Math.min(38, 15 + G.scroll * 0.011);
+    G.speed = Difficulty.speedForDistance(G.scroll);
     G.scroll += G.speed * dt;
     G.distance = G.scroll;
     const engLv = save.upgrades.engine || 0;
@@ -5242,8 +5302,10 @@ window.Renderer = Renderer;
     for(let i=0;i<G.obstacles.length;i++){
       const o = G.obstacles[i];
       if(o.dead) continue;
+      const prevZ = o.z;
       o.z += G.speed * dt;
-      if(Math.abs(o.x - p.x) < 1.15 && Math.abs(o.z) < 0.95){
+      // 用整段位移做扫掠判定：高速或低帧率时也不会一帧跨过碰撞窗口。
+      if(Math.abs(o.x - p.x) < 1.15 && Difficulty.sweptCrosses(prevZ, o.z, 0.95)){
         let pass = false;
         if(o.type === 'low') pass = (p.y - GROUND_Y) > 0.6;
         else if(o.type === 'gate') pass = !!p.sliding;
@@ -5290,6 +5352,7 @@ window.Renderer = Renderer;
     for(let i=0;i<G.pickups.length;i++){
       const pk = G.pickups[i];
       if(pk.dead) continue;
+      const prevZ = pk.z;
       pk.z += G.speed * dt;
       if((magLv > 0 || toyMag > 0) && !pk.dead && pk.z < 1.2){
         const dx = p.x - pk.x, dy = (p.y + 0.1) - pk.y, dz = 0 - pk.z;
@@ -5301,7 +5364,7 @@ window.Renderer = Renderer;
         }
       }
       const dx = pk.x - p.x, dy = pk.y - p.y;
-      if(Math.abs(pk.z) < 1.05 && Math.abs(dx) < 1.0 && Math.abs(dy) < 1.12){
+      if(Difficulty.sweptCrosses(prevZ, pk.z, 1.05) && Math.abs(dx) < 1.0 && Math.abs(dy) < 1.12){
         collectPickup(pk);
       }
       if(G.tutorial && G.tutorial.active && pk.tutorialStep === 4 && !pk.dead && pk.z > 1.3){

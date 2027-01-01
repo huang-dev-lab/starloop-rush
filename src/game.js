@@ -4,6 +4,7 @@
 (function(){
   'use strict';
   const $ = id => document.getElementById(id);
+  const Difficulty = window.StarloopDifficulty;
   const LANES = [-2.2, 0, 2.2];
   const GROUND_Y = 0.82;
   const GRAVITY = -27.0;
@@ -746,7 +747,7 @@
     }
     const dist = G.distance;
     const r = Math.random();
-    if(dist > 320 && r < 0.22 + Math.min(0.15, dist / 9000)){
+    if(dist > 320 && r < Difficulty.doubleLaneChance(dist)){
       const safe = Math.floor(Math.random() * 3);
       const lanes = [0,1,2].filter(l=>l !== safe);
       lanes.forEach(l=> addObstacle(randomObstacleType(), l, z + rand(-0.6, 0.6)));
@@ -928,7 +929,7 @@
     const save = getCurrentSave(); if(!save) return;
     const p = G.player;
     G.runTime += dt;
-    G.speed = Math.min(38, 15 + G.scroll * 0.011);
+    G.speed = Difficulty.speedForDistance(G.scroll);
     G.scroll += G.speed * dt;
     G.distance = G.scroll;
     const engLv = save.upgrades.engine || 0;
@@ -969,8 +970,10 @@
     for(let i=0;i<G.obstacles.length;i++){
       const o = G.obstacles[i];
       if(o.dead) continue;
+      const prevZ = o.z;
       o.z += G.speed * dt;
-      if(Math.abs(o.x - p.x) < 1.15 && Math.abs(o.z) < 0.95){
+      // 用整段位移做扫掠判定：高速或低帧率时也不会一帧跨过碰撞窗口。
+      if(Math.abs(o.x - p.x) < 1.15 && Difficulty.sweptCrosses(prevZ, o.z, 0.95)){
         let pass = false;
         if(o.type === 'low') pass = (p.y - GROUND_Y) > 0.6;
         else if(o.type === 'gate') pass = !!p.sliding;
@@ -1017,6 +1020,7 @@
     for(let i=0;i<G.pickups.length;i++){
       const pk = G.pickups[i];
       if(pk.dead) continue;
+      const prevZ = pk.z;
       pk.z += G.speed * dt;
       if((magLv > 0 || toyMag > 0) && !pk.dead && pk.z < 1.2){
         const dx = p.x - pk.x, dy = (p.y + 0.1) - pk.y, dz = 0 - pk.z;
@@ -1028,7 +1032,7 @@
         }
       }
       const dx = pk.x - p.x, dy = pk.y - p.y;
-      if(Math.abs(pk.z) < 1.05 && Math.abs(dx) < 1.0 && Math.abs(dy) < 1.12){
+      if(Difficulty.sweptCrosses(prevZ, pk.z, 1.05) && Math.abs(dx) < 1.0 && Math.abs(dy) < 1.12){
         collectPickup(pk);
       }
       if(G.tutorial && G.tutorial.active && pk.tutorialStep === 4 && !pk.dead && pk.z > 1.3){
